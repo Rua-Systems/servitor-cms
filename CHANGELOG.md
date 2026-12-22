@@ -2,7 +2,7 @@
 
 All notable changes to Servitor CMS are listed here. Versions follow [Semantic Versioning](https://semver.org/); before 1.0.0, a minor version may change configuration, the API or the data in incompatible ways, and its notes say so.
 
-## Unreleased
+## 0.4.1 - 2026-12-22
 
 ### Security
 
@@ -27,6 +27,14 @@ All notable changes to Servitor CMS are listed here. Versions follow [Semantic V
 
 - Reloading a public page or a page of the documentation no longer shows it without styles. The answer that told the browser its copy was still current carried the strict policy meant for files instead of the policy of the page, and browsers applied it to their copy.
 - The software bill of materials in the image lists every package in the image. It left out the packages that development tools use as well, among them Better Auth, Drizzle, better-sqlite3 and Zod.
+
+### Upgrading
+
+- Installations that set `SERVITOR_VERSION=0.4` get this release with `docker compose pull` and `docker compose up -d`. Take a backup first. There are no migrations and no new settings.
+- Backups written by 0.4.0 can be restored on 0.4.1. The format of backups did not change.
+- A client of the API that sends `POST`, `PUT`, `PATCH` or `DELETE` without a `Content-Type` header now gets `403` where it got `405`. The API was and is read-only; no request that worked before is refused.
+- If a reverse proxy or a script relied on the `Link` header of pages for preloading, it finds the same hints in the HTML.
+- Without Docker, the app needs Node.js 22.17 or newer; Node.js 24 stays the supported version.
 
 ## 0.4.0 - 2026-10-16
 

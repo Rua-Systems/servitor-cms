@@ -21,7 +21,7 @@ cd servitor-cms
 For production, check out the latest release instead of the development state of `main`. The [releases page](https://github.com/Rua-Systems/servitor-cms/releases) lists the versions, for example:
 
 ```bash
-git checkout v0.4.0
+git checkout v0.4.1
 ```
 
 The `docker-compose.yml` of the releases up to 0.2.1 still names the former image address `ghcr.io/justhasanuknow/servitor-cms`, which no longer exists. After checking out one of them, change its `image` line to `ghcr.io/rua-systems/servitor-cms`.
