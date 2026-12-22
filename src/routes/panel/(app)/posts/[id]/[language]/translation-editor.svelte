@@ -2,6 +2,7 @@
 	import Eye from '@lucide/svelte/icons/eye';
 	import EyeOff from '@lucide/svelte/icons/eye-off';
 	import History from '@lucide/svelte/icons/history';
+	import Images from '@lucide/svelte/icons/images';
 	import Save from '@lucide/svelte/icons/save';
 	import Send from '@lucide/svelte/icons/send';
 	import { onMount, tick, untrack } from 'svelte';
@@ -642,6 +643,10 @@
 					{m.revisions_title()}
 				</Button>
 
+				<Button variant="outline" href="{resolve('panel/media')}?post={postId}">
+					<Images />
+					{m.nav_media()}
+				</Button>
 				<Button variant="outline" href={resolve(`panel/preview/${postId}/${languageCode}`)}>
 					<Eye />
 					{m.posts_preview()}

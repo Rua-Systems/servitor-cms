@@ -10,3 +10,22 @@ export interface MediaPickerPage {
 	page: number;
 	pageCount: number;
 }
+
+export interface CropBox {
+	left: number;
+	top: number;
+	width: number;
+	height: number;
+}
+
+export interface ImageSize {
+	width: number;
+	height: number;
+}
+
+export type CropHandle = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
+
+export interface CropPoint {
+	x: number;
+	y: number;
+}

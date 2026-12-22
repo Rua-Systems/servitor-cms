@@ -10,7 +10,7 @@ async function pngImage(width: number, height: number): Promise<Buffer> {
 		.toBuffer();
 }
 
-test('authors upload, describe and delete images in their media library', async ({ browser }) => {
+test('authors upload, describe and delete images in their files', async ({ browser }) => {
 	const email = uniqueEmail('media-author');
 
 	await createUser(browser, { name: 'Media Author', email, role: 'Author', password: PASSWORD });
@@ -51,14 +51,16 @@ test('authors upload, describe and delete images in their media library', async 
 		/^inline; filename="[0-9a-f-]{36}-480\.webp"$/
 	);
 
-	await grid.getByRole('button', { name: 'Alt text' }).click();
+	await grid.getByRole('link', { name: 'Open image, 800 × 600' }).click();
+	await expect(page).toHaveURL(/\/panel\/media\/[0-9a-f-]{36}$/);
+	await expect(page.getByText('This image is not used anywhere.')).toBeVisible();
+	await page.getByLabel('English').fill('A blue square');
+	await page.getByRole('button', { name: 'Save alt text' }).click();
 
-	const altDialog = page.getByRole('dialog');
+	await expect(page.getByText('The alt text was saved.')).toBeVisible();
+	await expect(page.getByTestId('media-preview')).toHaveAttribute('alt', 'A blue square');
 
-	await altDialog.getByLabel('English').fill('A blue square');
-	await altDialog.getByRole('button', { name: 'Save alt text' }).click();
-
-	await expect(altDialog).toBeHidden();
+	await page.getByRole('link', { name: 'Back to files' }).click();
 	await expect(image).toHaveAttribute('alt', 'A blue square');
 
 	await page.getByLabel('Image file').setInputFiles({
@@ -73,9 +75,11 @@ test('authors upload, describe and delete images in their media library', async 
 	).toBeVisible();
 	await expect(image).toHaveCount(1);
 
-	await grid.getByRole('button', { name: 'Delete' }).click();
+	await grid.getByRole('link', { name: 'Open image, 800 × 600' }).click();
+	await page.getByRole('button', { name: 'Delete' }).click();
 	await page.getByRole('dialog').getByRole('button', { name: 'Delete image' }).click();
 
+	await expect(page.getByText('The image was deleted.')).toBeVisible();
 	await expect(page.getByText('You have not uploaded any images yet.')).toBeVisible();
 	expect((await page.request.get(src ?? '')).status()).toBe(404);
 });
