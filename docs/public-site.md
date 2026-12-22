@@ -24,6 +24,12 @@ A post page shows the title, the author, the publication date, the reading time,
 
 Images are delivered in several sizes and the browser picks the one that fits the screen. Code blocks are highlighted, math is rendered to HTML, and videos from YouTube and Vimeo are embedded through their privacy-friendly players in a sandbox.
 
+### Posts that moved
+
+When a published post gets another slug, its old address answers with a permanent redirect (`301`) to the new one, so links, bookmarks and search results keep working. Every earlier slug is remembered, and all of them lead straight to the current address.
+
+An earlier slug is given up when another post of the same language is published under it; from then on the address shows that post. An old address of a post that is unpublished, hidden or deleted answers with `404`, like any unknown address. Categories and tags do not keep their old slugs.
+
 ## Search engines and sharing
 
 Every page carries:

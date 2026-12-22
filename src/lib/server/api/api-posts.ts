@@ -12,6 +12,7 @@ import {
 	userProfiles
 } from '../db/schema';
 import type { PostKind } from '../posts/posts.interfaces';
+import { previousSlugs, redirectedFrom } from '../posts/slug-redirects';
 import { taggedWith } from '../public/public-posts';
 import { publiclyVisible } from '../public/visibility';
 import { apiMediaMap, mediaFrom } from './api-media';
@@ -119,16 +120,41 @@ export function findApiPostBySlug(
 	slug: string,
 	contentFormat: ApiContentFormat
 ): ApiResult<ApiItem<ApiPost>> | null {
-	const [match] = selectCandidates(context, [
-		eq(postTranslations.languageCode, languageCode),
-		eq(postTranslations.slug, slug)
-	]);
+	const match = findBySlug(context, languageCode, slug, 'post');
 
-	if (match === undefined) {
+	if (match === null) {
 		return null;
 	}
 
 	return findApiPost(context, match.postId, contentFormat);
+}
+
+export function findBySlug(
+	context: ApiRequestContext,
+	languageCode: string,
+	slug: string,
+	kind: PostKind
+): TranslationCandidate | null {
+	const [current] = selectCandidates(
+		context,
+		[eq(postTranslations.languageCode, languageCode), eq(postTranslations.slug, slug)],
+		kind
+	);
+
+	if (current !== undefined) {
+		return current;
+	}
+
+	const [moved] = selectCandidates(
+		context,
+		[
+			eq(postTranslations.languageCode, languageCode),
+			redirectedFrom(context.db, languageCode, slug)
+		],
+		kind
+	);
+
+	return moved ?? null;
 }
 
 function filterConditions(context: ApiRequestContext, filters: ApiPostFilters): SQL[] {
@@ -273,6 +299,7 @@ export function buildPosts(
 	}
 
 	const { db } = context;
+	const earlierSlugs = previousSlugs(db, translationIds);
 	const languageCodes = context.languages.map((language) => language.code);
 	const languageOrder = new Map(languageCodes.map((code, index) => [code, index]));
 	const postRows = new Map(
@@ -372,6 +399,7 @@ export function buildPosts(
 						id: row.id,
 						language: row.languageCode,
 						slug: row.slug ?? '',
+						previous_slugs: earlierSlugs.get(row.id) ?? [],
 						url: publicUrl(context, row.languageCode, row.slug),
 						title: row.title,
 						excerpt: row.excerpt,

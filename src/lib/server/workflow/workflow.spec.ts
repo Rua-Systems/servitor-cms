@@ -5,6 +5,7 @@ import type { AuthRequest } from '../auth/auth-request.interfaces';
 import {
 	auditLog,
 	postRevisions,
+	postSlugRedirects,
 	postTranslations,
 	posts,
 	user,
@@ -14,6 +15,7 @@ import {
 import { ensureDefaultContentLanguage } from '../languages/languages';
 import { createLogger } from '../logging/logger';
 import { createPost, deletePost, findPost, findTranslation } from '../posts/posts';
+import { previousSlugs } from '../posts/slug-redirects';
 import type { TranslationDraftInput } from '../posts/posts.interfaces';
 import { loadTranslationEditor } from '../posts/translation-drafts';
 import { TestCookieJar } from '../testing/cookie-jar';
@@ -296,6 +298,69 @@ describe('trusted publishing', () => {
 		expect(current.status).toBe('draft');
 		expect(current.liveRevisionId).toBeNull();
 		expect(audits(postId)).toEqual([]);
+	});
+});
+
+describe('earlier slugs', () => {
+	function earlier(postId: string): string[] {
+		const id = translation(postId).id;
+
+		return previousSlugs(harness.runtime.db, [id]).get(id) ?? [];
+	}
+
+	it('remembers the slug a translation was published under before', () => {
+		const postId = newPost(trusted);
+
+		publish(postId, trusted, { slug: 'first' });
+		publish(postId, trusted, { content: content('Same slug') });
+
+		expect(earlier(postId)).toEqual([]);
+
+		publish(postId, trusted, { slug: 'second' });
+		publish(postId, trusted, { slug: 'third' });
+
+		expect(translation(postId).slug).toBe('third');
+		expect(earlier(postId)).toEqual(['first', 'second']);
+	});
+
+	it('forgets an earlier slug when the translation takes it back', () => {
+		const postId = newPost(trusted);
+
+		publish(postId, trusted, { slug: 'first' });
+		publish(postId, trusted, { slug: 'second' });
+		publish(postId, trusted, { slug: 'first' });
+
+		expect(translation(postId).slug).toBe('first');
+		expect(earlier(postId)).toEqual(['second']);
+	});
+
+	it('gives an earlier slug to the next translation that is published under it', () => {
+		const first = newPost(trusted);
+		const second = newPost(trusted);
+
+		publish(first, trusted, { title: 'Moved', slug: 'old-home' });
+		publish(first, trusted, { slug: 'new-home' });
+
+		expect(publish(second, trusted, { title: 'Newcomer', slug: 'old-home' })).toEqual({
+			status: 'done',
+			outcome: 'published'
+		});
+		expect(translation(second).slug).toBe('old-home');
+		expect(earlier(first)).toEqual([]);
+	});
+
+	it('keeps earlier slugs across unpublishing and drops them with the post', () => {
+		const postId = newPost(trusted);
+
+		publish(postId, trusted, { slug: 'first' });
+		publish(postId, trusted, { slug: 'second' });
+		unpublishTranslation(harness.runtime, request(), trusted, postId, 'en');
+
+		expect(earlier(postId)).toEqual(['first']);
+
+		deletePost(harness.runtime, request(), trusted, postId);
+
+		expect(harness.runtime.db.select().from(postSlugRedirects).all()).toEqual([]);
 	});
 });
 

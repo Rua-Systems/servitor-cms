@@ -121,6 +121,7 @@ Single items contain only `data`. A post looks like this:
         "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
         "language": "en",
         "slug": "the-analytical-engine",
+        "previous_slugs": ["analytical-engine"],
         "url": "https://cms.example.com/blog/en/the-analytical-engine",
         "title": "The Analytical Engine",
         "excerpt": "A short history of the first general-purpose computer.",
@@ -170,6 +171,7 @@ A card has its type, the fields shared by all translations in `values`, its `gal
         "id": "8e7d6c5b-4a39-4281-9f0e-1d2c3b4a5f6e",
         "language": "en",
         "slug": "desk-lamp",
+        "previous_slugs": [],
         "title": "Desk lamp",
         "excerpt": "A small lamp for long evenings.",
         "meta_title": null,
@@ -187,6 +189,12 @@ A card has its type, the fields shared by all translations in `values`, its `gal
 ```
 
 `GET /api/v1/card-types` returns each type with `id`, `key`, `name`, `updated_at` and its `fields` in order. Each field has `key`, `label`, `kind` (`text`, `long_text`, `number`, `price`, `select`, `boolean`, `url` or `date`), `required`, `translatable`, the `options` of a choice and the `currency` of a price.
+
+### Slugs that changed
+
+Every translation of a post or card lists the slugs it was published under before in `previous_slugs`, oldest first. A site that builds its own pages can use them to redirect old addresses to the current `slug`.
+
+The `by-slug` endpoints also answer for an earlier slug: they return the post or card with its current data and status `200`. Compare the `slug` of the translation with the one you asked for and redirect when they differ. An earlier slug stops working here once another post or card of the same language is published under it.
 
 ## Errors
 

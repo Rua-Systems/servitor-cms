@@ -1,6 +1,7 @@
-import { error } from '@sveltejs/kit';
+import { error, redirect } from '@sveltejs/kit';
+import { resolve } from '$app/paths';
 import { defaultLanguageCode } from '#lib/server/languages/languages.ts';
-import { findPublicPost } from '#lib/server/public/public-posts.ts';
+import { findMovedPostSlug, findPublicPost } from '#lib/server/public/public-posts.ts';
 import {
 	publicLanguageParam,
 	requirePublicSite,
@@ -14,9 +15,16 @@ export const load: PageServerLoad = ({ params }) => {
 	const { db, env } = getRuntime();
 	const settings = requirePublicSite(db);
 	const language = publicLanguageParam(db, params.lang);
-	const post = findPublicPost(db, language.code, slugParam(params.slug));
+	const slug = slugParam(params.slug);
+	const post = findPublicPost(db, language.code, slug);
 
 	if (post === null) {
+		const moved = findMovedPostSlug(db, language.code, slug);
+
+		if (moved !== null) {
+			redirect(301, resolve(`blog/${language.code}/${moved}`));
+		}
+
 		error(404, 'Not found');
 	}
 

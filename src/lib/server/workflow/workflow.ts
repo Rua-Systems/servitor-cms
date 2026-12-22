@@ -7,6 +7,7 @@ import type { DatabaseExecutor } from '../db';
 import { postRevisions, postTranslations, posts } from '../db/schema';
 import { can, requirePermission } from '../permissions/permissions';
 import { liveSlugTaken } from '../posts/post-slugs';
+import { recordSlugChange } from '../posts/slug-redirects';
 import { findPost, findTranslation, postSubject } from '../posts/posts';
 import type {
 	PostRecord,
@@ -284,6 +285,14 @@ export function applyWorkflow(
 			}
 
 			slug = liveSlug;
+			recordSlugChange(
+				tx,
+				translation.id,
+				translation.languageCode,
+				translation.slug,
+				liveSlug,
+				now
+			);
 		}
 
 		tx.update(postTranslations)
