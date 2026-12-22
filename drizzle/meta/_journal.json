@@ -57,6 +57,13 @@
       "when": 1792103076192,
       "tag": "0007_card_webhook_events",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1797963409223,
+      "tag": "0008_media_derived_from",
+      "breakpoints": true
     }
   ]
 }

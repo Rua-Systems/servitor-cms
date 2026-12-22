@@ -1,4 +1,5 @@
-import type { MediaKind } from '../../constants/media';
+import type { MediaKind, MediaUsageFilter } from '../../constants/media';
+import type { MediaUsage } from './media-usage.interfaces';
 
 export interface MediaItemView {
 	id: string;
@@ -9,6 +10,28 @@ export interface MediaItemView {
 	createdAt: Date;
 	altTexts: Record<string, string>;
 	inUse: boolean;
+	ownerId: string;
+	ownerName: string;
+	own: boolean;
+	derivedFromId: string | null;
+	usages: MediaUsage[];
+}
+
+export interface MediaListRow {
+	id: string;
+	ownerId: string;
+	ownerName: string;
+	width: number;
+	height: number;
+	animated: boolean;
+	byteSize: number;
+	derivedFromId: string | null;
+	createdAt: Date;
+}
+
+export interface MediaListFilters {
+	usage: MediaUsageFilter;
+	postId: string | null;
 }
 
 export interface MediaPage {

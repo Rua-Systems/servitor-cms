@@ -1,0 +1,1 @@
+ALTER TABLE `media` ADD `derived_from_id` text REFERENCES media(id) ON DELETE set null;

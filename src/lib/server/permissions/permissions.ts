@@ -42,6 +42,7 @@ const RULES: PermissionRules = {
 	'settings.manage': (actor) => actor.role === 'founder',
 	'backup.manage': (actor) => actor.role === 'founder',
 	'media.upload': () => true,
+	'media.list_all': (actor) => isStaff(actor),
 	'media.use': (actor, media) => media.ownerId === actor.id,
 	'media.edit': (actor, media) => media.ownerId === actor.id,
 	'media.delete': (actor, media) => media.ownerId === actor.id,

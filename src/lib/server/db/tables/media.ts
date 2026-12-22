@@ -1,5 +1,13 @@
 import { sql } from 'drizzle-orm';
-import { check, index, integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import {
+	check,
+	index,
+	integer,
+	primaryKey,
+	sqliteTable,
+	text,
+	type AnySQLiteColumn
+} from 'drizzle-orm/sqlite-core';
 import { MEDIA_KINDS, MEDIA_SOURCE_FORMATS } from '../../../constants/media';
 import { user } from '../auth.schema';
 import { createdAt, flag, updatedAt, uuidPrimaryKey } from './columns';
@@ -18,6 +26,9 @@ export const media = sqliteTable(
 		width: integer('width').notNull(),
 		height: integer('height').notNull(),
 		byteSize: integer('byte_size').notNull(),
+		derivedFromId: text('derived_from_id').references((): AnySQLiteColumn => media.id, {
+			onDelete: 'set null'
+		}),
 		createdAt: createdAt()
 	},
 	(table) => [

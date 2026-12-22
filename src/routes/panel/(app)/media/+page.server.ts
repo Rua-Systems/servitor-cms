@@ -26,7 +26,7 @@ export const load: PageServerLoad = (event) => {
 	const { db } = getRuntime();
 
 	return {
-		library: listOwnMedia(db, user.id, readPageNumber(event.url.searchParams.get('page'))),
+		library: listOwnMedia(db, user, readPageNumber(event.url.searchParams.get('page'))),
 		languages: listEnabledLanguages(db),
 		defaultLanguage: defaultLanguageCode(db)
 	};

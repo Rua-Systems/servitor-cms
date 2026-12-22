@@ -1,10 +1,19 @@
+import { eq } from 'drizzle-orm';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { MAX_MEDIA_UPLOAD_BYTES, MEDIA_VARIANTS } from '../../constants/media';
 import type { AuthUser } from '../auth/auth';
-import { media, postRevisionMedia, postRevisions, postTranslations, posts } from '../db/schema';
+import {
+	cardTypes,
+	media,
+	postGallery,
+	postRevisionMedia,
+	postRevisions,
+	postTranslations,
+	posts
+} from '../db/schema';
 import { ensureDefaultContentLanguage } from '../languages/languages';
 import { createLogger } from '../logging/logger';
 import { RATE_LIMIT_RULES } from '../security/rate-limiter';
@@ -13,7 +22,9 @@ import { createTestRuntime } from '../testing/runtime';
 import { avatarMediaId, removeAvatar, replaceAvatar } from './avatars';
 import {
 	deleteMedia,
+	listMedia,
 	listOwnMedia,
+	loadMediaItem,
 	unusableMediaIds,
 	updateMediaAltTexts,
 	uploadMedia
@@ -55,7 +66,12 @@ function variantPath(id: string, variant: string): string {
 	return join(harness.runtime.media.root, id, `${variant}.webp`);
 }
 
-function referenceFromRevision(mediaId: string, field: 'content' | 'og' | 'cover'): void {
+function referenceFromRevision(
+	mediaId: string,
+	field: 'content' | 'og' | 'cover',
+	title = 'Post',
+	cardTypeId: string | null = null
+): string {
 	const db = harness.runtime.db;
 	const postId = crypto.randomUUID();
 	const translationId = crypto.randomUUID();
@@ -71,15 +87,15 @@ function referenceFromRevision(mediaId: string, field: 'content' | 'og' | 'cover
 		ogMediaId = mediaId;
 	}
 
-	db.insert(posts).values({ id: postId, ownerId: owner.id, coverMediaId }).run();
+	db.insert(posts).values({ id: postId, ownerId: owner.id, coverMediaId, cardTypeId }).run();
 	db.insert(postTranslations).values({ id: translationId, postId, languageCode: 'en' }).run();
 	db.insert(postRevisions)
 		.values({
 			id: revisionId,
 			translationId,
 			authorId: owner.id,
-			title: 'Post',
-			slug: 'post',
+			title,
+			slug: `post-${postId}`,
 			ogMediaId,
 			contentJson: '{"type":"doc","content":[{"type":"paragraph"}]}',
 			contentHtml: '<p></p>',
@@ -88,9 +104,16 @@ function referenceFromRevision(mediaId: string, field: 'content' | 'og' | 'cover
 		})
 		.run();
 
+	db.update(postTranslations)
+		.set({ workingRevisionId: revisionId })
+		.where(eq(postTranslations.id, translationId))
+		.run();
+
 	if (field === 'content') {
 		db.insert(postRevisionMedia).values({ revisionId, mediaId }).run();
 	}
+
+	return postId;
 }
 
 describe('uploadMedia', () => {
@@ -187,7 +210,7 @@ describe('the media library', () => {
 			{ languageCode: 'en', altText: 'A lake' }
 		]);
 
-		const page = listOwnMedia(harness.runtime.db, owner.id, 1);
+		const page = listOwnMedia(harness.runtime.db, owner, 1);
 
 		expect(page.total).toBe(1);
 		expect(page.items.map((item) => [item.id, item.altTexts, item.inUse])).toEqual([
@@ -208,7 +231,7 @@ describe('the media library', () => {
 		updateMediaAltTexts(harness.runtime, owner, id, [{ languageCode: 'en', altText: 'Lake' }]);
 		updateMediaAltTexts(harness.runtime, owner, id, [{ languageCode: 'en', altText: '  ' }]);
 
-		expect(listOwnMedia(harness.runtime.db, owner.id, 1).items[0].altTexts).toEqual({});
+		expect(listOwnMedia(harness.runtime.db, owner, 1).items[0].altTexts).toEqual({});
 	});
 
 	it.each(['content', 'og', 'cover'] as const)(
@@ -220,7 +243,7 @@ describe('the media library', () => {
 
 			expect(await deleteMedia(harness.runtime, owner, id)).toBe('in_use');
 			expect(existsSync(variantPath(id, 'full'))).toBe(true);
-			expect(listOwnMedia(harness.runtime.db, owner.id, 1).items[0].inUse).toBe(true);
+			expect(listOwnMedia(harness.runtime.db, owner, 1).items[0].inUse).toBe(true);
 		}
 	);
 
@@ -254,6 +277,87 @@ describe('the media library', () => {
 	});
 });
 
+describe('where media is used', () => {
+	it('names the posts and cards that use an image and how they use it', async () => {
+		const shared = await upload(owner);
+		const typeId = crypto.randomUUID();
+
+		harness.runtime.db
+			.insert(cardTypes)
+			.values({ id: typeId, key: 'product', name: 'Product' })
+			.run();
+
+		const postId = referenceFromRevision(shared, 'content', 'Lake trip');
+		const cardId = referenceFromRevision(shared, 'cover', 'Canoe', typeId);
+
+		harness.runtime.db
+			.insert(postGallery)
+			.values({ postId: cardId, mediaId: shared, position: 0 })
+			.run();
+
+		expect(loadMediaItem(harness.runtime.db, owner, shared)?.usages).toEqual([
+			{
+				postId: cardId,
+				kind: 'card',
+				title: 'Canoe',
+				cardTypeName: 'Product',
+				roles: ['cover', 'gallery']
+			},
+			{ postId, kind: 'post', title: 'Lake trip', cardTypeName: null, roles: ['content'] }
+		]);
+	});
+
+	it('filters the library by posts, cards, one post and unused images', async () => {
+		const inPost = await upload(owner);
+		const inCard = await upload(owner);
+		const unused = await upload(owner);
+		const typeId = crypto.randomUUID();
+
+		harness.runtime.db
+			.insert(cardTypes)
+			.values({ id: typeId, key: 'product', name: 'Product' })
+			.run();
+
+		const postId = referenceFromRevision(inPost, 'og', 'Lake trip');
+
+		referenceFromRevision(inCard, 'content', 'Canoe', typeId);
+
+		function found(usage: 'any' | 'posts' | 'cards' | 'unused', post: string | null = null) {
+			return listMedia(harness.runtime.db, owner, false, { usage, postId: post }, 1)
+				.items.map((item) => item.id)
+				.sort();
+		}
+
+		expect(found('any')).toEqual([inPost, inCard, unused].sort());
+		expect(found('posts')).toEqual([inPost]);
+		expect(found('cards')).toEqual([inCard]);
+		expect(found('unused')).toEqual([unused]);
+		expect(found('any', postId)).toEqual([inPost]);
+		expect(found('any', crypto.randomUUID())).toEqual([]);
+	});
+
+	it('shows the media of everyone to staff only', async () => {
+		const own = await upload(owner);
+		const foreign = await upload(other);
+
+		expect(
+			listMedia(harness.runtime.db, other, true, { usage: 'any', postId: null }, 1)
+				.items.map((item) => [item.id, item.own])
+				.sort()
+		).toEqual(
+			[
+				[own, false],
+				[foreign, true]
+			].sort()
+		);
+		expect(() =>
+			listMedia(harness.runtime.db, owner, true, { usage: 'any', postId: null }, 1)
+		).toThrow(expect.objectContaining({ status: 403 }));
+		expect(loadMediaItem(harness.runtime.db, owner, foreign)).toBeNull();
+		expect(loadMediaItem(harness.runtime.db, other, own)?.ownerName).toBeDefined();
+	});
+});
+
 describe('avatars', () => {
 	it('stores square avatars and replaces the previous one', async () => {
 		const first = await replaceAvatar(
@@ -272,7 +376,7 @@ describe('avatars', () => {
 			width: 600,
 			height: 600
 		});
-		expect(listOwnMedia(harness.runtime.db, owner.id, 1).total).toBe(0);
+		expect(listOwnMedia(harness.runtime.db, owner, 1).total).toBe(0);
 		expect(unusableMediaIds(harness.runtime.db, owner, [first.id])).toEqual([first.id]);
 
 		const second = await replaceAvatar(

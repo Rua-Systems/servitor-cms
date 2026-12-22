@@ -6,6 +6,14 @@ export const MEDIA_SOURCE_FORMATS = ['jpeg', 'png', 'webp', 'gif', 'avif'] as co
 
 export type MediaSourceFormat = (typeof MEDIA_SOURCE_FORMATS)[number];
 
+export const MEDIA_USAGE_ROLES = ['content', 'cover', 'social', 'gallery'] as const;
+
+export type MediaUsageRole = (typeof MEDIA_USAGE_ROLES)[number];
+
+export const MEDIA_USAGE_FILTERS = ['any', 'posts', 'cards', 'unused'] as const;
+
+export type MediaUsageFilter = (typeof MEDIA_USAGE_FILTERS)[number];
+
 export const MEDIA_VARIANTS = ['480', '960', '1600', 'full'] as const;
 
 export type MediaVariant = (typeof MEDIA_VARIANTS)[number];
