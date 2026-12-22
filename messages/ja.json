@@ -475,7 +475,7 @@
 	"media_picker_description": "画像を選ぶか、新しい画像をアップロードしてください。",
 	"media_picker_empty": "まだ画像がありません。まずは 1 枚アップロードしてください。",
 	"media_picker_insert": "この画像を挿入",
-	"media_picker_title": "メディアライブラリ",
+	"media_picker_title": "自分のファイル",
 	"media_title": "ファイル",
 	"media_upload_choose": "画像をアップロード",
 	"media_upload_hint": "10 MB までの JPEG、PNG、WebP、GIF、AVIF。画像は WebP に変換され、メタデータは削除されます。",

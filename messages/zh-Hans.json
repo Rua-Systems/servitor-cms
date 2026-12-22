@@ -475,7 +475,7 @@
 	"media_picker_description": "选择一张您的图片，或上传一张新图片。",
 	"media_picker_empty": "还没有图片。上传一张即可开始。",
 	"media_picker_insert": "插入这张图片",
-	"media_picker_title": "媒体库",
+	"media_picker_title": "我的文件",
 	"media_title": "文件",
 	"media_upload_choose": "上传图片",
 	"media_upload_hint": "JPEG、PNG、WebP、GIF 或 AVIF，最大 10 MB。图片会转换为 WebP，并移除元数据。",

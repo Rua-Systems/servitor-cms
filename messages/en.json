@@ -475,7 +475,7 @@
 	"media_picker_description": "Pick one of your images or upload a new one.",
 	"media_picker_empty": "No images yet. Upload one to get started.",
 	"media_picker_insert": "Insert this image",
-	"media_picker_title": "Media library",
+	"media_picker_title": "Your files",
 	"media_title": "Files",
 	"media_upload_choose": "Upload image",
 	"media_upload_hint": "JPEG, PNG, WebP, GIF or AVIF up to 10 MB. Images are converted to WebP and their metadata is removed.",

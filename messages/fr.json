@@ -475,7 +475,7 @@
 	"media_picker_description": "Choisissez l'une de vos images ou téléversez-en une nouvelle.",
 	"media_picker_empty": "Aucune image pour l'instant. Téléversez-en une pour commencer.",
 	"media_picker_insert": "Insérer cette image",
-	"media_picker_title": "Médiathèque",
+	"media_picker_title": "Vos fichiers",
 	"media_title": "Fichiers",
 	"media_upload_choose": "Téléverser une image",
 	"media_upload_hint": "JPEG, PNG, WebP, GIF ou AVIF jusqu'à 10 Mo. Les images sont converties en WebP et leurs métadonnées sont supprimées.",

@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "58d7cf54-d5b5-45ef-acfa-c0ff02bbb9bf",
+  "id": "48cb368c-b369-4a8d-8c4b-c59316ab4cbf",
   "prevId": "c0dc5dd0-5afd-4cf2-a2b5-c3b2f90e2480",
   "tables": {
     "account": {
@@ -1285,6 +1285,13 @@
           "columns": [
             "owner_id",
             "created_at"
+          ],
+          "isUnique": false
+        },
+        "media_derived_from": {
+          "name": "media_derived_from",
+          "columns": [
+            "derived_from_id"
           ],
           "isUnique": false
         }

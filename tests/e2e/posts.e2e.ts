@@ -139,7 +139,7 @@ test('the editor turns every enabled block into sanitized HTML', async ({ browse
 
 	await page.getByRole('button', { name: 'Image', exact: true }).click();
 
-	const picker = page.getByRole('dialog', { name: 'Media library' });
+	const picker = page.getByRole('dialog', { name: 'Your files' });
 
 	await picker.getByRole('button', { name: 'Insert this image' }).first().click();
 	await expect(picker).toBeHidden();

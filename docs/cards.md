@@ -56,7 +56,7 @@ The editor opens a card on the **Card** tab, next to **Details**, **SEO** and **
 
 - **Fields of this translation** holds the fields with a separate value per language. They are saved with the draft, like the title and the content, and become live when the translation is published.
 - **Fields shared by all translations** holds every other field. **Save card fields** stores them for all translations at once.
-- **Gallery** holds up to 20 images from the media library in the order they are shown. The **Cover image** under **Settings** is the thumbnail of the card.
+- **Gallery** holds up to 20 of your images in the order they are shown. The **Cover image** under **Settings** is the thumbnail of the card.
 
 While a translation is live and the author's changes need approval, the shared fields and the gallery are locked, just like the post settings.
 

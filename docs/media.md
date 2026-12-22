@@ -21,7 +21,7 @@ Choose a file to open it. Its page shows the dimensions, the size, who uploaded 
 
 ## Uploading
 
-Choose **Upload image**, pick a file and choose **Upload**. You can also upload directly from the image picker of the editor.
+Pick a file under **Image file** and choose **Upload**. You can also upload directly from the image picker of the editor.
 
 | Limit       | Value                                         |
 | ----------- | --------------------------------------------- |

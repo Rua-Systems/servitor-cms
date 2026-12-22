@@ -33,6 +33,7 @@ export const media = sqliteTable(
 	},
 	(table) => [
 		index('media_owner').on(table.ownerId, table.createdAt),
+		index('media_derived_from').on(table.derivedFromId),
 		check('media_kind', sql`kind in ('library', 'avatar')`),
 		check('media_source_format', sql`source_format in ('jpeg', 'png', 'webp', 'gif', 'avif')`),
 		check('media_dimensions', sql`width > 0 and height > 0 and byte_size > 0`)

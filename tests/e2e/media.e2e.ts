@@ -107,7 +107,7 @@ test('files are found by the post that uses them and edited into a new image', a
 	await editorContent(page).click();
 	await page.getByRole('button', { name: 'Image', exact: true }).click();
 	await page
-		.getByRole('dialog', { name: 'Media library' })
+		.getByRole('dialog', { name: 'Your files' })
 		.getByRole('button', { name: 'Insert this image' })
 		.first()
 		.click();

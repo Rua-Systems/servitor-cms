@@ -146,7 +146,9 @@
 	<div class="flex flex-wrap items-end gap-x-8 gap-y-3">
 		{#if data.canListAll}
 			<form method="GET" class="contents">
-				{#if data.filters.usage !== 'any'}
+				{#if data.folder !== null}
+					<input type="hidden" name="post" value={data.folder.postId} />
+				{:else if data.filters.usage !== 'any'}
 					<input type="hidden" name="usage" value={data.filters.usage} />
 				{/if}
 				<div class="flex gap-2" role="group" aria-label={m.media_scope_label()}>
