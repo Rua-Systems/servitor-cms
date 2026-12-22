@@ -6,6 +6,7 @@ import {
 	E2E_FOUNDER,
 	inviteUser,
 	newClient,
+	openNavigationGroup,
 	signIn,
 	uniqueEmail
 } from './support';
@@ -34,6 +35,7 @@ test('an invited admin sets a password through the one-time link', async ({ brow
 
 	await signIn(admin, email, PASSWORD);
 
+	await openNavigationGroup(admin, 'Administration');
 	await expect(admin.getByRole('link', { name: 'Users' })).toBeVisible();
 	await expect(admin.getByRole('link', { name: 'Audit log' })).toBeVisible();
 });

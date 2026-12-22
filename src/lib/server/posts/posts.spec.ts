@@ -503,6 +503,38 @@ describe('listing and deleting posts', () => {
 		);
 	});
 
+	it('finds posts by a part of a title and by the status of a translation', () => {
+		const apples = newPost();
+		const pears = newPost();
+
+		save(apples, 'save', { title: 'Growing 100% apples' });
+		save(pears, 'save', { title: 'Pears in winter' });
+		harness.runtime.db
+			.update(postTranslations)
+			.set({ status: 'pending_review' })
+			.where(eq(postTranslations.postId, pears))
+			.run();
+
+		function found(search: string, status: 'draft' | 'pending_review' | null): string[] {
+			return listPosts(harness.runtime.db, author, false, 1, 'post', { search, status })
+				.items.map((item) => item.id)
+				.sort();
+		}
+
+		expect(found('APPLE', null)).toEqual([apples]);
+		expect(found('100%', null)).toEqual([apples]);
+		expect(found('%', null)).toEqual([apples, pears].sort());
+		expect(found('winter', 'draft')).toEqual([]);
+		expect(found('', 'pending_review')).toEqual([pears]);
+		expect(found('', 'draft')).toEqual([apples]);
+		expect(
+			listPosts(harness.runtime.db, otherAuthor, false, 1, 'post', {
+				search: 'apples',
+				status: null
+			}).total
+		).toBe(0);
+	});
+
 	it('hard-deletes the post with its translations and revisions for the owner only', async () => {
 		const postId = newPost();
 		const own = await uploadImage(author);

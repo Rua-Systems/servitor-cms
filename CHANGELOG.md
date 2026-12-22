@@ -8,8 +8,15 @@ All notable changes to Servitor CMS are listed here. Versions follow [Semantic V
 
 - Updated every dependency with a known vulnerability, among them Better Auth, tar, happy-dom, ws, Zod, sanitize-html, Nodemailer, Vite and SvelteKit. The critical report about Better Auth concerns signing in by magic link and through OAuth, which Servitor CMS does not offer.
 
+### Added
+
+- The dashboard starts a post, a card or an upload and lists the posts and cards you changed last. Staff see how many submissions are waiting for review.
+- The post list and the card list can be searched by title and filtered by the status of a translation.
+
 ### Changed
 
+- The sidebar shows daily work first: **Posts**, **Cards**, **Media** and **Reviews**. **Languages**, **Categories** and **Card types** moved to a group named **Structure**; this group, **Integrations** and **Administration** are closed until they are needed. **My account** and **Documentation** moved to the bottom of the sidebar. No address changed.
+- **New post** and **New card** are buttons above the lists. The language of the first translation is asked for only when more than one content language is enabled.
 - The app is built with SvelteKit 3 and its Node adapter 6. Configuration, data and addresses stay as they are.
 - A request to the API with a method other than `GET`, `HEAD` or `OPTIONS` that has no `Content-Type` header is refused with `403` before it reaches the API; with a JSON body it gets `405` as before.
 - Pages no longer send a `Link` header to preload their styles and scripts; the same hints are part of the HTML.

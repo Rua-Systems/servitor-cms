@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { PanelNavigationAccess } from '#lib/modules/interfaces/navigation.interfaces.ts';
-import { isActiveLink, panelNavigation } from './panel-navigation';
+import { hasActiveLink, isActiveLink, panelFooterLinks, panelNavigation } from './panel-navigation';
 
 const AUTHOR: PanelNavigationAccess = {
 	reviews: false,
@@ -23,7 +23,10 @@ const ADMIN: PanelNavigationAccess = {
 	audit: true,
 	languages: true,
 	categories: true,
-	cardTypes: true
+	cardTypes: true,
+	apiKeys: true,
+	cors: true,
+	webhooks: true
 };
 
 const FOUNDER: PanelNavigationAccess = {
@@ -41,8 +44,8 @@ const FOUNDER: PanelNavigationAccess = {
 };
 
 function links(access: PanelNavigationAccess): string[] {
-	return panelNavigation(access)
-		.flatMap((group) => group.items.map((item) => item.href))
+	return [...panelNavigation(access).flatMap((group) => group.items), ...panelFooterLinks()]
+		.map((item) => item.href)
 		.sort();
 }
 
@@ -58,24 +61,27 @@ describe('panelNavigation', () => {
 		]);
 	});
 
-	it('adds reviews, the content structure, users and the audit log for an admin', () => {
+	it('adds reviews, the structure, the integrations, users and the audit log for an admin', () => {
 		expect(links(ADMIN)).toEqual([
 			'/docs',
 			'/panel',
 			'/panel/account/profile',
+			'/panel/api-keys',
 			'/panel/audit',
 			'/panel/card-types',
 			'/panel/cards',
 			'/panel/categories',
+			'/panel/cors',
 			'/panel/languages',
 			'/panel/media',
 			'/panel/posts',
 			'/panel/reviews',
-			'/panel/users'
+			'/panel/users',
+			'/panel/webhooks'
 		]);
 	});
 
-	it('adds the integrations, the settings and the backups for the founder', () => {
+	it('adds the settings and the backups for the founder', () => {
 		expect(links(FOUNDER)).toEqual([
 			'/docs',
 			'/panel',
@@ -101,6 +107,39 @@ describe('panelNavigation', () => {
 		const all = links(FOUNDER);
 
 		expect(new Set(all).size).toBe(all.length);
+	});
+});
+
+describe('the groups', () => {
+	it('keep daily work apart from the structure, the integrations and the administration', () => {
+		const groups = panelNavigation(FOUNDER).map((group) => [
+			group.id,
+			group.collapsible,
+			group.items.map((item) => item.href)
+		]);
+
+		expect(groups).toEqual([
+			['dashboard', false, ['/panel']],
+			['content', false, ['/panel/posts', '/panel/cards', '/panel/media', '/panel/reviews']],
+			['structure', true, ['/panel/languages', '/panel/categories', '/panel/card-types']],
+			['integrations', true, ['/panel/api-keys', '/panel/webhooks', '/panel/cors']],
+			[
+				'administration',
+				true,
+				['/panel/users', '/panel/audit', '/panel/settings', '/panel/backups']
+			]
+		]);
+	});
+
+	it('leave out a group that has nothing for the viewer', () => {
+		expect(panelNavigation(AUTHOR).map((group) => group.id)).toEqual(['dashboard', 'content']);
+	});
+
+	it('know whether the current page is one of theirs', () => {
+		const administration = panelNavigation(FOUNDER)[4].items;
+
+		expect(hasActiveLink('/panel/users/1', administration)).toBe(true);
+		expect(hasActiveLink('/panel/posts', administration)).toBe(false);
 	});
 });
 

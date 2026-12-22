@@ -8,7 +8,11 @@ import { readFormFields } from '#lib/server/http/form.ts';
 import { defaultLanguageCode, listContentLanguages } from '#lib/server/languages/languages.ts';
 import { readPageNumber } from '#lib/server/media/media-form.ts';
 import { can, requirePermission } from '#lib/server/permissions/permissions.ts';
-import { readLanguageCode } from '#lib/server/posts/post-form.ts';
+import {
+	postListParams,
+	readLanguageCode,
+	readPostListFilters
+} from '#lib/server/posts/post-form.ts';
 import { listPosts } from '#lib/server/posts/posts.ts';
 import { getRuntime } from '#lib/server/runtime.ts';
 import type { Actions, PageServerLoad } from './$types';
@@ -23,9 +27,19 @@ export const load: PageServerLoad = ({ locals, url }) => {
 	const { db } = getRuntime();
 	const canListAll = can(user, 'post.list_all', null);
 	const showAll = canListAll && url.searchParams.get('scope') === 'all';
+	const filters = readPostListFilters(url.searchParams);
 
 	return {
-		cards: listPosts(db, user, showAll, readPageNumber(url.searchParams.get('page')), 'card'),
+		cards: listPosts(
+			db,
+			user,
+			showAll,
+			readPageNumber(url.searchParams.get('page')),
+			'card',
+			filters
+		),
+		filters,
+		listParams: postListParams(filters, showAll),
 		cardTypes: listCardTypes(db).map((cardType) => ({ id: cardType.id, name: cardType.name })),
 		canManageTypes: can(user, 'card_type.manage', null),
 		showAll,

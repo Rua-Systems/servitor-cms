@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { E2E_ORIGIN } from '../../playwright.env';
-import { createUser, newClient, signIn, uniqueEmail } from './support';
+import { createUser, newClient, openNavigationGroup, signIn, uniqueEmail } from './support';
 
 const PASSWORD = 'e2e-Backups-Passphrase-2026';
 
@@ -8,6 +8,12 @@ test('backups need the founder with two-factor authentication', async ({ browser
 	const founder = await newClient(browser, true);
 
 	await founder.goto('/panel');
+	await expect(
+		founder
+			.getByRole('navigation', { name: 'Main navigation' })
+			.getByRole('link', { name: 'Backups' })
+	).toBeHidden();
+	await openNavigationGroup(founder, 'Administration');
 	await founder
 		.getByRole('navigation', { name: 'Main navigation' })
 		.getByRole('link', { name: 'Backups' })

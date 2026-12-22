@@ -17,11 +17,12 @@ The list shows your posts with the status of every translation:
 
 A post hidden by a moderator is marked **Hidden by a moderator** with the reason. Staff can switch **Show posts** between **My posts** and **All posts**; they can open other people's posts and their history, but not edit them.
 
+To find a post, type a part of its title into **Search by title**, choose a **Status** or both, and select **Filter**. A post is found when one of its translations matches: the search looks at the title you are working on, in any language, and ignores upper and lower case for unaccented letters. **Clear filters** shows the whole list again.
+
 ## Creating a post
 
-1. Choose **New post**.
-2. Pick the **Language** of the first translation. Only enabled content languages are offered.
-3. Write a **Title** and your content. The draft is saved automatically.
+1. Choose **New post**, on the dashboard or above the post list. With more than one content language, the post list offers the **Language** of the first translation next to the button; the dashboard starts in the default language.
+2. Write a **Title** and your content. The draft is saved automatically.
 
 To add another language later, open the post and choose **Add translation**, then the **Translation language**. The new translation starts empty.
 

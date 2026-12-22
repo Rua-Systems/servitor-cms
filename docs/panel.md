@@ -21,15 +21,18 @@ When two-factor authentication is on, a second step asks for the 6-digit code fr
 
 ## Finding your way
 
+The panel opens on the **Dashboard**. It greets you with **New post**, **New card** and **Upload image**, lists the posts and cards you changed last under **Recent work** and, for staff, says how many submissions are waiting for review.
+
 The sidebar groups everything you may use. What you see depends on your role:
 
-| Group          | Pages                                                                                         |
-| -------------- | --------------------------------------------------------------------------------------------- |
-| Overview       | **Dashboard** and **My account**                                                              |
-| Content        | **Posts** and **Media** for everyone; **Reviews**, **Languages** and **Categories** for staff |
-| Integrations   | **API keys**, **Webhooks** and **CORS** for staff                                             |
-| Administration | **Users** and **Audit log** for staff; **Settings** and **Backups** for the founder           |
-| Help           | **Documentation**                                                                             |
+| Group          | Pages                                                                               |
+| -------------- | ----------------------------------------------------------------------------------- |
+| Content        | **Posts**, **Cards** and **Media** for everyone; **Reviews** for staff              |
+| Structure      | **Languages**, **Categories** and **Card types** for staff                          |
+| Integrations   | **API keys**, **Webhooks** and **CORS** for staff                                   |
+| Administration | **Users** and **Audit log** for staff; **Settings** and **Backups** for the founder |
+
+**Structure**, **Integrations** and **Administration** are closed until you select their name or open one of their pages. **My account** and **Documentation** are at the bottom of the sidebar.
 
 On small screens the sidebar opens with the menu button in the top bar. **Sign out** at the bottom of the sidebar ends the current session and asks the browser to clear cached data of the site.
 

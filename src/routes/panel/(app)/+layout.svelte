@@ -9,7 +9,7 @@
 	import ServitorMark from '#lib/components/brand/servitor-mark.svelte';
 	import NavigationProgress from '#lib/components/panel/navigation-progress.svelte';
 	import { startPageTransition } from '#lib/components/panel/page-transition.ts';
-	import { panelNavigation } from '#lib/components/panel/panel-navigation.ts';
+	import { panelFooterLinks, panelNavigation } from '#lib/components/panel/panel-navigation.ts';
 	import PanelSidebar from '#lib/components/panel/panel-sidebar.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { roleLabel } from '#lib/i18n/labels.ts';
@@ -22,6 +22,8 @@
 	let menuOpen = $state(false);
 
 	const groups = $derived(panelNavigation(data.navigation));
+
+	const footerLinks = $derived(panelFooterLinks());
 
 	const wide = $derived(page.route.id === '/panel/(app)/posts/[id]/[language]');
 
@@ -75,6 +77,7 @@
 		<aside class="hidden border-r lg:sticky lg:top-0 lg:block lg:h-svh">
 			<PanelSidebar
 				{groups}
+				{footerLinks}
 				viewerName={data.viewer.name}
 				viewerRole={roleLabel(data.viewer.role)}
 			/>
@@ -126,6 +129,7 @@
 				</div>
 				<PanelSidebar
 					{groups}
+					{footerLinks}
 					viewerName={data.viewer.name}
 					viewerRole={roleLabel(data.viewer.role)}
 					onNavigate={closeMenu}
