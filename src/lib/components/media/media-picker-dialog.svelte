@@ -133,9 +133,9 @@
 				/>
 			</label>
 			{#if uploading}
-				<span class="text-sm text-muted-foreground" role="status"
-					>{m.media_uploading()}</span
-				>
+				<span class="text-sm text-muted-foreground" role="status">
+					{m.media_uploading()}
+				</span>
 			{/if}
 		</form>
 		{#if error !== null}

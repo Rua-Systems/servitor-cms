@@ -138,15 +138,15 @@
 						required
 						class="max-w-64"
 					/>
-					<Button type="submit" variant="outline" size="sm"
-						>{m.profile_avatar_upload()}</Button
-					>
+					<Button type="submit" variant="outline" size="sm">
+						{m.profile_avatar_upload()}
+					</Button>
 				</form>
 				{#if data.avatar !== null}
 					<form method="POST" action="?/removeAvatar" use:enhance>
-						<Button type="submit" variant="ghost" size="sm"
-							>{m.profile_avatar_remove()}</Button
-						>
+						<Button type="submit" variant="ghost" size="sm">
+							{m.profile_avatar_remove()}
+						</Button>
 					</form>
 				{/if}
 			</div>

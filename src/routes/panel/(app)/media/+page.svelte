@@ -109,9 +109,9 @@
 					{m.media_upload_submit()}
 				</Button>
 				{#if uploading}
-					<span class="text-sm text-muted-foreground" role="status"
-						>{m.media_uploading()}</span
-					>
+					<span class="text-sm text-muted-foreground" role="status">
+						{m.media_uploading()}
+					</span>
 				{/if}
 			</form>
 			<p class="text-xs text-muted-foreground">{m.media_upload_hint()}</p>

@@ -83,9 +83,9 @@
 			{#if review.live !== null}
 				<Card.Root>
 					<Card.Header>
-						<Card.Title
-							><h2 class="font-semibold">{m.reviews_live_version()}</h2></Card.Title
-						>
+						<Card.Title>
+							<h2 class="font-semibold">{m.reviews_live_version()}</h2>
+						</Card.Title>
 						<Card.Description>{postTitle(review.live.title)}</Card.Description>
 					</Card.Header>
 					<Card.Content>
@@ -153,8 +153,9 @@
 						/>
 						<p class="text-xs text-muted-foreground">{m.reviews_note_hint()}</p>
 						<div>
-							<Button type="submit" variant="destructive">{m.reviews_reject()}</Button
-							>
+							<Button type="submit" variant="destructive">
+								{m.reviews_reject()}
+							</Button>
 						</div>
 					</form>
 				</Card.Content>

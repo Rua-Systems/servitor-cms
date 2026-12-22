@@ -85,9 +85,9 @@
 							</div>
 							<form method="POST" action="?/remove" use:enhance>
 								<input type="hidden" name="id" value={entry.id} />
-								<Button type="submit" variant="outline" size="sm"
-									>{m.cors_remove()}</Button
-								>
+								<Button type="submit" variant="outline" size="sm">
+									{m.cors_remove()}
+								</Button>
 							</form>
 						</li>
 					{/each}

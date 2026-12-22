@@ -99,9 +99,9 @@
 						</div>
 						{#if row.kind === 'price'}
 							<div class="grid gap-2">
-								<Label for={`field-${row.id}-currency`}
-									>{m.card_field_currency()}</Label
-								>
+								<Label for={`field-${row.id}-currency`}>
+									{m.card_field_currency()}
+								</Label>
 								<Input
 									id={`field-${row.id}-currency`}
 									bind:value={row.currency}
@@ -112,9 +112,9 @@
 						{/if}
 						{#if row.kind === 'select'}
 							<div class="grid gap-2 sm:col-span-2">
-								<Label for={`field-${row.id}-options`}
-									>{m.card_field_options()}</Label
-								>
+								<Label for={`field-${row.id}-options`}>
+									{m.card_field_options()}
+								</Label>
 								<Textarea
 									id={`field-${row.id}-options`}
 									bind:value={row.optionsText}

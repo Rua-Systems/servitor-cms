@@ -64,8 +64,9 @@
 								>
 									{#each category.translations as translation (translation.languageCode)}
 										<span>
-											<code class="font-mono">{translation.languageCode}</code
-											>
+											<code class="font-mono">
+												{translation.languageCode}
+											</code>
 											/{translation.slug}
 										</span>
 									{/each}

@@ -189,9 +189,9 @@
 							<div class="flex flex-wrap items-center justify-between gap-3">
 								<div class="grid gap-1">
 									<span class="font-medium">{key.name}</span>
-									<span class="font-mono text-xs text-muted-foreground"
-										>{key.prefix}…</span
-									>
+									<span class="font-mono text-xs text-muted-foreground">
+										{key.prefix}…
+									</span>
 								</div>
 								<div class="flex items-center gap-3">
 									<span

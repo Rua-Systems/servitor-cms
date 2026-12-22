@@ -128,9 +128,9 @@
 							required
 						/>
 						<div>
-							<Button type="submit" variant="destructive"
-								>{m.moderation_hide()}</Button
-							>
+							<Button type="submit" variant="destructive">
+								{m.moderation_hide()}
+							</Button>
 						</div>
 					</form>
 				{/if}

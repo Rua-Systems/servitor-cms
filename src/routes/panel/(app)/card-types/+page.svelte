@@ -53,9 +53,9 @@
 								>
 									{cardType.name}
 								</a>
-								<code class="font-mono text-sm text-muted-foreground"
-									>{cardType.key}</code
-								>
+								<code class="font-mono text-sm text-muted-foreground">
+									{cardType.key}
+								</code>
 							</div>
 							<span class="text-sm text-muted-foreground">
 								{m.card_types_field_count({

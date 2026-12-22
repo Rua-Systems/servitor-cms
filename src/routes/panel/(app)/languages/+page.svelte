@@ -76,9 +76,9 @@
 							<div class="grid gap-1">
 								<p class="font-medium">
 									{language.name}
-									<span class="text-muted-foreground"
-										>· {language.nativeName}</span
-									>
+									<span class="text-muted-foreground">
+										· {language.nativeName}
+									</span>
 								</p>
 								<p class="flex flex-wrap gap-2 text-sm text-muted-foreground">
 									<code class="font-mono">{language.code}</code>
@@ -91,11 +91,11 @@
 											{m.languages_status_disabled()}
 										{/if}
 									</span>
-									<span
-										>{m.languages_usage({
+									<span>
+										{m.languages_usage({
 											count: String(language.translationCount)
-										})}</span
-									>
+										})}
+									</span>
 								</p>
 							</div>
 							{#if !language.isDefault}
@@ -127,9 +127,9 @@
 							>
 								<input type="hidden" name="code" value={language.code} />
 								<div class="grid gap-2">
-									<Label for="name-{language.code}"
-										>{m.languages_field_name()}</Label
-									>
+									<Label for="name-{language.code}">
+										{m.languages_field_name()}
+									</Label>
 									<Input
 										id="name-{language.code}"
 										name="name"
@@ -139,9 +139,9 @@
 									/>
 								</div>
 								<div class="grid gap-2">
-									<Label for="native-{language.code}"
-										>{m.languages_field_native()}</Label
-									>
+									<Label for="native-{language.code}">
+										{m.languages_field_native()}
+									</Label>
 									<Input
 										id="native-{language.code}"
 										name="nativeName"
@@ -151,9 +151,9 @@
 									/>
 								</div>
 								<div class="grid gap-2">
-									<Label for="sort-{language.code}"
-										>{m.languages_field_sort()}</Label
-									>
+									<Label for="sort-{language.code}">
+										{m.languages_field_sort()}
+									</Label>
 									<Input
 										id="sort-{language.code}"
 										name="sortOrder"

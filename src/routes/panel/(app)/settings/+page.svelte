@@ -108,8 +108,9 @@
 				/>
 				<span class="grid gap-1">
 					<span class="font-medium">{m.settings_require_two_factor()}</span>
-					<span class="text-muted-foreground">{m.settings_require_two_factor_hint()}</span
-					>
+					<span class="text-muted-foreground">
+						{m.settings_require_two_factor_hint()}
+					</span>
 				</span>
 			</label>
 			<div class="grid gap-4 sm:grid-cols-2">

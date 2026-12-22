@@ -103,9 +103,9 @@
 							{#if data.canRestore}
 								<form method="POST" action="?/restore" use:enhance>
 									<input type="hidden" name="revisionId" value={revision.id} />
-									<Button type="submit" size="sm" variant="outline"
-										>{m.revisions_restore()}</Button
-									>
+									<Button type="submit" size="sm" variant="outline">
+										{m.revisions_restore()}
+									</Button>
 								</form>
 							{/if}
 						</li>

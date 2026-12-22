@@ -36,11 +36,11 @@
 							<PublicDate value={post.publishedAt} />
 						{/if}
 						<span>{m.public_by({ name: post.authorName })}</span>
-						<span
-							>{m.posts_reading_time({
+						<span>
+							{m.posts_reading_time({
 								minutes: String(post.readingTimeMinutes)
-							})}</span
-						>
+							})}
+						</span>
 					</p>
 					{#if post.excerpt !== ''}
 						<p class="leading-relaxed text-pretty" lang={post.languageCode}>

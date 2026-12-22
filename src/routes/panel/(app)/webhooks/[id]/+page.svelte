@@ -78,9 +78,9 @@
 	<div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_24rem]">
 		<Card.Root>
 			<Card.Header>
-				<Card.Title
-					><h2 class="font-semibold">{m.webhooks_deliveries_title()}</h2></Card.Title
-				>
+				<Card.Title>
+					<h2 class="font-semibold">{m.webhooks_deliveries_title()}</h2>
+				</Card.Title>
 			</Card.Header>
 			<Card.Content>
 				{#if data.deliveries.length === 0}
@@ -110,17 +110,17 @@
 									class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground"
 								>
 									<FormattedDate value={delivery.createdAt} />
-									<span
-										>{m.webhooks_delivery_attempts({
+									<span>
+										{m.webhooks_delivery_attempts({
 											count: String(delivery.attemptCount)
-										})}</span
-									>
+										})}
+									</span>
 									{#if delivery.lastStatusCode !== null}
-										<span
-											>{m.webhooks_delivery_code({
+										<span>
+											{m.webhooks_delivery_code({
 												code: String(delivery.lastStatusCode)
-											})}</span
-										>
+											})}
+										</span>
 									{/if}
 									{#if delivery.lastDurationMs !== null}
 										<span>
@@ -150,9 +150,9 @@
 		<aside class="grid content-start gap-4">
 			<Card.Root>
 				<Card.Header>
-					<Card.Title
-						><h2 class="font-semibold">{m.webhooks_settings_title()}</h2></Card.Title
-					>
+					<Card.Title>
+						<h2 class="font-semibold">{m.webhooks_settings_title()}</h2>
+					</Card.Title>
 				</Card.Header>
 				<Card.Content>
 					<form
@@ -179,9 +179,9 @@
 			</Card.Root>
 			<Card.Root>
 				<Card.Header>
-					<Card.Title
-						><h2 class="font-semibold">{m.webhooks_rotate_title()}</h2></Card.Title
-					>
+					<Card.Title>
+						<h2 class="font-semibold">{m.webhooks_rotate_title()}</h2>
+					</Card.Title>
 					<Card.Description>{m.webhooks_rotate_description()}</Card.Description>
 				</Card.Header>
 				<Card.Content>
@@ -206,9 +206,9 @@
 			</Card.Root>
 			<Card.Root>
 				<Card.Header>
-					<Card.Title
-						><h2 class="font-semibold">{m.webhooks_delete_title()}</h2></Card.Title
-					>
+					<Card.Title>
+						<h2 class="font-semibold">{m.webhooks_delete_title()}</h2>
+					</Card.Title>
 					<Card.Description>{m.webhooks_delete_description()}</Card.Description>
 				</Card.Header>
 				<Card.Content>

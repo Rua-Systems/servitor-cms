@@ -227,9 +227,9 @@
 							/>
 						</div>
 						<div>
-							<Button type="submit" disabled={submitting}
-								>{m.two_factor_confirm_submit()}</Button
-							>
+							<Button type="submit" disabled={submitting}>
+								{m.two_factor_confirm_submit()}
+							</Button>
 						</div>
 					</form>
 				</section>
@@ -259,9 +259,9 @@
 								{m.two_factor_restart_submit()}
 							</Button>
 						{:else}
-							<Button type="submit" disabled={submitting}
-								>{m.two_factor_start_submit()}</Button
-							>
+							<Button type="submit" disabled={submitting}>
+								{m.two_factor_start_submit()}
+							</Button>
 						{/if}
 					</div>
 				</form>

@@ -205,25 +205,25 @@
 						<table class="w-full text-sm" data-testid="backup-list">
 							<thead class="text-left text-muted-foreground">
 								<tr>
-									<th class="py-2 pr-4 font-medium"
-										>{m.backups_column_created()}</th
-									>
+									<th class="py-2 pr-4 font-medium">
+										{m.backups_column_created()}
+									</th>
 									<th class="py-2 pr-4 font-medium">{m.backups_column_kind()}</th>
 									<th class="py-2 pr-4 font-medium">{m.backups_column_size()}</th>
-									<th class="py-2 pr-4 font-medium"
-										>{m.backups_column_version()}</th
-									>
-									<th class="py-2 font-medium"
-										><span class="sr-only">{m.backups_manage()}</span></th
-									>
+									<th class="py-2 pr-4 font-medium">
+										{m.backups_column_version()}
+									</th>
+									<th class="py-2 font-medium">
+										<span class="sr-only">{m.backups_manage()}</span>
+									</th>
 								</tr>
 							</thead>
 							<tbody>
 								{#each overview.archives as archive (archive.name)}
 									<tr class="border-t">
-										<td class="py-2 pr-4"
-											><FormattedDate value={archive.createdAt} /></td
-										>
+										<td class="py-2 pr-4">
+											<FormattedDate value={archive.createdAt} />
+										</td>
 										<td class="py-2 pr-4">{archiveKindLabel(archive.kind)}</td>
 										<td class="py-2 pr-4">{formatByteSize(archive.size)}</td>
 										<td class="py-2 pr-4">

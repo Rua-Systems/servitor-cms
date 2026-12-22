@@ -681,9 +681,9 @@
 						options={addableLanguages}
 						class="h-8 w-auto"
 					/>
-					<Button type="submit" size="sm" variant="outline"
-						>{m.posts_add_translation()}</Button
-					>
+					<Button type="submit" size="sm" variant="outline">
+						{m.posts_add_translation()}
+					</Button>
 				</form>
 			{/if}
 		</nav>
@@ -994,9 +994,9 @@
 								/>
 							</div>
 							<div class="grid gap-2">
-								<Label for="post-meta-description"
-									>{m.posts_field_meta_description()}</Label
-								>
+								<Label for="post-meta-description">
+									{m.posts_field_meta_description()}
+								</Label>
 								<Textarea
 									id="post-meta-description"
 									bind:value={metaDescription}

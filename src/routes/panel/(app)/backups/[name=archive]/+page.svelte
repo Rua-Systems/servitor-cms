@@ -95,9 +95,9 @@
 					<input type="hidden" name="name" value={archive.name} />
 					<div class="grid gap-4 sm:grid-cols-2">
 						<div class="grid gap-2">
-							<Label for="download-passphrase"
-								>{m.backups_download_passphrase()}</Label
-							>
+							<Label for="download-passphrase">
+								{m.backups_download_passphrase()}
+							</Label>
 							<PasswordInput
 								id="download-passphrase"
 								toggleLabel={m.common_show_passphrase()}

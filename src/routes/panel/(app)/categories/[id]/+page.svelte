@@ -78,9 +78,9 @@
 			</Card.Header>
 			<Card.Content>
 				<form method="POST" action="?/delete" use:enhance>
-					<Button type="submit" variant="destructive"
-						>{m.categories_delete_submit()}</Button
-					>
+					<Button type="submit" variant="destructive">
+						{m.categories_delete_submit()}
+					</Button>
 				</form>
 			</Card.Content>
 		</Card.Root>
