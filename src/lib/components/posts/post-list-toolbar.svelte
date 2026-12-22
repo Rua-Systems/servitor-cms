@@ -41,7 +41,7 @@
 				<Button
 					type="submit"
 					variant="outline"
-					class={cn(!showAll && 'bg-muted')}
+					class={cn(!showAll && 'border-primary bg-muted')}
 					aria-pressed={!showAll}
 				>
 					{mineLabel}
@@ -51,7 +51,7 @@
 					name="scope"
 					value="all"
 					variant="outline"
-					class={cn(showAll && 'bg-muted')}
+					class={cn(showAll && 'border-primary bg-muted')}
 					aria-pressed={showAll}
 				>
 					{allLabel}

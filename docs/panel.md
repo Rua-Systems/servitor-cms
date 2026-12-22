@@ -27,7 +27,7 @@ The sidebar groups everything you may use. What you see depends on your role:
 
 | Group          | Pages                                                                               |
 | -------------- | ----------------------------------------------------------------------------------- |
-| Content        | **Posts**, **Cards** and **Media** for everyone; **Reviews** for staff              |
+| Content        | **Posts**, **Cards** and **Files** for everyone; **Reviews** for staff              |
 | Structure      | **Languages**, **Categories** and **Card types** for staff                          |
 | Integrations   | **API keys**, **Webhooks** and **CORS** for staff                                   |
 | Administration | **Users** and **Audit log** for staff; **Settings** and **Backups** for the founder |

@@ -143,7 +143,7 @@
 			<Alert.Description>{errorMessage}</Alert.Description>
 		</Alert.Root>
 	{/if}
-	<div class="flex flex-wrap items-end gap-3">
+	<div class="flex flex-wrap items-end gap-x-8 gap-y-3">
 		{#if data.canListAll}
 			<form method="GET" class="contents">
 				{#if data.filters.usage !== 'any'}
@@ -153,7 +153,7 @@
 					<Button
 						type="submit"
 						variant="outline"
-						class={cn(!data.showAll && 'bg-muted')}
+						class={cn(!data.showAll && 'border-primary bg-muted')}
 						aria-pressed={!data.showAll}
 					>
 						{m.media_scope_mine()}
@@ -163,7 +163,7 @@
 						name="scope"
 						value="all"
 						variant="outline"
-						class={cn(data.showAll && 'bg-muted')}
+						class={cn(data.showAll && 'border-primary bg-muted')}
 						aria-pressed={data.showAll}
 					>
 						{m.media_scope_all()}
@@ -183,7 +183,9 @@
 						value={usage}
 						variant="outline"
 						class={cn(
-							data.folder === null && data.filters.usage === usage && 'bg-muted'
+							data.folder === null &&
+								data.filters.usage === usage &&
+								'border-primary bg-muted'
 						)}
 						aria-pressed={data.folder === null && data.filters.usage === usage}
 					>

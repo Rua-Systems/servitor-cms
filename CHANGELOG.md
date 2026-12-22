@@ -8,11 +8,20 @@ All notable changes to Servitor CMS are listed here. Versions follow [Semantic V
 
 - The dashboard starts a post, a card or an upload and lists the posts and cards you changed last. Staff see how many submissions are waiting for review.
 - The post list and the card list can be searched by title and filtered by the status of a translation.
+- **Files** shows where every image is used. The list can be narrowed to images in posts, in cards or not used at all, and to the images of one post or card; the editor of a post or card links to its files. Each image has a page with its details, its address and the posts and cards that use it.
+- Images can be edited: turned, mirrored, cropped freely or to a fixed shape, adjusted in brightness, contrast and saturation, and made black and white. An edit is saved as a new image; the original and the posts that use it stay as they are.
+- Admins and the founder can look at the files of everyone. Only the owner of a file can describe, edit or delete it.
 
 ### Changed
 
-- The sidebar shows daily work first: **Posts**, **Cards**, **Media** and **Reviews**. **Languages**, **Categories** and **Card types** moved to a group named **Structure**; this group, **Integrations** and **Administration** are closed until they are needed. **My account** and **Documentation** moved to the bottom of the sidebar. No address changed.
+- The sidebar shows daily work first: **Posts**, **Cards**, **Files** and **Reviews**. **Languages**, **Categories** and **Card types** moved to a group named **Structure**; this group, **Integrations** and **Administration** are closed until they are needed. **My account** and **Documentation** moved to the bottom of the sidebar. No address changed.
+- **Media** is now named **Files**. Alternative texts and **Delete** moved from the list to the page of an image.
 - **New post** and **New card** are buttons above the lists. The language of the first translation is asked for only when more than one content language is enabled.
+
+### Upgrading
+
+- Take a backup first. One migration runs on start: it adds a column to the media table that links an edited image to its original. Existing images, their addresses and their sizes stay as they are.
+- Links and bookmarks to **Media** keep working; the page is still at `/panel/media`.
 
 ## 0.4.1 - 2026-12-22
 

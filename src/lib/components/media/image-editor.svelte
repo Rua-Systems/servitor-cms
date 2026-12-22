@@ -252,7 +252,7 @@
 </script>
 
 <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-	<div class="grid gap-3">
+	<div class="grid gap-3 lg:sticky lg:top-6">
 		<div class="flex justify-center rounded-2xl border bg-muted p-3">
 			<div
 				bind:this={stage}
@@ -280,7 +280,7 @@
 				<div
 					class={cn(
 						'absolute cursor-move border-2 border-white shadow-[0_0_0_9999px_rgb(0_0_0/0.55)]',
-						!cropped && 'border-transparent shadow-none'
+						!cropped && 'pointer-events-none border-transparent shadow-none'
 					)}
 					style:left={percent(crop.left)}
 					style:top={percent(crop.top)}
@@ -294,7 +294,7 @@
 						<span
 							role="presentation"
 							class={cn(
-								'absolute size-4 rounded-full border-2 border-white bg-primary',
+								'pointer-events-auto absolute size-4 rounded-full border-2 border-white bg-primary',
 								handle === 'top-left' && '-top-2 -left-2 cursor-nwse-resize',
 								handle === 'top-right' && '-top-2 -right-2 cursor-nesw-resize',
 								handle === 'bottom-left' && '-bottom-2 -left-2 cursor-nesw-resize',
@@ -346,7 +346,7 @@
 							type="button"
 							size="sm"
 							variant="outline"
-							class={cn(ratio.id === option.id && 'bg-muted')}
+							class={cn(ratio.id === option.id && 'border-primary bg-muted')}
 							aria-pressed={ratio.id === option.id}
 							onclick={() => chooseRatio(option)}
 						>
@@ -357,7 +357,7 @@
 						{m.media_editor_ratio_original()}
 					</Button>
 				</div>
-				<div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+				<div class="grid grid-cols-2 gap-3">
 					<div class="grid gap-2">
 						<Label for="crop-left">{m.media_editor_crop_left()}</Label>
 						<Input
