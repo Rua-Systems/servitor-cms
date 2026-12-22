@@ -19,7 +19,7 @@ export const load: PageServerLoad = ({ params, url }) => {
 	const tag = findPublicTag(runtime.db, language.code, slugParam(params.slug));
 
 	if (tag === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return termListing(

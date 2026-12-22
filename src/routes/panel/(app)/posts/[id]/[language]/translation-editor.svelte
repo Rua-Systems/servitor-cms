@@ -571,7 +571,7 @@
 
 	const keepSettingsState: SubmitFunction = () => {
 		return async ({ update }) => {
-			await update({ reset: false, invalidateAll: false });
+			await update({ reset: false, refreshAll: false });
 		};
 	};
 

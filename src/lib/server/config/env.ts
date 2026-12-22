@@ -111,6 +111,11 @@ const envSchema = z.object({
 
 export type Env = z.infer<typeof envSchema>;
 
+export const ENV_VARIABLE_NAMES: readonly string[] = [
+	...Object.keys(envSchema.shape),
+	...FILE_SECRET_KEYS.map((key) => `${key}_FILE`)
+];
+
 export class EnvValidationError extends Error {
 	constructor(problems: string[]) {
 		const lines = problems.map((problem) => `- ${problem}`);

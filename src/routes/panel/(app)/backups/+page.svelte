@@ -2,7 +2,7 @@
 	import ArchiveRestore from '@lucide/svelte/icons/archive-restore';
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 	import { enhance } from '$app/forms';
-	import { invalidateAll } from '$app/navigation';
+	import { refreshAll } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import BackupUpload from '#lib/components/backups/backup-upload.svelte';
 	import ConfirmFields from '#lib/components/confirm-fields.svelte';
@@ -92,7 +92,7 @@
 			!status.running
 		) {
 			clearInterval(timer);
-			await invalidateAll();
+			await refreshAll();
 		}
 	}
 
@@ -254,7 +254,7 @@
 			<Card.Content>
 				<BackupUpload
 					chunkBytes={data.limits.chunkBytes}
-					onUploaded={() => void invalidateAll()}
+					onUploaded={() => void refreshAll()}
 				/>
 			</Card.Content>
 		</Card.Root>

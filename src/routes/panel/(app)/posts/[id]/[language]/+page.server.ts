@@ -50,7 +50,7 @@ function editablePost(event: Pick<RequestEvent, 'locals' | 'params'>) {
 	const post = findPost(getRuntime().db, postId);
 
 	if (post === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return { user, post, postId, languageCode };
@@ -83,7 +83,7 @@ async function saveDraft(event: RequestEvent, mode: DraftSaveMode) {
 	const result = saveTranslationDraft(getRuntime(), user, postId, languageCode, input, mode);
 
 	if (result.status === 'not_found') {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	if (result.status === 'conflict') {
@@ -119,7 +119,7 @@ export const load: PageServerLoad = (event) => {
 	const translation = findTranslation(runtime.db, postId, languageCode);
 
 	if (translation === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	const editor = loadTranslationEditor(runtime, user, translation);
@@ -184,7 +184,7 @@ export const actions: Actions = {
 		);
 
 		if (result.status === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result.status === 'conflict') {
@@ -208,7 +208,7 @@ export const actions: Actions = {
 		);
 
 		if (result === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result !== 'unpublished') {
@@ -228,7 +228,7 @@ export const actions: Actions = {
 		const result = updatePostSettings(getRuntime(), user, postId, input);
 
 		if (result === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result !== 'saved') {
@@ -254,7 +254,7 @@ export const actions: Actions = {
 		});
 
 		if (result.status === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result.status === 'invalid_card_value') {
@@ -278,7 +278,7 @@ export const actions: Actions = {
 		const result = addTranslation(getRuntime(), user, postId, languageCode);
 
 		if (result.status === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result.status !== 'added') {
@@ -292,7 +292,7 @@ export const actions: Actions = {
 		const result = deletePost(getRuntime(), createAuthRequest(event), user, postId);
 
 		if (result === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (post.cardTypeId !== null) {

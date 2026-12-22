@@ -20,7 +20,7 @@ export function revisionIdParam(value: string): string {
 	const parsed = readRevisionId(value);
 
 	if (parsed === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return parsed;
@@ -40,7 +40,7 @@ export function restoreAndReturn(
 	const result = restoreRevision(getRuntime(), user, postId, languageCode, revisionId);
 
 	if (result === 'not_found') {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	if (result !== 'restored') {

@@ -46,7 +46,7 @@ curl -H "Authorization: Bearer svt_your_key" "https://cms.example.com/api/v1/lan
 | `GET /api/v1/authors`                     | Public author profiles: ID, name, bio and avatar.   |
 | `GET /api/v1/openapi.json`                | The OpenAPI description. It needs no key.           |
 
-Only `GET`, `HEAD` and `OPTIONS` are accepted; other methods get `405`. Every response respects the key's language and category limits: a post outside them is answered with `404`, as if it did not exist.
+Only `GET`, `HEAD` and `OPTIONS` are accepted; other methods get `405`. A request with another method that has no `Content-Type` header, or the type of a form, is refused with `403` before it reaches the API. Every response respects the key's language and category limits: a post outside them is answered with `404`, as if it did not exist.
 
 ### Listing posts
 

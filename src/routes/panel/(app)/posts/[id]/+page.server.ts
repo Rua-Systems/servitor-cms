@@ -26,7 +26,7 @@ export const load: PageServerLoad = ({ locals, params }) => {
 	const post = findPost(db, postId);
 
 	if (post === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	requirePermission(user, 'post.view', postSubject(post));
@@ -70,7 +70,7 @@ export const actions: Actions = {
 		);
 
 		if (result === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result !== 'hidden') {
@@ -89,7 +89,7 @@ export const actions: Actions = {
 		);
 
 		if (result === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result !== 'unhidden') {

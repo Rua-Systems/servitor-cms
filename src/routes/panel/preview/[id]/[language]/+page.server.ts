@@ -21,14 +21,14 @@ export const load: PageServerLoad = ({ locals, params, url }) => {
 	const revision = revisionSchema.safeParse(url.searchParams.get('revision'));
 
 	if (!revision.success) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	const { db, env } = getRuntime();
 	const post = loadPostPreview(db, user, postId, languageCode, revision.data);
 
 	if (post === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	const siteName = loadSystemSettings(db).siteName;

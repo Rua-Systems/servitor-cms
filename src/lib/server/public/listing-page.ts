@@ -12,7 +12,7 @@ export function termListing(runtime: Runtime, input: TermListingInput, filter: P
 	const listing = listPublicPosts(db, input.language.code, input.page, filter);
 
 	if (listing === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	let documentTitle = `${input.heading} · ${input.siteName}`;

@@ -44,7 +44,10 @@ test('staff create an API key, use it and revoke it', async ({ browser, request 
 	expect(inQuery.status()).toBe(400);
 	expect(await inQuery.json()).toMatchObject({ error: { code: 'key_in_query' } });
 	expect((await request.get('/api/v1/languages')).status()).toBe(401);
-	expect((await request.post('/api/v1/posts', { headers: authorized })).status()).toBe(405);
+	expect((await request.post('/api/v1/posts', { headers: authorized, data: {} })).status()).toBe(
+		405
+	);
+	expect((await request.post('/api/v1/posts', { headers: authorized })).status()).toBe(403);
 	expect((await request.get('/api/v1/unknown', { headers: authorized })).status()).toBe(404);
 	expect(await (await request.get('/api/v1/openapi.json')).json()).toMatchObject({
 		openapi: '3.1.0'

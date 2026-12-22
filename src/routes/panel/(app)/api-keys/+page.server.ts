@@ -85,7 +85,7 @@ export const actions: Actions = {
 		);
 
 		if (result === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result !== 'revoked') {

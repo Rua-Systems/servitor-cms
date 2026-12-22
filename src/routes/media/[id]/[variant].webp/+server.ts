@@ -17,19 +17,19 @@ export const GET: RequestHandler = async ({ params }) => {
 	const parsed = paramsSchema.safeParse(params);
 
 	if (!parsed.success) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	const runtime = getRuntime();
 
 	if (!mediaExists(runtime.db, parsed.data.id)) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	const data = await runtime.media.read(parsed.data.id, parsed.data.variant);
 
 	if (data === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return new Response(new Uint8Array(data), {

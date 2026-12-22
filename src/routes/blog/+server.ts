@@ -13,7 +13,7 @@ export const GET: RequestHandler = () => {
 	const language = defaultLanguageCode(db);
 
 	if (language === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	redirect(307, blogIndexPath(language));

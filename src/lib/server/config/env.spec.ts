@@ -1,7 +1,15 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { EnvValidationError, missingSmtpKeys, parseEnv, readEnv, withSecretFiles } from './env';
+import { variables } from '../../../env';
+import {
+	ENV_VARIABLE_NAMES,
+	EnvValidationError,
+	missingSmtpKeys,
+	parseEnv,
+	readEnv,
+	withSecretFiles
+} from './env';
 
 const SECRET = 'x'.repeat(40);
 
@@ -242,5 +250,17 @@ describe('secret files', () => {
 		} finally {
 			rmSync(directory, { recursive: true, force: true });
 		}
+	});
+});
+
+describe('declared variables', () => {
+	it('hands every variable of the schema and its secret file to the app', () => {
+		expect(Object.keys(variables).sort()).toEqual([...ENV_VARIABLE_NAMES].sort());
+	});
+
+	it('keeps every variable out of the browser', () => {
+		const exposed = Object.values(variables).filter((variable) => 'public' in variable);
+
+		expect(exposed).toEqual([]);
 	});
 });

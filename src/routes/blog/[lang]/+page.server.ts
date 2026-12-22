@@ -20,7 +20,7 @@ export const load: PageServerLoad = ({ params, url }) => {
 	const listing = listPublicPosts(db, language.code, page);
 
 	if (listing === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	let documentTitle = settings.siteName;

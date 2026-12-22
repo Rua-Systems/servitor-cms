@@ -62,6 +62,8 @@ export const init: ServerInit = async () => {
 
 const MAINTENANCE_RETRY_SECONDS = '15';
 
+const INTERNAL_ERROR_STATUS = 500;
+
 const handleMaintenance: Handle = ({ event, resolve }) => {
 	if (!inMaintenance()) {
 		return resolve(event);
@@ -160,9 +162,7 @@ const handleLocale: Handle = ({ event, resolve }) => {
 };
 
 const handleParaglide: Handle = ({ event, resolve }) => {
-	return paraglideMiddleware(event.request, ({ request, locale }) => {
-		event.request = request;
-
+	return paraglideMiddleware(event.request, ({ locale }) => {
 		return resolve(event, {
 			transformPageChunk: ({ html }) => {
 				return html
@@ -221,15 +221,21 @@ export const handle: Handle = sequence(
 	handlePanelAccess
 );
 
-export const handleError: HandleServerError = ({ error, event, status, message }) => {
+export const handleError: HandleServerError = (caught) => {
+	let status = INTERNAL_ERROR_STATUS;
+
+	if (caught.kind !== 'unknown') {
+		status = caught.error.status;
+	}
+
 	return reportServerError(
 		{
-			error,
+			error: caught.error,
+			expected: caught.kind === 'app',
 			status,
-			message,
-			requestId: event.locals.requestId,
-			method: event.request.method,
-			routeId: event.route.id
+			requestId: caught.event.locals.requestId,
+			method: caught.event.request.method,
+			routeId: caught.event.route.id
 		},
 		getLogger()
 	);

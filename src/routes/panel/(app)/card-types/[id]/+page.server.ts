@@ -25,7 +25,7 @@ function cardTypeId(event: Pick<RequestEvent, 'params'>): string {
 	const parsed = cardTypeIdSchema.safeParse(event.params.id);
 
 	if (!parsed.success) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return parsed.data;
@@ -37,7 +37,7 @@ export const load: PageServerLoad = (event) => {
 	const cardType = findCardType(getRuntime().db, cardTypeId(event));
 
 	if (cardType === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return { cardType };
@@ -60,7 +60,7 @@ export const actions: Actions = {
 		const result = updateCardType(runtime, createAuthRequest(event), user, id, parsed.input);
 
 		if (result.status === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result.status !== 'saved') {
@@ -79,7 +79,7 @@ export const actions: Actions = {
 		);
 
 		if (result === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result === 'in_use') {

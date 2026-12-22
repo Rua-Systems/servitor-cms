@@ -1,4 +1,3 @@
-import { json } from '@sveltejs/kit';
 import { z } from 'zod';
 import { requireActor } from '#lib/server/auth/actor.ts';
 import { startUpload } from '#lib/server/backups/backup-uploads.ts';
@@ -17,12 +16,12 @@ export const POST: RequestHandler = async ({ locals, request }) => {
 	const input = startSchema.safeParse(await request.json().catch(() => null));
 
 	if (!input.success) {
-		return json({ status: 'invalid_size' }, { status: 400 });
+		return Response.json({ status: 'invalid_size' }, { status: 400 });
 	}
 
 	const result = await startUpload(runtime, user, input.data.size);
 
-	return json(result, { status: statusCode(result.status) });
+	return Response.json(result, { status: statusCode(result.status) });
 };
 
 function statusCode(status: string): number {

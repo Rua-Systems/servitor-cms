@@ -19,7 +19,7 @@ export const load: PageServerLoad = ({ locals, params }) => {
 	const revision = loadRevision(runtime, user, postId, languageCode, revisionId);
 
 	if (revision === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	const { post, translation, ...details } = revision;

@@ -6,7 +6,7 @@ export const load: PageServerLoad = ({ params }) => {
 	const view = readDocsPage(params.slug);
 
 	if (view === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return { view };

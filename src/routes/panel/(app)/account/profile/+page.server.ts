@@ -41,7 +41,7 @@ export const load: PageServerLoad = ({ locals, url }) => {
 	const profile = loadProfile(getRuntime().db, user.id);
 
 	if (profile === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return {

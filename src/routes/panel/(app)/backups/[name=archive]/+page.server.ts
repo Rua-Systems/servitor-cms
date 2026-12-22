@@ -50,7 +50,7 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 	const archive = await findArchive(getRuntime(), user, params.name);
 
 	if (archive === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return { archive, downloadError: knownDownloadError(url.searchParams.get('download_error')) };

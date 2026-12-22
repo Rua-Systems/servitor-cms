@@ -67,7 +67,7 @@ export function requirePermission<Action extends PermissionAction>(
 ): void {
 	if (!can(actor, action, resource)) {
 		reportSecurityEvent({ type: 'permission_denied', actorId: actor?.id ?? null, action });
-		error(403, { message: 'Forbidden' });
+		error(403, 'Forbidden');
 	}
 }
 

@@ -17,7 +17,7 @@ export const load: PageServerLoad = ({ params }) => {
 	const post = findPublicPost(db, language.code, slugParam(params.slug));
 
 	if (post === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return {

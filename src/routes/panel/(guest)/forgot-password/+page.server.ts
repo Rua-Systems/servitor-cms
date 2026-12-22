@@ -12,7 +12,7 @@ const requestSchema = z.object({ email: emailField });
 
 function requireEmail(): void {
 	if (!getRuntime().mailer.enabled) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 }
 

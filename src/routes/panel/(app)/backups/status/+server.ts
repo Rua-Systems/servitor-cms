@@ -1,4 +1,3 @@
-import { json } from '@sveltejs/kit';
 import { requireActor } from '#lib/server/auth/actor.ts';
 import { requireBackupAccess } from '#lib/server/backups/backup-access.ts';
 import { backupJobs } from '#lib/server/backups/backup-jobs.ts';
@@ -12,5 +11,8 @@ export const GET: RequestHandler = ({ locals }) => {
 
 	const { current } = backupJobs(getRuntime()).state();
 
-	return json({ running: current !== null }, { headers: { 'cache-control': 'no-store' } });
+	return Response.json(
+		{ running: current !== null },
+		{ headers: { 'cache-control': 'no-store' } }
+	);
 };

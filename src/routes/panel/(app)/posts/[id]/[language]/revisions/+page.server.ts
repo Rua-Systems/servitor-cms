@@ -19,7 +19,7 @@ export const load: PageServerLoad = ({ locals, params }) => {
 	const history = loadRevisionHistory(runtime, user, postId, languageCode);
 
 	if (history === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return {

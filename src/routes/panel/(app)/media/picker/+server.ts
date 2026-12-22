@@ -1,4 +1,3 @@
-import { json } from '@sveltejs/kit';
 import type { MediaPickerPage } from '#lib/modules/interfaces/media.interfaces.ts';
 import { requireActor } from '#lib/server/auth/actor.ts';
 import { defaultLanguageCode } from '#lib/server/languages/languages.ts';
@@ -29,5 +28,5 @@ export const GET: RequestHandler = ({ locals, url }) => {
 		pageCount: library.pageCount
 	};
 
-	return json(body, { headers: { 'Cache-Control': 'no-store' } });
+	return Response.json(body, { headers: { 'Cache-Control': 'no-store' } });
 };

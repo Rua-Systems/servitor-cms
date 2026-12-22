@@ -114,7 +114,7 @@ export function postIdParam(value: string): string {
 	const parsed = postIdSchema.safeParse(value);
 
 	if (!parsed.success) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return parsed.data;
@@ -124,7 +124,7 @@ export function languageParam(value: string): string {
 	const parsed = readLanguageCode(value);
 
 	if (parsed === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return parsed;

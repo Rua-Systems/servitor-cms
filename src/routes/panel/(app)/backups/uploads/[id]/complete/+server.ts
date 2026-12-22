@@ -1,4 +1,3 @@
-import { json } from '@sveltejs/kit';
 import { z } from 'zod';
 import { requireActor } from '#lib/server/auth/actor.ts';
 import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
@@ -31,16 +30,16 @@ export const POST: RequestHandler = async (event) => {
 	);
 
 	if (result.status === 'uploaded') {
-		return json(result);
+		return Response.json(result);
 	}
 
 	if (result.status === 'not_found') {
-		return json(result, { status: 404 });
+		return Response.json(result, { status: 404 });
 	}
 
 	if (result.status === 'two_factor_required') {
-		return json(result, { status: 403 });
+		return Response.json(result, { status: 403 });
 	}
 
-	return json(result, { status: 422 });
+	return Response.json(result, { status: 422 });
 };

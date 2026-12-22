@@ -25,7 +25,7 @@ export const load: PageServerLoad = ({ locals, params }) => {
 	const review = loadReview(runtime, user, postId, languageCode);
 
 	if (review === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return { review, languages: listContentLanguages(runtime.db) };
@@ -53,7 +53,7 @@ async function decide(event: RequestEvent, decision: ReviewDecision) {
 	);
 
 	if (result === 'not_found') {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	if (result !== 'approved' && result !== 'rejected') {

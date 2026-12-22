@@ -19,7 +19,7 @@ export const POST: RequestHandler = async (event) => {
 	const form = localeSchema.safeParse(await readFormFields(event.request));
 
 	if (!form.success) {
-		error(400, { message: 'Invalid language' });
+		error(400, 'Invalid language');
 	}
 
 	const user = event.locals.user;

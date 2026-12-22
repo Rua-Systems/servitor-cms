@@ -19,7 +19,7 @@ export const load: PageServerLoad = ({ params, url }) => {
 	const category = findPublicCategory(runtime.db, language.code, slugParam(params.slug));
 
 	if (category === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return termListing(

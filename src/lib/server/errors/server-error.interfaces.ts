@@ -1,8 +1,12 @@
 export interface ServerErrorContext {
 	error: unknown;
+	expected: boolean;
 	status: number;
-	message: string;
 	requestId: string | undefined;
 	method: string;
 	routeId: string | null;
+}
+
+export interface ServerErrorReport {
+	correlationId: string;
 }

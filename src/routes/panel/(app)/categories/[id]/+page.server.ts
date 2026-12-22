@@ -25,7 +25,7 @@ function categoryId(event: Pick<RequestEvent, 'params'>): string {
 	const parsed = categoryIdSchema.safeParse(event.params.id);
 
 	if (!parsed.success) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return parsed.data;
@@ -38,7 +38,7 @@ export const load: PageServerLoad = (event) => {
 	const category = findCategory(db, categoryId(event));
 
 	if (category === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return {
@@ -65,7 +65,7 @@ export const actions: Actions = {
 		const result = updateCategory(runtime, createAuthRequest(event), user, id, translations);
 
 		if (result.status === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result.status === 'saved') {
@@ -88,7 +88,7 @@ export const actions: Actions = {
 		);
 
 		if (result === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result === 'in_use') {

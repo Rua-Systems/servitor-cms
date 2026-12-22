@@ -12,7 +12,7 @@ import { findPublicLanguage } from './public-posts';
 const pageSchema = z.coerce.number().int().min(1).max(MAX_PUBLIC_PAGE);
 
 function notFound(): never {
-	error(404, { message: 'Not found' });
+	error(404, 'Not found');
 }
 
 export function requirePublicSite(db: DatabaseExecutor): SystemSettingsView {

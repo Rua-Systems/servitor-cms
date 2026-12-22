@@ -21,7 +21,7 @@ function webhookId(value: string): string {
 	const parsed = idSchema.safeParse(value);
 
 	if (!parsed.success) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return parsed.data;
@@ -42,7 +42,7 @@ export const load: PageServerLoad = (event) => {
 	const webhook = findWebhook(db, id);
 
 	if (webhook === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return {
@@ -70,7 +70,7 @@ export const actions: Actions = {
 		);
 
 		if (result === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result !== 'updated') {
@@ -96,7 +96,7 @@ export const actions: Actions = {
 		);
 
 		if (result.status === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result.status !== 'rotated') {
@@ -115,7 +115,7 @@ export const actions: Actions = {
 		);
 
 		if (result === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		redirect(303, resolve('panel/webhooks'));
