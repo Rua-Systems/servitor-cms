@@ -2,10 +2,10 @@
 	import LogOut from '@lucide/svelte/icons/log-out';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import ServitorMark from '$lib/components/brand/servitor-mark.svelte';
-	import { Button } from '$lib/components/ui/button';
-	import { cn } from '$lib/utils';
-	import { m } from '$lib/paraglide/messages';
+	import ServitorMark from '#lib/components/brand/servitor-mark.svelte';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { cn } from '#lib/utils.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import { isActiveLink } from './panel-navigation';
 	import type { PanelSidebarProps } from './panel-sidebar.interfaces';
 
@@ -14,7 +14,7 @@
 
 <div class="flex h-full flex-col gap-6 bg-sidebar px-3 py-4 text-sidebar-foreground">
 	<a
-		href={resolve('/panel')}
+		href={resolve('panel')}
 		class="flex items-center gap-2 px-3 text-base font-semibold"
 		onclick={onNavigate}
 	>
@@ -50,7 +50,8 @@
 			<p class="truncate text-sm font-medium">{viewerName}</p>
 			<p class="text-xs text-muted-foreground">{viewerRole}</p>
 		</div>
-		<form method="POST" action={resolve('/panel/logout')}>
+
+		<form method="POST" action={resolve('panel/logout')}>
 			<Button type="submit" variant="outline" size="sm" class="w-full">
 				<LogOut class="size-4" aria-hidden="true" />
 				{m.common_sign_out()}

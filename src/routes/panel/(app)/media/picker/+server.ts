@@ -1,12 +1,12 @@
 import { json } from '@sveltejs/kit';
-import type { MediaPickerPage } from '$lib/modules/interfaces/media.interfaces';
-import { requireActor } from '$lib/server/auth/actor';
-import { defaultLanguageCode } from '$lib/server/languages/languages';
-import { altTextFor, readPageNumber } from '$lib/server/media/media-form';
-import { listOwnMedia } from '$lib/server/media/media-library';
-import { requirePermission } from '$lib/server/permissions/permissions';
-import { readLanguageCode } from '$lib/server/posts/post-form';
-import { getRuntime } from '$lib/server/runtime';
+import type { MediaPickerPage } from '#lib/modules/interfaces/media.interfaces.ts';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { defaultLanguageCode } from '#lib/server/languages/languages.ts';
+import { altTextFor, readPageNumber } from '#lib/server/media/media-form.ts';
+import { listOwnMedia } from '#lib/server/media/media-library.ts';
+import { requirePermission } from '#lib/server/permissions/permissions.ts';
+import { readLanguageCode } from '#lib/server/posts/post-form.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = ({ locals, url }) => {

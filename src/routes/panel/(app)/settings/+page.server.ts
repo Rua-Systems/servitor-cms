@@ -1,20 +1,20 @@
 import { fail } from '@sveltejs/kit';
 import { z } from 'zod';
-import { requireActor } from '$lib/server/auth/actor';
-import { createAuthRequest } from '$lib/server/auth/auth-request';
-import { optionalCodeField, passwordField } from '$lib/server/auth/form-fields';
-import { readFormFields } from '$lib/server/http/form';
-import { MAX_LANGUAGE_TAG_LENGTH } from '$lib/server/languages/language-tags';
-import { listEnabledLanguages } from '$lib/server/languages/languages';
-import { requirePermission } from '$lib/server/permissions/permissions';
-import { getRuntime } from '$lib/server/runtime';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
+import { optionalCodeField, passwordField } from '#lib/server/auth/form-fields.ts';
+import { readFormFields } from '#lib/server/http/form.ts';
+import { MAX_LANGUAGE_TAG_LENGTH } from '#lib/server/languages/language-tags.ts';
+import { listEnabledLanguages } from '#lib/server/languages/languages.ts';
+import { requirePermission } from '#lib/server/permissions/permissions.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import {
 	API_RATE_LIMIT_RANGE,
 	loadSystemSettings,
 	REVISION_RETENTION_RANGE,
 	SITE_NAME_MAX_LENGTH,
 	updateSystemSettings
-} from '$lib/server/settings/system-settings';
+} from '#lib/server/settings/system-settings.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const checkbox = z

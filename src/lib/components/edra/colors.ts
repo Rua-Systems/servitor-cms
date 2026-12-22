@@ -1,4 +1,4 @@
-import { m } from '$lib/paraglide/messages';
+import { m } from '#lib/paraglide/messages.js';
 import type { QuickColor } from './colors.interfaces';
 
 const HIGHLIGHT_ALPHA = '50';

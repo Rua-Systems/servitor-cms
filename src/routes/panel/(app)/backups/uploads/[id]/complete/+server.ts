@@ -1,10 +1,10 @@
 import { json } from '@sveltejs/kit';
 import { z } from 'zod';
-import { requireActor } from '$lib/server/auth/actor';
-import { createAuthRequest } from '$lib/server/auth/auth-request';
-import { completeUpload } from '$lib/server/backups/backup-uploads';
-import { requireSameOrigin } from '$lib/server/http/same-origin';
-import { getRuntime } from '$lib/server/runtime';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
+import { completeUpload } from '#lib/server/backups/backup-uploads.ts';
+import { requireSameOrigin } from '#lib/server/http/same-origin.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { RequestHandler } from './$types';
 
 const completeSchema = z.object({ passphrase: z.string().max(2048).nullable().default(null) });

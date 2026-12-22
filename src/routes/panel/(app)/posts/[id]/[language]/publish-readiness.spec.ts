@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { CardFieldDefinition } from '$lib/modules/interfaces/cards.interfaces';
+import type { CardFieldDefinition } from '#lib/modules/interfaces/cards.interfaces.ts';
 import { publishIssues, tabHasIssues } from './publish-readiness';
 import type { PublishReadinessInput } from './publish-readiness.interfaces';
 

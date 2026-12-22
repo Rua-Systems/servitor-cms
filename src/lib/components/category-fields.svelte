@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import { m } from '$lib/paraglide/messages';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { CategoryFieldsProps } from './category-fields.interfaces';
 
 	let { languages, defaultLanguage, values, idPrefix }: CategoryFieldsProps = $props();

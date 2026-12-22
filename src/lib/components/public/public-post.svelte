@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import ContentHtml from '$lib/components/content/content-html.svelte';
-	import { m } from '$lib/paraglide/messages';
+	import ContentHtml from '#lib/components/content/content-html.svelte';
+	import { m } from '#lib/paraglide/messages.js';
 	import PublicDate from './public-date.svelte';
 	import PublicImage from './public-image.svelte';
 	import type { PublicPostProps } from './public-post.interfaces';
@@ -17,7 +17,7 @@
 	<header class="grid gap-4">
 		{#if post.category !== null}
 			<a
-				href={resolve(`/blog/${post.languageCode}/category/${post.category.slug}`)}
+				href={resolve(`blog/${post.languageCode}/category/${post.category.slug}`)}
 				lang={post.languageCode}
 				class="w-fit text-sm font-medium tracking-wide text-muted-foreground uppercase hover:text-foreground"
 			>
@@ -52,7 +52,7 @@
 					{#each otherLanguages as alternate (alternate.languageCode)}
 						<li>
 							<a
-								href={resolve(`/blog/${alternate.languageCode}/${alternate.slug}`)}
+								href={resolve(`blog/${alternate.languageCode}/${alternate.slug}`)}
 								hreflang={alternate.languageCode}
 								lang={alternate.languageCode}
 								class="underline underline-offset-4"
@@ -76,7 +76,7 @@
 				{#each post.tags as tag (tag.slug)}
 					<li>
 						<a
-							href={resolve(`/blog/${post.languageCode}/tag/${tag.slug}`)}
+							href={resolve(`blog/${post.languageCode}/tag/${tag.slug}`)}
 							class="inline-flex rounded-full border px-3 py-1 text-sm hover:bg-muted"
 						>
 							{tag.name}

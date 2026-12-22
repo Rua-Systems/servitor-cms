@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { m } from '$lib/paraglide/messages';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { PublicPaginationProps } from './public-pagination.interfaces';
 
 	let { blogPath, page, pageCount }: PublicPaginationProps = $props();
@@ -33,7 +33,7 @@
 		<span>
 			{#if newer !== null}
 				<a
-					href={resolve(`/blog/${newer}`)}
+					href={resolve(`blog/${newer}`)}
 					rel="prev"
 					class="underline-offset-4 hover:underline"
 				>
@@ -47,7 +47,7 @@
 		<span>
 			{#if older !== null}
 				<a
-					href={resolve(`/blog/${older}`)}
+					href={resolve(`blog/${older}`)}
 					rel="next"
 					class="underline-offset-4 hover:underline"
 				>

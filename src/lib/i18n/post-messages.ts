@@ -1,5 +1,5 @@
-import type { RevisionReviewState, TranslationStatus } from '$lib/constants/content';
-import { m } from '$lib/paraglide/messages';
+import type { RevisionReviewState, TranslationStatus } from '#lib/constants/content.ts';
+import { m } from '#lib/paraglide/messages.js';
 import type { LanguageLabelSource } from './post-messages.interfaces';
 
 export function translationStatusLabel(status: TranslationStatus): string {

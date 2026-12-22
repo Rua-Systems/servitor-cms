@@ -4,22 +4,22 @@
 	import { enhance } from '$app/forms';
 	import { invalidateAll } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import BackupUpload from '$lib/components/backups/backup-upload.svelte';
-	import ConfirmFields from '$lib/components/confirm-fields.svelte';
-	import FormattedDate from '$lib/components/formatted-date.svelte';
-	import NativeSelect from '$lib/components/native-select.svelte';
-	import * as Alert from '$lib/components/ui/alert';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
+	import BackupUpload from '#lib/components/backups/backup-upload.svelte';
+	import ConfirmFields from '#lib/components/confirm-fields.svelte';
+	import FormattedDate from '#lib/components/formatted-date.svelte';
+	import NativeSelect from '#lib/components/native-select.svelte';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
 	import {
 		archiveKindLabel,
 		backupErrorMessage,
 		backupProblemMessage
-	} from '$lib/i18n/backup-messages';
-	import { formatByteSize, formatDateTimeUtc } from '$lib/i18n/format';
-	import { m } from '$lib/paraglide/messages';
+	} from '#lib/i18n/backup-messages.ts';
+	import { formatByteSize, formatDateTimeUtc } from '#lib/i18n/format.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { PageProps } from './$types';
 
 	const STATUS_POLL_MS = 2000;
@@ -75,7 +75,7 @@
 	});
 
 	async function refreshWhenFinished(timer: ReturnType<typeof setInterval>) {
-		const response = await fetch(resolve('/panel/backups/status'), { cache: 'no-store' }).catch(
+		const response = await fetch(resolve('panel/backups/status'), { cache: 'no-store' }).catch(
 			() => null
 		);
 
@@ -120,7 +120,7 @@
 			<Alert.Description class="grid gap-3">
 				<p>{m.backups_two_factor_required()}</p>
 				<div>
-					<Button href={resolve('/panel/account/two-factor')} variant="outline" size="sm">
+					<Button href={resolve('panel/account/two-factor')} variant="outline" size="sm">
 						{m.backups_two_factor_link()}
 					</Button>
 				</div>
@@ -231,7 +231,7 @@
 										</td>
 										<td class="py-2 text-right">
 											<Button
-												href={resolve(`/panel/backups/${archive.name}`)}
+												href={resolve(`panel/backups/${archive.name}`)}
 												variant="outline"
 												size="sm"
 											>

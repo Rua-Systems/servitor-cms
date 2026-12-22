@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import ConfirmFields from '$lib/components/confirm-fields.svelte';
-	import FormattedDate from '$lib/components/formatted-date.svelte';
-	import * as Alert from '$lib/components/ui/alert';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card';
-	import { reauthenticationMessage } from '$lib/i18n/auth-messages';
-	import { m } from '$lib/paraglide/messages';
+	import ConfirmFields from '#lib/components/confirm-fields.svelte';
+	import FormattedDate from '#lib/components/formatted-date.svelte';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import { reauthenticationMessage } from '#lib/i18n/auth-messages.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();

@@ -1,9 +1,13 @@
 import { json } from '@sveltejs/kit';
-import { requireActor } from '$lib/server/auth/actor';
-import { requireBackupAccess } from '$lib/server/backups/backup-access';
-import { appendUpload, cancelUpload, UPLOAD_CHUNK_BYTES } from '$lib/server/backups/backup-uploads';
-import { requireSameOrigin } from '$lib/server/http/same-origin';
-import { getRuntime } from '$lib/server/runtime';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { requireBackupAccess } from '#lib/server/backups/backup-access.ts';
+import {
+	appendUpload,
+	cancelUpload,
+	UPLOAD_CHUNK_BYTES
+} from '#lib/server/backups/backup-uploads.ts';
+import { requireSameOrigin } from '#lib/server/http/same-origin.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { RequestHandler } from './$types';
 
 export const PUT: RequestHandler = async ({ locals, params, request, url }) => {

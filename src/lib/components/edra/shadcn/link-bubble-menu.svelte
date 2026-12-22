@@ -2,9 +2,9 @@
 	import type { BubbleMenuPluginProps } from '@tiptap/extension-bubble-menu';
 	import ExternalLink from '@lucide/svelte/icons/external-link';
 	import Unlink from '@lucide/svelte/icons/unlink';
-	import { Button } from '$lib/components/ui/button';
-	import { isAllowedHref } from '$lib/content/links';
-	import { m } from '$lib/paraglide/messages';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { isAllowedHref } from '#lib/content/links.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import { BubbleMenu, getEditor, useEditorState } from '../tiptap';
 	import { bubbleOptions } from './bubble-options';
 	import LinkPopover from './link-popover.svelte';

@@ -1,6 +1,6 @@
-import { listPublicLanguages } from '$lib/server/public/public-posts';
-import { publicLanguageParam, requirePublicSite } from '$lib/server/public/public-site';
-import { getRuntime } from '$lib/server/runtime';
+import { listPublicLanguages } from '#lib/server/public/public-posts.ts';
+import { publicLanguageParam, requirePublicSite } from '#lib/server/public/public-site.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { LayoutServerLoad } from './$types';
 
 export const csr = false;

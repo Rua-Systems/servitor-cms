@@ -1,9 +1,9 @@
 import { json } from '@sveltejs/kit';
 import { z } from 'zod';
-import { requireActor } from '$lib/server/auth/actor';
-import { startUpload } from '$lib/server/backups/backup-uploads';
-import { requireSameOrigin } from '$lib/server/http/same-origin';
-import { getRuntime } from '$lib/server/runtime';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { startUpload } from '#lib/server/backups/backup-uploads.ts';
+import { requireSameOrigin } from '#lib/server/http/same-origin.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { RequestHandler } from './$types';
 
 const startSchema = z.object({ size: z.number().int().positive() });

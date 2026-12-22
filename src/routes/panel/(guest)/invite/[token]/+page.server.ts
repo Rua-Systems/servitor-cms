@@ -1,6 +1,6 @@
-import { describeAccountLink, acceptInvite } from '$lib/server/users/account-links';
-import { submitAccountLink } from '$lib/server/users/account-link-actions';
-import { getRuntime } from '$lib/server/runtime';
+import { describeAccountLink, acceptInvite } from '#lib/server/users/account-links.ts';
+import { submitAccountLink } from '#lib/server/users/account-link-actions.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ params }) => {

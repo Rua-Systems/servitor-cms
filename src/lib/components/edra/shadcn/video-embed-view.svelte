@@ -7,8 +7,8 @@
 		VIDEO_PROVIDER_NAMES,
 		videoEmbedUrl,
 		videoReference
-	} from '$lib/content/video-embeds';
-	import { cn } from '$lib/utils';
+	} from '#lib/content/video-embeds.ts';
+	import { cn } from '#lib/utils.ts';
 	import { NodeViewWrapper } from '../tiptap';
 	import type { VideoEmbedViewProps } from './node-views.interfaces';
 

@@ -1,15 +1,15 @@
 import { error } from '@sveltejs/kit';
-import { m } from '$lib/paraglide/messages';
-import { blogTagPath } from '$lib/public/paths';
-import { termListing } from '$lib/server/public/listing-page';
-import { findPublicTag } from '$lib/server/public/public-posts';
+import { m } from '#lib/paraglide/messages.js';
+import { blogTagPath } from '#lib/public/paths.ts';
+import { termListing } from '#lib/server/public/listing-page.ts';
+import { findPublicTag } from '#lib/server/public/public-posts.ts';
 import {
 	pageParam,
 	publicLanguageParam,
 	requirePublicSite,
 	slugParam
-} from '$lib/server/public/public-site';
-import { getRuntime } from '$lib/server/runtime';
+} from '#lib/server/public/public-site.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ params, url }) => {

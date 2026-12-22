@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
-import { canReadDocs, docsSections } from '$lib/server/docs/docs';
-import { getRuntime } from '$lib/server/runtime';
-import { loadSystemSettings } from '$lib/server/settings/system-settings';
+import { canReadDocs, docsSections } from '#lib/server/docs/docs.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
+import { loadSystemSettings } from '#lib/server/settings/system-settings.ts';
 import type { LayoutServerLoad } from './$types';
 
 export const csr = false;

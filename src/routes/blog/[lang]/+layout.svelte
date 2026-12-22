@@ -1,8 +1,8 @@
 <script lang="ts">
 	import Rss from '@lucide/svelte/icons/rss';
 	import { resolve } from '$app/paths';
-	import { m } from '$lib/paraglide/messages';
-	import { cn } from '$lib/utils';
+	import { m } from '#lib/paraglide/messages.js';
+	import { cn } from '#lib/utils.ts';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
@@ -16,19 +16,20 @@
 >
 	{m.public_skip_to_content()}
 </a>
+
 <div class="flex min-h-dvh flex-col bg-background text-foreground">
 	<header class="border-b">
 		<div
 			class="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-4 px-4 py-5"
 		>
 			<a
-				href={resolve(`/blog/${languageCode}`)}
+				href={resolve(`blog/${languageCode}`)}
 				class="text-lg font-semibold tracking-tight hover:opacity-80"
 			>
 				{data.siteName}
 			</a>
 			<a
-				href={resolve(`/blog/${languageCode}/rss.xml`)}
+				href={resolve(`blog/${languageCode}/rss.xml`)}
 				class="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
 			>
 				<Rss class="size-4" aria-hidden="true" />
@@ -49,7 +50,7 @@
 				{#each data.languages as language (language.code)}
 					<li>
 						<a
-							href={resolve(`/blog/${language.code}`)}
+							href={resolve(`blog/${language.code}`)}
 							hreflang={language.code}
 							lang={language.code}
 							aria-current={language.code === languageCode}

@@ -6,15 +6,15 @@
 	import { afterNavigate, onNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import ServitorMark from '$lib/components/brand/servitor-mark.svelte';
-	import NavigationProgress from '$lib/components/panel/navigation-progress.svelte';
-	import { startPageTransition } from '$lib/components/panel/page-transition';
-	import { panelNavigation } from '$lib/components/panel/panel-navigation';
-	import PanelSidebar from '$lib/components/panel/panel-sidebar.svelte';
-	import { Button } from '$lib/components/ui/button';
-	import { roleLabel } from '$lib/i18n/labels';
-	import { cn } from '$lib/utils';
-	import { m } from '$lib/paraglide/messages';
+	import ServitorMark from '#lib/components/brand/servitor-mark.svelte';
+	import NavigationProgress from '#lib/components/panel/navigation-progress.svelte';
+	import { startPageTransition } from '#lib/components/panel/page-transition.ts';
+	import { panelNavigation } from '#lib/components/panel/panel-navigation.ts';
+	import PanelSidebar from '#lib/components/panel/panel-sidebar.svelte';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { roleLabel } from '#lib/i18n/labels.ts';
+	import { cn } from '#lib/utils.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
@@ -43,9 +43,15 @@
 		}
 	}
 
-	onNavigate((navigation) => startPageTransition(navigation));
+	onNavigate((navigation) => {
+		if (navigation.shallow && navigation.type === 'goto') return;
 
-	afterNavigate(() => {
+		return startPageTransition(navigation);
+	});
+
+	afterNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') return;
+
 		closeMenu();
 	});
 </script>
@@ -60,7 +66,7 @@
 					<ServitorMark class="size-5 shrink-0" />
 					{m.app_name()}
 				</span>
-				<form method="POST" action={resolve('/panel/logout')}>
+				<form method="POST" action={resolve('panel/logout')}>
 					<Button type="submit" variant="outline" size="sm">{m.common_sign_out()}</Button>
 				</form>
 			</div>
@@ -76,7 +82,7 @@
 		<header
 			class="sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b bg-background px-4 lg:hidden"
 		>
-			<a href={resolve('/panel')} class="flex items-center gap-2 font-semibold">
+			<a href={resolve('panel')} class="flex items-center gap-2 font-semibold">
 				<ServitorMark class="size-5 shrink-0" />
 				{m.app_name()}
 			</a>

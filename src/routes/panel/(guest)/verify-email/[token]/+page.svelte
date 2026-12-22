@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
-	import * as Alert from '$lib/components/ui/alert';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card';
-	import { m } from '$lib/paraglide/messages';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -37,7 +37,8 @@
 			<Alert.Root>
 				<Alert.Description>{m.verify_email_done()}</Alert.Description>
 			</Alert.Root>
-			<a href={resolve('/panel')} class="text-sm underline underline-offset-4">
+
+			<a href={resolve('panel')} class="text-sm underline underline-offset-4">
 				{m.verify_email_continue()}
 			</a>
 		{:else if data.change === null}

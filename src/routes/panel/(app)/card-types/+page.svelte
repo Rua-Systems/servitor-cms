@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
-	import NativeSelect from '$lib/components/native-select.svelte';
-	import * as Alert from '$lib/components/ui/alert';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import { CARD_TYPE_KEY_MAX_LENGTH, CARD_TYPE_NAME_MAX_LENGTH } from '$lib/constants/cards';
-	import { cardTypeErrorMessage } from '$lib/i18n/card-messages';
-	import { m } from '$lib/paraglide/messages';
+	import NativeSelect from '#lib/components/native-select.svelte';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { CARD_TYPE_KEY_MAX_LENGTH, CARD_TYPE_NAME_MAX_LENGTH } from '#lib/constants/cards.ts';
+	import { cardTypeErrorMessage } from '#lib/i18n/card-messages.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -48,7 +48,7 @@
 						>
 							<div class="grid gap-1">
 								<a
-									href={resolve(`/panel/card-types/${cardType.id}`)}
+									href={resolve(`panel/card-types/${cardType.id}`)}
 									class="font-medium underline-offset-4 hover:underline"
 								>
 									{cardType.name}

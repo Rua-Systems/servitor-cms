@@ -1,5 +1,5 @@
-import type { CardFieldKind } from '$lib/constants/cards';
-import type { CardFieldDefinition } from '$lib/modules/interfaces/cards.interfaces';
+import type { CardFieldKind } from '#lib/constants/cards.ts';
+import type { CardFieldDefinition } from '#lib/modules/interfaces/cards.interfaces.ts';
 
 export interface CardFieldBuilderProps {
 	fields: CardFieldDefinition[];

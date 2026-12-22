@@ -1,4 +1,4 @@
-import type { CardFieldDefinition } from '$lib/modules/interfaces/cards.interfaces';
+import type { CardFieldDefinition } from '#lib/modules/interfaces/cards.interfaces.ts';
 
 export interface CardValueInputProps {
 	field: CardFieldDefinition;

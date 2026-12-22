@@ -7,19 +7,19 @@ import {
 	THEME_PALETTES,
 	UI_LOCALES,
 	type UiLocale
-} from '$lib/constants/preferences';
-import { PANEL_ROUTES } from '$lib/constants/routes';
-import { requireAccountActor } from '$lib/server/auth/actor';
-import { createAuthRequest } from '$lib/server/auth/auth-request';
-import { emailField, optionalCodeField, passwordField } from '$lib/server/auth/form-fields';
-import { getLocale } from '$lib/paraglide/runtime';
-import { requestEmailChange } from '$lib/server/users/email-change';
-import { readFormFields } from '$lib/server/http/form';
-import { avatarMediaId, removeAvatar, replaceAvatar } from '$lib/server/media/avatars';
-import { findMedia } from '$lib/server/media/media-library';
-import { writeLocaleCookie, writeThemeCookie } from '$lib/server/preferences/preference-cookies';
-import { loadProfile, updateProfile } from '$lib/server/preferences/preferences';
-import { getRuntime } from '$lib/server/runtime';
+} from '#lib/constants/preferences.ts';
+import { PANEL_ROUTES } from '#lib/constants/routes.ts';
+import { requireAccountActor } from '#lib/server/auth/actor.ts';
+import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
+import { emailField, optionalCodeField, passwordField } from '#lib/server/auth/form-fields.ts';
+import { getLocale } from '#lib/paraglide/runtime.js';
+import { requestEmailChange } from '#lib/server/users/email-change.ts';
+import { readFormFields } from '#lib/server/http/form.ts';
+import { avatarMediaId, removeAvatar, replaceAvatar } from '#lib/server/media/avatars.ts';
+import { findMedia } from '#lib/server/media/media-library.ts';
+import { writeLocaleCookie, writeThemeCookie } from '#lib/server/preferences/preference-cookies.ts';
+import { loadProfile, updateProfile } from '#lib/server/preferences/preferences.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const emailChangeSchema = z.object({

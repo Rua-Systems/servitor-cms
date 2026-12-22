@@ -1,9 +1,9 @@
 import { error } from '@sveltejs/kit';
 import { z } from 'zod';
-import { MEDIA_VARIANTS } from '$lib/constants/media';
-import { MEDIA_ID_PATTERN } from '$lib/content/media-urls';
-import { mediaExists } from '$lib/server/media/media-library';
-import { getRuntime } from '$lib/server/runtime';
+import { MEDIA_VARIANTS } from '#lib/constants/media.ts';
+import { MEDIA_ID_PATTERN } from '#lib/content/media-urls.ts';
+import { mediaExists } from '#lib/server/media/media-library.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { RequestHandler } from './$types';
 
 const CACHE_CONTROL = 'public, max-age=31536000, immutable';

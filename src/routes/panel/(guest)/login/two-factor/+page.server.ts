@@ -1,11 +1,11 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { z } from 'zod';
-import { PANEL_ROUTES } from '$lib/constants/routes';
-import { createAuthRequest } from '$lib/server/auth/auth-request';
-import { codeField } from '$lib/server/auth/form-fields';
-import { findPendingTwoFactorUser, verifySignInCode } from '$lib/server/auth/sign-in';
-import { readFormFields } from '$lib/server/http/form';
-import { getRuntime } from '$lib/server/runtime';
+import { PANEL_ROUTES } from '#lib/constants/routes.ts';
+import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
+import { codeField } from '#lib/server/auth/form-fields.ts';
+import { findPendingTwoFactorUser, verifySignInCode } from '#lib/server/auth/sign-in.ts';
+import { readFormFields } from '#lib/server/http/form.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const TWO_FACTOR_METHODS = ['totp', 'backup_code'] as const;

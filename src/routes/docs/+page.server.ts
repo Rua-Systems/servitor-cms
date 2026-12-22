@@ -1,4 +1,4 @@
-import { readDocsIndex } from '$lib/server/docs/docs';
+import { readDocsIndex } from '#lib/server/docs/docs.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = () => {

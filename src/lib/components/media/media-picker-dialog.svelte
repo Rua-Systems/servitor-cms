@@ -1,16 +1,15 @@
 <script lang="ts">
 	import Upload from '@lucide/svelte/icons/upload';
-	import type { SubmitFunction } from '@sveltejs/kit';
-	import { enhance } from '$app/forms';
+	import { enhance, type SubmitFunction } from '$app/forms';
 	import { resolve } from '$app/paths';
-	import * as Alert from '$lib/components/ui/alert';
-	import { Button } from '$lib/components/ui/button';
-	import * as Dialog from '$lib/components/ui/dialog';
-	import { MEDIA_THUMBNAIL_VARIANT, MEDIA_UPLOAD_ACCEPT } from '$lib/constants/media';
-	import { mediaUrl } from '$lib/content/media-urls';
-	import { mediaErrorMessage } from '$lib/i18n/media-messages';
-	import type { MediaPickerItem } from '$lib/modules/interfaces/media.interfaces';
-	import { m } from '$lib/paraglide/messages';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Dialog from '#lib/components/ui/dialog/index.ts';
+	import { MEDIA_THUMBNAIL_VARIANT, MEDIA_UPLOAD_ACCEPT } from '#lib/constants/media.ts';
+	import { mediaUrl } from '#lib/content/media-urls.ts';
+	import { mediaErrorMessage } from '#lib/i18n/media-messages.ts';
+	import type { MediaPickerItem } from '#lib/modules/interfaces/media.interfaces.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import { isMediaPickerPage } from './media-picker';
 	import type { MediaPickerDialogProps } from './media-picker-dialog.interfaces';
 
@@ -24,7 +23,7 @@
 	let error: string | null = $state(null);
 	let uploadForm: HTMLFormElement | undefined = $state();
 
-	const uploadAction = `${resolve('/panel/media')}?/upload`;
+	const uploadAction = `${resolve('panel/media')}?/upload`;
 
 	$effect(() => {
 		if (open) {
@@ -38,7 +37,7 @@
 
 		try {
 			const query = new URLSearchParams({ page: String(target), language: languageCode });
-			const response = await fetch(`${resolve('/panel/media/picker')}?${query.toString()}`);
+			const response = await fetch(`${resolve('panel/media/picker')}?${query.toString()}`);
 			const body: unknown = await response.json();
 
 			if (!response.ok || !isMediaPickerPage(body)) {

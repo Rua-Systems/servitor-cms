@@ -108,7 +108,7 @@ The texts of the panel are in `messages/<locale>.json`, one file per panel langu
 
 ```svelte
 <script lang="ts">
-  import { m } from '$lib/paraglide/messages';
+  import { m } from '#lib/paraglide/messages.js';
 </script>
 
 <h1>{m.docs_title()}</h1>

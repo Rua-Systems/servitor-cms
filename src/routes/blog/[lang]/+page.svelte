@@ -1,7 +1,7 @@
 <script lang="ts">
-	import PostList from '$lib/components/public/post-list.svelte';
-	import PublicHead from '$lib/components/public/public-head.svelte';
-	import PublicPagination from '$lib/components/public/public-pagination.svelte';
+	import PostList from '#lib/components/public/post-list.svelte';
+	import PublicHead from '#lib/components/public/public-head.svelte';
+	import PublicPagination from '#lib/components/public/public-pagination.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();

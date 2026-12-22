@@ -2,14 +2,14 @@
 	import { fade } from 'svelte/transition';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { enhance } from '$app/forms';
-	import ConfirmFields from '$lib/components/confirm-fields.svelte';
-	import NativeSelect from '$lib/components/native-select.svelte';
-	import * as Alert from '$lib/components/ui/alert';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import { Textarea } from '$lib/components/ui/textarea';
+	import ConfirmFields from '#lib/components/confirm-fields.svelte';
+	import NativeSelect from '#lib/components/native-select.svelte';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { Textarea } from '#lib/components/ui/textarea/index.ts';
 	import {
 		BIO_MAX_LENGTH,
 		DISPLAY_NAME_MAX_LENGTH,
@@ -17,13 +17,13 @@
 		THEME_PALETTES,
 		UI_LOCALE_AUTONYMS,
 		UI_LOCALES
-	} from '$lib/constants/preferences';
-	import { MEDIA_THUMBNAIL_VARIANT, MEDIA_UPLOAD_ACCEPT } from '$lib/constants/media';
-	import { mediaUrl } from '$lib/content/media-urls';
-	import { mediaErrorMessage } from '$lib/i18n/media-messages';
-	import { emailChangeMessage, reauthenticationMessage } from '$lib/i18n/auth-messages';
-	import { modeLabel, paletteLabel } from '$lib/i18n/labels';
-	import { m } from '$lib/paraglide/messages';
+	} from '#lib/constants/preferences.ts';
+	import { MEDIA_THUMBNAIL_VARIANT, MEDIA_UPLOAD_ACCEPT } from '#lib/constants/media.ts';
+	import { mediaUrl } from '#lib/content/media-urls.ts';
+	import { mediaErrorMessage } from '#lib/i18n/media-messages.ts';
+	import { emailChangeMessage, reauthenticationMessage } from '#lib/i18n/auth-messages.ts';
+	import { modeLabel, paletteLabel } from '#lib/i18n/labels.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();

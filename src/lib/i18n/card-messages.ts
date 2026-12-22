@@ -1,5 +1,5 @@
-import type { CardFieldKind } from '$lib/constants/cards';
-import { m } from '$lib/paraglide/messages';
+import type { CardFieldKind } from '#lib/constants/cards.ts';
+import { m } from '#lib/paraglide/messages.js';
 
 export function cardTypeErrorMessage(error: string | undefined): string | null {
 	switch (error) {

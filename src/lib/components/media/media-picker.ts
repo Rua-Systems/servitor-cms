@@ -1,4 +1,4 @@
-import type { MediaPickerItem, MediaPickerPage } from '$lib/modules/interfaces/media.interfaces';
+import type { MediaPickerItem, MediaPickerPage } from '#lib/modules/interfaces/media.interfaces.ts';
 
 export function isMediaPickerPage(value: unknown): value is MediaPickerPage {
 	if (typeof value !== 'object' || value === null) {

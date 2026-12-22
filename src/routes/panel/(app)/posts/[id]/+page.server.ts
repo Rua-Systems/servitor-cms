@@ -1,20 +1,20 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { z } from 'zod';
 import { resolve } from '$app/paths';
-import { createAuthRequest } from '$lib/server/auth/auth-request';
-import { requireActor } from '$lib/server/auth/actor';
-import { readFormFields } from '$lib/server/http/form';
-import { listContentLanguages } from '$lib/server/languages/languages';
-import { can, requirePermission } from '$lib/server/permissions/permissions';
-import { postIdParam } from '$lib/server/posts/post-form';
+import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { readFormFields } from '#lib/server/http/form.ts';
+import { listContentLanguages } from '#lib/server/languages/languages.ts';
+import { can, requirePermission } from '#lib/server/permissions/permissions.ts';
+import { postIdParam } from '#lib/server/posts/post-form.ts';
 import {
 	findPost,
 	listTranslations,
 	postSubject,
 	summarizeTranslations
-} from '$lib/server/posts/posts';
-import { getRuntime } from '$lib/server/runtime';
-import { hidePost, MAX_HIDE_REASON_LENGTH, unhidePost } from '$lib/server/workflow/moderation';
+} from '#lib/server/posts/posts.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
+import { hidePost, MAX_HIDE_REASON_LENGTH, unhidePost } from '#lib/server/workflow/moderation.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const hideSchema = z.object({ reason: z.string().max(MAX_HIDE_REASON_LENGTH) });
@@ -34,7 +34,7 @@ export const load: PageServerLoad = ({ locals, params }) => {
 	const translations = summarizeTranslations(db, listTranslations(db, [postId]));
 
 	if (can(user, 'post.edit', postSubject(post)) && translations.length > 0) {
-		redirect(303, resolve(`/panel/posts/${postId}/${translations[0].languageCode}`));
+		redirect(303, resolve(`panel/posts/${postId}/${translations[0].languageCode}`));
 	}
 
 	return {

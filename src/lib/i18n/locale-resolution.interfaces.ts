@@ -1,4 +1,4 @@
-import type { UiLocale } from '$lib/constants/preferences';
+import type { UiLocale } from '#lib/constants/preferences.ts';
 
 export interface LocaleSources {
 	preference: UiLocale | null;

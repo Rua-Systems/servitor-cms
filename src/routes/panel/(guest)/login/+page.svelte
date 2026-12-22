@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
-	import PasswordInput from '$lib/components/password-input.svelte';
-	import * as Alert from '$lib/components/ui/alert';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import { rateLimitMessage } from '$lib/i18n/auth-messages';
-	import { m } from '$lib/paraglide/messages';
+	import PasswordInput from '#lib/components/password-input.svelte';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { rateLimitMessage } from '#lib/i18n/auth-messages.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { PageProps, SubmitFunction } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -87,7 +87,7 @@
 		</form>
 		{#if data.passwordResetByEmail}
 			<a
-				href={resolve('/panel/forgot-password')}
+				href={resolve('panel/forgot-password')}
 				class="mt-4 inline-block text-sm text-muted-foreground underline-offset-4 hover:underline"
 			>
 				{m.login_forgot()}

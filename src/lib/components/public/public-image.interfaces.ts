@@ -1,4 +1,4 @@
-import type { PublicImage } from '$lib/modules/interfaces/public.interfaces';
+import type { PublicImage } from '#lib/modules/interfaces/public.interfaces.ts';
 
 export interface PublicImageProps {
 	image: PublicImage;

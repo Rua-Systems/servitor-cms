@@ -1,13 +1,13 @@
 import { error, redirect } from '@sveltejs/kit';
 import { z } from 'zod';
-import { UI_LOCALES } from '$lib/constants/preferences';
-import { PANEL_ROUTES } from '$lib/constants/routes';
-import { readFormFields } from '$lib/server/http/form';
-import { sameOriginPath } from '$lib/server/http/redirect-target';
-import { can } from '$lib/server/permissions/permissions';
-import { writeLocaleCookie } from '$lib/server/preferences/preference-cookies';
-import { setUiLocale } from '$lib/server/preferences/preferences';
-import { getRuntime } from '$lib/server/runtime';
+import { UI_LOCALES } from '#lib/constants/preferences.ts';
+import { PANEL_ROUTES } from '#lib/constants/routes.ts';
+import { readFormFields } from '#lib/server/http/form.ts';
+import { sameOriginPath } from '#lib/server/http/redirect-target.ts';
+import { can } from '#lib/server/permissions/permissions.ts';
+import { writeLocaleCookie } from '#lib/server/preferences/preference-cookies.ts';
+import { setUiLocale } from '#lib/server/preferences/preferences.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { RequestHandler } from './$types';
 
 const localeSchema = z.object({

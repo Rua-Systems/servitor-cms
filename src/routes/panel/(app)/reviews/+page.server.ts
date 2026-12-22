@@ -1,8 +1,8 @@
-import { requireActor } from '$lib/server/auth/actor';
-import { listContentLanguages } from '$lib/server/languages/languages';
-import { requirePermission } from '$lib/server/permissions/permissions';
-import { getRuntime } from '$lib/server/runtime';
-import { listReviewQueue } from '$lib/server/workflow/reviews';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { listContentLanguages } from '#lib/server/languages/languages.ts';
+import { requirePermission } from '#lib/server/permissions/permissions.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
+import { listReviewQueue } from '#lib/server/workflow/reviews.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ locals }) => {

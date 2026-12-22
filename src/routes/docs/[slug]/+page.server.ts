@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { readDocsPage } from '$lib/server/docs/docs';
+import { readDocsPage } from '#lib/server/docs/docs.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ params }) => {

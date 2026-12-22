@@ -1,6 +1,6 @@
-import type { ThemeMode, ThemePalette } from '$lib/constants/preferences';
-import type { UserRole, UserStatus } from '$lib/constants/users';
-import { m } from '$lib/paraglide/messages';
+import type { ThemeMode, ThemePalette } from '#lib/constants/preferences.ts';
+import type { UserRole, UserStatus } from '#lib/constants/users.ts';
+import { m } from '#lib/paraglide/messages.js';
 
 export function roleLabel(role: UserRole): string {
 	switch (role) {

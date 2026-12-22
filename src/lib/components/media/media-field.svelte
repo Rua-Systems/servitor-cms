@@ -1,10 +1,10 @@
 <script lang="ts">
 	import ImageIcon from '@lucide/svelte/icons/image';
-	import { Button } from '$lib/components/ui/button';
-	import { MEDIA_THUMBNAIL_VARIANT } from '$lib/constants/media';
-	import { mediaUrl } from '$lib/content/media-urls';
-	import type { MediaPickerItem } from '$lib/modules/interfaces/media.interfaces';
-	import { m } from '$lib/paraglide/messages';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { MEDIA_THUMBNAIL_VARIANT } from '#lib/constants/media.ts';
+	import { mediaUrl } from '#lib/content/media-urls.ts';
+	import type { MediaPickerItem } from '#lib/modules/interfaces/media.interfaces.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { MediaFieldProps } from './media-field.interfaces';
 	import MediaPickerDialog from './media-picker-dialog.svelte';
 

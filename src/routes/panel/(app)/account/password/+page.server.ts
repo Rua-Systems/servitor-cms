@@ -1,11 +1,11 @@
 import { fail } from '@sveltejs/kit';
 import { z } from 'zod';
-import { requireAccountActor } from '$lib/server/auth/actor';
-import { createAuthRequest } from '$lib/server/auth/auth-request';
-import { optionalCodeField, passwordField } from '$lib/server/auth/form-fields';
-import { changeOwnPassword } from '$lib/server/auth/password-change';
-import { readFormFields } from '$lib/server/http/form';
-import { getRuntime } from '$lib/server/runtime';
+import { requireAccountActor } from '#lib/server/auth/actor.ts';
+import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
+import { optionalCodeField, passwordField } from '#lib/server/auth/form-fields.ts';
+import { changeOwnPassword } from '#lib/server/auth/password-change.ts';
+import { readFormFields } from '#lib/server/http/form.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const changePasswordSchema = z.object({

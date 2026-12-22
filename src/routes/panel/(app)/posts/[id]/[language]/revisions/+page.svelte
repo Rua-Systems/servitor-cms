@@ -1,18 +1,18 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
-	import FormattedDate from '$lib/components/formatted-date.svelte';
-	import TranslationStatusBadge from '$lib/components/posts/translation-status-badge.svelte';
-	import * as Alert from '$lib/components/ui/alert';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card';
+	import FormattedDate from '#lib/components/formatted-date.svelte';
+	import TranslationStatusBadge from '#lib/components/posts/translation-status-badge.svelte';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
 	import {
 		languageLabel,
 		postErrorMessage,
 		postTitle,
 		reviewStateLabel
-	} from '$lib/i18n/post-messages';
-	import { m } from '$lib/paraglide/messages';
+	} from '#lib/i18n/post-messages.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -27,10 +27,10 @@
 
 	const backHref = $derived.by(() => {
 		if (data.canEdit) {
-			return resolve(`/panel/posts/${data.postId}/${data.languageCode}`);
+			return resolve(`panel/posts/${data.postId}/${data.languageCode}`);
 		}
 
-		return resolve(`/panel/posts/${data.postId}`);
+		return resolve(`panel/posts/${data.postId}`);
 	});
 </script>
 
@@ -68,7 +68,7 @@
 							<div class="grid gap-1">
 								<a
 									href={resolve(
-										`/panel/posts/${data.postId}/${data.languageCode}/revisions/${revision.id}`
+										`panel/posts/${data.postId}/${data.languageCode}/revisions/${revision.id}`
 									)}
 									class="font-medium underline-offset-4 hover:underline"
 								>

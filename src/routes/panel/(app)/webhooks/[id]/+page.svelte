@@ -1,17 +1,17 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
-	import ConfirmFields from '$lib/components/confirm-fields.svelte';
-	import CopyField from '$lib/components/copy-field.svelte';
-	import FormattedDate from '$lib/components/formatted-date.svelte';
-	import * as Alert from '$lib/components/ui/alert';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card';
-	import * as Dialog from '$lib/components/ui/dialog';
-	import WebhookFields from '$lib/components/webhook-fields.svelte';
-	import { deliveryStatusLabel, webhookErrorMessage } from '$lib/i18n/webhook-messages';
-	import { m } from '$lib/paraglide/messages';
-	import { cn } from '$lib/utils';
+	import ConfirmFields from '#lib/components/confirm-fields.svelte';
+	import CopyField from '#lib/components/copy-field.svelte';
+	import FormattedDate from '#lib/components/formatted-date.svelte';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import * as Dialog from '#lib/components/ui/dialog/index.ts';
+	import WebhookFields from '#lib/components/webhook-fields.svelte';
+	import { deliveryStatusLabel, webhookErrorMessage } from '#lib/i18n/webhook-messages.ts';
+	import { m } from '#lib/paraglide/messages.js';
+	import { cn } from '#lib/utils.ts';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -42,7 +42,7 @@
 <section class="grid gap-6">
 	<div class="grid gap-2">
 		<a
-			href={resolve('/panel/webhooks')}
+			href={resolve('panel/webhooks')}
 			class="text-sm text-muted-foreground underline-offset-4 hover:underline"
 		>
 			{m.webhooks_back()}
@@ -231,6 +231,7 @@
 				<Button type="button" variant="outline" onclick={() => (deleteOpen = false)}>
 					{m.common_cancel()}
 				</Button>
+
 				<Button type="submit" variant="destructive">{m.webhooks_delete()}</Button>
 			</Dialog.Footer>
 		</form>

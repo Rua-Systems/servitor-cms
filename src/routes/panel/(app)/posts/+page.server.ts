@@ -1,13 +1,13 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { resolve } from '$app/paths';
-import { requireActor } from '$lib/server/auth/actor';
-import { readFormFields } from '$lib/server/http/form';
-import { defaultLanguageCode, listContentLanguages } from '$lib/server/languages/languages';
-import { readPageNumber } from '$lib/server/media/media-form';
-import { can, requirePermission } from '$lib/server/permissions/permissions';
-import { readLanguageCode } from '$lib/server/posts/post-form';
-import { createPost, listPosts } from '$lib/server/posts/posts';
-import { getRuntime } from '$lib/server/runtime';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { readFormFields } from '#lib/server/http/form.ts';
+import { defaultLanguageCode, listContentLanguages } from '#lib/server/languages/languages.ts';
+import { readPageNumber } from '#lib/server/media/media-form.ts';
+import { can, requirePermission } from '#lib/server/permissions/permissions.ts';
+import { readLanguageCode } from '#lib/server/posts/post-form.ts';
+import { createPost, listPosts } from '#lib/server/posts/posts.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ locals, url }) => {
@@ -46,6 +46,6 @@ export const actions: Actions = {
 			return fail(400, { error: result.status });
 		}
 
-		redirect(303, resolve(`/panel/posts/${result.postId}/${result.languageCode}`));
+		redirect(303, resolve(`panel/posts/${result.postId}/${result.languageCode}`));
 	}
 };

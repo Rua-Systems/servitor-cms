@@ -1,18 +1,18 @@
 import { fail } from '@sveltejs/kit';
 import { z } from 'zod';
-import { requireActor } from '$lib/server/auth/actor';
-import { createAuthRequest } from '$lib/server/auth/auth-request';
-import { readFormFields } from '$lib/server/http/form';
-import { MAX_LANGUAGE_TAG_LENGTH } from '$lib/server/languages/language-tags';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
+import { readFormFields } from '#lib/server/http/form.ts';
+import { MAX_LANGUAGE_TAG_LENGTH } from '#lib/server/languages/language-tags.ts';
 import {
 	addContentLanguage,
 	deleteContentLanguage,
 	listContentLanguages,
 	setContentLanguageEnabled,
 	updateContentLanguage
-} from '$lib/server/languages/languages';
-import { requirePermission } from '$lib/server/permissions/permissions';
-import { getRuntime } from '$lib/server/runtime';
+} from '#lib/server/languages/languages.ts';
+import { requirePermission } from '#lib/server/permissions/permissions.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { Actions, PageServerLoad, RequestEvent } from './$types';
 
 const NAME_MAX_LENGTH = 100;

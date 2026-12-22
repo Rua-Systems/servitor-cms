@@ -1,4 +1,4 @@
-import type { WebhookEvent } from '$lib/constants/webhooks';
+import type { WebhookEvent } from '#lib/constants/webhooks.ts';
 
 export interface WebhookFieldsProps {
 	idPrefix: string;

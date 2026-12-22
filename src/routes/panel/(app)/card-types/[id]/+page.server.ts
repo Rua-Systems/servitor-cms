@@ -1,14 +1,14 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { z } from 'zod';
-import { PANEL_ROUTES } from '$lib/constants/routes';
-import { requireActor } from '$lib/server/auth/actor';
-import { createAuthRequest } from '$lib/server/auth/auth-request';
-import { readCardTypeUpdate } from '$lib/server/cards/card-type-form';
-import { deleteCardType, findCardType, updateCardType } from '$lib/server/cards/card-types';
-import { readFormFields } from '$lib/server/http/form';
-import { defaultLanguageCode } from '$lib/server/languages/languages';
-import { requirePermission } from '$lib/server/permissions/permissions';
-import { getRuntime } from '$lib/server/runtime';
+import { PANEL_ROUTES } from '#lib/constants/routes.ts';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
+import { readCardTypeUpdate } from '#lib/server/cards/card-type-form.ts';
+import { deleteCardType, findCardType, updateCardType } from '#lib/server/cards/card-types.ts';
+import { readFormFields } from '#lib/server/http/form.ts';
+import { defaultLanguageCode } from '#lib/server/languages/languages.ts';
+import { requirePermission } from '#lib/server/permissions/permissions.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { Actions, PageServerLoad, RequestEvent } from './$types';
 
 const cardTypeIdSchema = z.uuid();

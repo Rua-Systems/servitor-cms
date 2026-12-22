@@ -1,23 +1,22 @@
 <script lang="ts">
 	import Upload from '@lucide/svelte/icons/upload';
-	import type { SubmitFunction } from '@sveltejs/kit';
-	import { enhance } from '$app/forms';
-	import Pager from '$lib/components/pager.svelte';
-	import * as Alert from '$lib/components/ui/alert';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card';
-	import * as Dialog from '$lib/components/ui/dialog';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
+	import { enhance, type SubmitFunction } from '$app/forms';
+	import Pager from '#lib/components/pager.svelte';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import * as Dialog from '#lib/components/ui/dialog/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
 	import {
 		MAX_MEDIA_ALT_TEXT_LENGTH,
 		MEDIA_THUMBNAIL_VARIANT,
 		MEDIA_UPLOAD_ACCEPT
-	} from '$lib/constants/media';
-	import { mediaUrl } from '$lib/content/media-urls';
-	import { formatByteSize } from '$lib/i18n/format';
-	import { mediaErrorMessage } from '$lib/i18n/media-messages';
-	import { m } from '$lib/paraglide/messages';
+	} from '#lib/constants/media.ts';
+	import { mediaUrl } from '#lib/content/media-urls.ts';
+	import { formatByteSize } from '#lib/i18n/format.ts';
+	import { mediaErrorMessage } from '#lib/i18n/media-messages.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { PageProps } from './$types';
 
 	type LibraryItem = PageProps['data']['library']['items'][number];
@@ -151,6 +150,7 @@
 						<Button size="sm" variant="outline" onclick={() => (altTarget = item)}>
 							{m.media_edit_alt()}
 						</Button>
+
 						<Button
 							size="sm"
 							variant="destructive"

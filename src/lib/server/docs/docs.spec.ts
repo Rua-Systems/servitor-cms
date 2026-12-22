@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { DocsPageView } from '$lib/modules/interfaces/docs.interfaces';
+import type { DocsPageView } from '#lib/modules/interfaces/docs.interfaces.ts';
 import { canReadDocs, docsSections, docsSourceFiles, readDocsIndex, readDocsPage } from './docs';
 import { docsFileHref, docsSlug } from './docs-links';
 import { DOCS_INDEX_FILE, DOCS_SECTIONS } from './docs-manifest';

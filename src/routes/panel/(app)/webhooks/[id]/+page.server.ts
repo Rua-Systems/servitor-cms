@@ -1,18 +1,18 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { z } from 'zod';
 import { resolve } from '$app/paths';
-import { requireActor } from '$lib/server/auth/actor';
-import { createAuthRequest } from '$lib/server/auth/auth-request';
-import { requirePermission } from '$lib/server/permissions/permissions';
-import { getRuntime } from '$lib/server/runtime';
-import { readConfirmation, readWebhookInput } from '$lib/server/webhooks/webhook-form';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
+import { requirePermission } from '#lib/server/permissions/permissions.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
+import { readConfirmation, readWebhookInput } from '#lib/server/webhooks/webhook-form.ts';
 import {
 	deleteWebhook,
 	findWebhook,
 	listWebhookDeliveries,
 	rotateWebhookSecret,
 	updateWebhook
-} from '$lib/server/webhooks/webhooks';
+} from '#lib/server/webhooks/webhooks.ts';
 import type { Actions, PageServerLoad, RequestEvent } from './$types';
 
 const idSchema = z.uuid();
@@ -118,6 +118,6 @@ export const actions: Actions = {
 			error(404, { message: 'Not found' });
 		}
 
-		redirect(303, resolve('/panel/webhooks'));
+		redirect(303, resolve('panel/webhooks'));
 	}
 };

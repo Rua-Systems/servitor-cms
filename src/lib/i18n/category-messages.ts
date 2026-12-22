@@ -1,4 +1,4 @@
-import { m } from '$lib/paraglide/messages';
+import { m } from '#lib/paraglide/messages.js';
 import { reauthenticationMessage } from './auth-messages';
 
 export function categoryErrorMessage(

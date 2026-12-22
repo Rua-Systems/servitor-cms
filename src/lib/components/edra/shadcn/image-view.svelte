@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { Input } from '$lib/components/ui/input';
-	import { MAX_MEDIA_ALT_TEXT_LENGTH } from '$lib/constants/media';
-	import { parseMediaUrl } from '$lib/content/media-urls';
-	import { m } from '$lib/paraglide/messages';
-	import { cn } from '$lib/utils';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { MAX_MEDIA_ALT_TEXT_LENGTH } from '#lib/constants/media.ts';
+	import { parseMediaUrl } from '#lib/content/media-urls.ts';
+	import { m } from '#lib/paraglide/messages.js';
+	import { cn } from '#lib/utils.ts';
 	import { NodeViewWrapper } from '../tiptap';
 	import type { ImageViewProps } from './node-views.interfaces';
 

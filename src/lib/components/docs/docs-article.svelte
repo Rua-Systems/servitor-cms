@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import ContentHtml from '$lib/components/content/content-html.svelte';
-	import { m } from '$lib/paraglide/messages';
-	import { getLocale } from '$lib/paraglide/runtime';
-	import { cn } from '$lib/utils';
+	import ContentHtml from '#lib/components/content/content-html.svelte';
+	import { m } from '#lib/paraglide/messages.js';
+	import { getLocale } from '#lib/paraglide/runtime.js';
+	import { cn } from '#lib/utils.ts';
 	import type { DocsArticleProps } from './docs-article.interfaces';
 
 	let { view }: DocsArticleProps = $props();

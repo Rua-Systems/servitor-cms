@@ -1,13 +1,13 @@
 import { error } from '@sveltejs/kit';
 import { z } from 'zod';
-import { requireActor } from '$lib/server/auth/actor';
-import { defaultLanguageCode } from '$lib/server/languages/languages';
-import { languageParam, postIdParam } from '$lib/server/posts/post-form';
-import { loadPostPreview } from '$lib/server/public/preview';
-import { findPublicLanguage } from '$lib/server/public/public-posts';
-import { postSeo } from '$lib/server/public/seo';
-import { getRuntime } from '$lib/server/runtime';
-import { loadSystemSettings } from '$lib/server/settings/system-settings';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { defaultLanguageCode } from '#lib/server/languages/languages.ts';
+import { languageParam, postIdParam } from '#lib/server/posts/post-form.ts';
+import { loadPostPreview } from '#lib/server/public/preview.ts';
+import { findPublicLanguage } from '#lib/server/public/public-posts.ts';
+import { postSeo } from '#lib/server/public/seo.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
+import { loadSystemSettings } from '#lib/server/settings/system-settings.ts';
 import type { PageServerLoad } from './$types';
 
 const revisionSchema = z.uuid().nullable();

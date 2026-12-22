@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
-	import type { CategoryFieldValue } from '$lib/components/category-fields.interfaces';
-	import CategoryFields from '$lib/components/category-fields.svelte';
-	import * as Alert from '$lib/components/ui/alert';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card';
-	import { categoryErrorMessage } from '$lib/i18n/category-messages';
-	import { m } from '$lib/paraglide/messages';
+	import type { CategoryFieldValue } from '#lib/components/category-fields.interfaces.ts';
+	import CategoryFields from '#lib/components/category-fields.svelte';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import { categoryErrorMessage } from '#lib/i18n/category-messages.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -54,7 +54,7 @@
 						>
 							<div class="grid gap-1">
 								<a
-									href={resolve(`/panel/categories/${category.id}`)}
+									href={resolve(`panel/categories/${category.id}`)}
 									class="font-medium underline-offset-4 hover:underline"
 								>
 									{displayName(category.translations)}

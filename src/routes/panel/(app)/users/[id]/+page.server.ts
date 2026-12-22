@@ -1,14 +1,14 @@
 import { error, fail } from '@sveltejs/kit';
 import { z } from 'zod';
-import { MANAGED_ROLES } from '$lib/constants/users';
-import { getLocale } from '$lib/paraglide/runtime';
-import { requireActor } from '$lib/server/auth/actor';
-import { createAuthRequest } from '$lib/server/auth/auth-request';
-import { optionalCodeField, passwordField } from '$lib/server/auth/form-fields';
-import { emailInvitation, emailPasswordResetLink } from '$lib/server/email/account-emails';
-import { readFormFields } from '$lib/server/http/form';
-import { can, requirePermission } from '$lib/server/permissions/permissions';
-import { getRuntime } from '$lib/server/runtime';
+import { MANAGED_ROLES } from '#lib/constants/users.ts';
+import { getLocale } from '#lib/paraglide/runtime.js';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
+import { optionalCodeField, passwordField } from '#lib/server/auth/form-fields.ts';
+import { emailInvitation, emailPasswordResetLink } from '#lib/server/email/account-emails.ts';
+import { readFormFields } from '#lib/server/http/form.ts';
+import { can, requirePermission } from '#lib/server/permissions/permissions.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import {
 	changeUserRole,
 	createInviteLink,
@@ -16,7 +16,7 @@ import {
 	findManagedUser,
 	setPublishDirectly,
 	setUserActive
-} from '$lib/server/users/user-management';
+} from '#lib/server/users/user-management.ts';
 import type { Actions, PageServerLoad, RequestEvent } from './$types';
 
 const userIdSchema = z.uuid();

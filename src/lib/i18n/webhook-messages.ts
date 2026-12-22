@@ -1,5 +1,5 @@
-import type { WebhookDeliveryStatus, WebhookEvent } from '$lib/constants/webhooks';
-import { m } from '$lib/paraglide/messages';
+import type { WebhookDeliveryStatus, WebhookEvent } from '#lib/constants/webhooks.ts';
+import { m } from '#lib/paraglide/messages.js';
 import { reauthenticationMessage } from './auth-messages';
 
 export function webhookEventDescription(event: WebhookEvent): string {

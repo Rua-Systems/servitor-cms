@@ -1,4 +1,4 @@
-import type { UiLocale } from '$lib/constants/preferences';
+import type { UiLocale } from '#lib/constants/preferences.ts';
 import { matchLanguageTag, negotiateLocale, toUiLocale } from './locale-negotiation';
 import type { LocaleSources } from './locale-resolution.interfaces';
 

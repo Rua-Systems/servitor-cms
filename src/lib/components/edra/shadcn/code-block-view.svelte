@@ -1,12 +1,12 @@
 <script lang="ts">
 	import Check from '@lucide/svelte/icons/check';
 	import Copy from '@lucide/svelte/icons/copy';
-	import { Button, buttonVariants } from '$lib/components/ui/button';
-	import * as Command from '$lib/components/ui/command';
-	import * as Popover from '$lib/components/ui/popover';
-	import { CODE_LANGUAGES } from '$lib/content/code-languages';
-	import { m } from '$lib/paraglide/messages';
-	import { cn } from '$lib/utils';
+	import { Button, buttonVariants } from '#lib/components/ui/button/index.ts';
+	import * as Command from '#lib/components/ui/command/index.ts';
+	import * as Popover from '#lib/components/ui/popover/index.ts';
+	import { CODE_LANGUAGES } from '#lib/content/code-languages.ts';
+	import { m } from '#lib/paraglide/messages.js';
+	import { cn } from '#lib/utils.ts';
 	import { NodeViewContent, NodeViewWrapper } from '../tiptap';
 	import type { CodeBlockViewProps } from './node-views.interfaces';
 

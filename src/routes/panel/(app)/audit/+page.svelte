@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import FormattedDate from '$lib/components/formatted-date.svelte';
-	import NativeSelect from '$lib/components/native-select.svelte';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import { m } from '$lib/paraglide/messages';
+	import FormattedDate from '#lib/components/formatted-date.svelte';
+	import NativeSelect from '#lib/components/native-select.svelte';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -105,7 +105,7 @@
 				</div>
 				<div class="flex gap-2 md:col-span-3">
 					<Button type="submit">{m.audit_filter_submit()}</Button>
-					<Button href={resolve('/panel/audit')} variant="outline">
+					<Button href={resolve('panel/audit')} variant="outline">
 						{m.audit_filter_reset()}
 					</Button>
 				</div>

@@ -1,11 +1,11 @@
 <script lang="ts">
 	import Link from '@lucide/svelte/icons/link-2';
-	import { Button, buttonVariants } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import * as Popover from '$lib/components/ui/popover';
-	import { isAllowedHref } from '$lib/content/links';
-	import { m } from '$lib/paraglide/messages';
-	import { cn } from '$lib/utils';
+	import { Button, buttonVariants } from '#lib/components/ui/button/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import * as Popover from '#lib/components/ui/popover/index.ts';
+	import { isAllowedHref } from '#lib/content/links.ts';
+	import { m } from '#lib/paraglide/messages.js';
+	import { cn } from '#lib/utils.ts';
 	import { getEditor, useEditorState } from '../tiptap';
 
 	const editor = getEditor();

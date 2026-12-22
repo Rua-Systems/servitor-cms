@@ -1,20 +1,20 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
-	import ContentHtml from '$lib/components/content/content-html.svelte';
-	import FormattedDate from '$lib/components/formatted-date.svelte';
-	import * as Alert from '$lib/components/ui/alert';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card';
-	import { MEDIA_THUMBNAIL_VARIANT } from '$lib/constants/media';
-	import { mediaUrl } from '$lib/content/media-urls';
+	import ContentHtml from '#lib/components/content/content-html.svelte';
+	import FormattedDate from '#lib/components/formatted-date.svelte';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import { MEDIA_THUMBNAIL_VARIANT } from '#lib/constants/media.ts';
+	import { mediaUrl } from '#lib/content/media-urls.ts';
 	import {
 		languageLabel,
 		postErrorMessage,
 		postTitle,
 		reviewStateLabel
-	} from '$lib/i18n/post-messages';
-	import { m } from '$lib/paraglide/messages';
+	} from '#lib/i18n/post-messages.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -36,7 +36,7 @@
 <section class="grid gap-6">
 	<div class="grid gap-2">
 		<a
-			href={resolve(`/panel/posts/${data.postId}/${data.languageCode}/revisions`)}
+			href={resolve(`panel/posts/${data.postId}/${data.languageCode}/revisions`)}
 			class="text-sm text-muted-foreground underline-offset-4 hover:underline"
 		>
 			{m.revisions_back_to_history()}

@@ -1,19 +1,19 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
-	import CopyField from '$lib/components/copy-field.svelte';
-	import FormattedDate from '$lib/components/formatted-date.svelte';
-	import NativeSelect from '$lib/components/native-select.svelte';
-	import PasswordInput from '$lib/components/password-input.svelte';
-	import * as Alert from '$lib/components/ui/alert';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import { MANAGED_ROLES } from '$lib/constants/users';
-	import { reauthenticationMessage } from '$lib/i18n/auth-messages';
-	import { roleLabel, userStatusLabel } from '$lib/i18n/labels';
-	import { m } from '$lib/paraglide/messages';
+	import CopyField from '#lib/components/copy-field.svelte';
+	import FormattedDate from '#lib/components/formatted-date.svelte';
+	import NativeSelect from '#lib/components/native-select.svelte';
+	import PasswordInput from '#lib/components/password-input.svelte';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { MANAGED_ROLES } from '#lib/constants/users.ts';
+	import { reauthenticationMessage } from '#lib/i18n/auth-messages.ts';
+	import { roleLabel, userStatusLabel } from '#lib/i18n/labels.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -97,7 +97,7 @@
 <section class="grid gap-6">
 	<div class="grid gap-2">
 		<a
-			href={resolve('/panel/users')}
+			href={resolve('panel/users')}
 			class="text-sm text-muted-foreground underline-offset-4 hover:underline"
 		>
 			{m.user_back()}

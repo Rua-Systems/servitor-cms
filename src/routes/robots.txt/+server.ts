@@ -1,8 +1,8 @@
-import { SITEMAP_PATH } from '$lib/constants/public';
-import { PANEL_ROUTES } from '$lib/constants/routes';
-import { absoluteUrl } from '$lib/public/paths';
-import { getRuntime } from '$lib/server/runtime';
-import { loadSystemSettings } from '$lib/server/settings/system-settings';
+import { SITEMAP_PATH } from '#lib/constants/public.ts';
+import { PANEL_ROUTES } from '#lib/constants/routes.ts';
+import { absoluteUrl } from '#lib/public/paths.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
+import { loadSystemSettings } from '#lib/server/settings/system-settings.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = () => {
