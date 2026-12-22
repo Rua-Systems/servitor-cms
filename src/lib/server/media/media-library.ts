@@ -19,7 +19,9 @@ import { RATE_LIMIT_RULES } from '../security/rate-limiter';
 import { reportSecurityEvent } from '../security/security-events';
 import { detectImageFormat } from './image-format';
 import { processImage } from './image-processing';
-import { mediaUsages, usageCondition } from './media-usage';
+import { mediaFolders, mediaUsages, usageCondition } from './media-usage';
+import type { MediaFolder } from './media-usage.interfaces';
+import type { PostKind } from '../posts/posts.interfaces';
 import type {
 	MediaAltTextInput,
 	MediaAltTextResult,
@@ -190,6 +192,23 @@ export function loadMediaItem(db: AppDatabase, actor: AuthUser, id: string): Med
 	}
 
 	return mediaViews(db, actor, [row])[0];
+}
+
+export function listMediaFolders(
+	db: AppDatabase,
+	actor: AuthUser,
+	includeOthers: boolean,
+	kind: PostKind
+): MediaFolder[] {
+	requirePermission(actor, 'media.upload', null);
+
+	if (!includeOthers) {
+		return mediaFolders(db, actor.id, kind);
+	}
+
+	requirePermission(actor, 'media.list_all', null);
+
+	return mediaFolders(db, null, kind);
 }
 
 function ownerFilter(actor: AuthUser, includeOthers: boolean): SQL | undefined {

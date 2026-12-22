@@ -23,6 +23,7 @@ import { avatarMediaId, removeAvatar, replaceAvatar } from './avatars';
 import {
 	deleteMedia,
 	listMedia,
+	listMediaFolders,
 	listOwnMedia,
 	loadMediaItem,
 	unusableMediaIds,
@@ -334,6 +335,45 @@ describe('where media is used', () => {
 		expect(found('unused')).toEqual([unused]);
 		expect(found('any', postId)).toEqual([inPost]);
 		expect(found('any', crypto.randomUUID())).toEqual([]);
+	});
+
+	it('groups the images by the post or card that uses them', async () => {
+		const first = await upload(owner);
+		const second = await upload(owner);
+		const foreign = await upload(other);
+		const typeId = crypto.randomUUID();
+
+		harness.runtime.db
+			.insert(cardTypes)
+			.values({ id: typeId, key: 'product', name: 'Product' })
+			.run();
+
+		const postId = referenceFromRevision(first, 'content', 'Lake trip');
+
+		harness.runtime.db
+			.insert(postGallery)
+			.values({ postId, mediaId: second, position: 0 })
+			.run();
+		harness.runtime.db
+			.insert(postGallery)
+			.values({ postId, mediaId: foreign, position: 1 })
+			.run();
+		referenceFromRevision(first, 'cover', 'Canoe', typeId);
+
+		expect(listMediaFolders(harness.runtime.db, owner, false, 'post')).toEqual([
+			{ postId, kind: 'post', title: 'Lake trip', cardTypeName: null, count: 2 }
+		]);
+		expect(
+			listMediaFolders(harness.runtime.db, owner, false, 'card').map((folder) => [
+				folder.title,
+				folder.cardTypeName,
+				folder.count
+			])
+		).toEqual([['Canoe', 'Product', 1]]);
+		expect(listMediaFolders(harness.runtime.db, other, true, 'post')[0].count).toBe(3);
+		expect(() => listMediaFolders(harness.runtime.db, owner, true, 'post')).toThrow(
+			expect.objectContaining({ status: 403 })
+		);
 	});
 
 	it('shows the media of everyone to staff only', async () => {

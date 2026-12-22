@@ -12,6 +12,11 @@ export interface MediaUsage extends MediaUsagePost {
 	roles: MediaUsageRole[];
 }
 
+export interface MediaFolder extends MediaUsagePost {
+	postId: string;
+	count: number;
+}
+
 export interface MediaUsageReference {
 	mediaId: string;
 	postId: string;

@@ -1,4 +1,4 @@
-import { and, eq, inArray, isNotNull, sql, type SQL } from 'drizzle-orm';
+import { and, desc, eq, inArray, isNotNull, isNull, sql, type SQL } from 'drizzle-orm';
 import { MEDIA_USAGE_ROLES, type MediaUsageFilter } from '../../constants/media';
 import type { DatabaseExecutor } from '../db';
 import {
@@ -12,7 +12,12 @@ import {
 } from '../db/schema';
 import { listTranslations, summarizeTranslations } from '../posts/posts';
 import type { PostKind } from '../posts/posts.interfaces';
-import type { MediaUsage, MediaUsagePost, MediaUsageReference } from './media-usage.interfaces';
+import type {
+	MediaFolder,
+	MediaUsage,
+	MediaUsagePost,
+	MediaUsageReference
+} from './media-usage.interfaces';
 
 const USED_PAIRS = sql`(
 	select ${postRevisionMedia.mediaId} as media_id, ${postTranslations.postId} as post_id
@@ -45,6 +50,54 @@ export function usageCondition(usage: MediaUsageFilter, postId: string | null): 
 		default:
 			return undefined;
 	}
+}
+
+const MEDIA_FOLDER_LIMIT = 60;
+
+export function mediaFolders(
+	db: DatabaseExecutor,
+	ownerId: string | null,
+	kind: PostKind
+): MediaFolder[] {
+	let kindCondition = isNull(posts.cardTypeId);
+	let ownerCondition: SQL | undefined = undefined;
+
+	if (kind === 'card') {
+		kindCondition = isNotNull(posts.cardTypeId);
+	}
+
+	if (ownerId !== null) {
+		ownerCondition = eq(media.ownerId, ownerId);
+	}
+
+	const rows = db
+		.select({
+			postId: sql<string>`used.post_id`,
+			count: sql<number>`count(distinct used.media_id)`
+		})
+		.from(sql`${USED_PAIRS} as used`)
+		.innerJoin(media, sql`${media.id} = used.media_id`)
+		.innerJoin(posts, sql`${posts.id} = used.post_id`)
+		.where(and(eq(media.kind, 'library'), kindCondition, ownerCondition))
+		.groupBy(sql`used.post_id`)
+		.orderBy(desc(posts.updatedAt))
+		.limit(MEDIA_FOLDER_LIMIT)
+		.all();
+	const details = postDetails(
+		db,
+		rows.map((row) => row.postId)
+	);
+	const folders: MediaFolder[] = [];
+
+	for (const row of rows) {
+		const detail = details.get(row.postId);
+
+		if (detail !== undefined) {
+			folders.push({ postId: row.postId, count: row.count, ...detail });
+		}
+	}
+
+	return folders;
 }
 
 export function mediaUsages(db: DatabaseExecutor, mediaIds: string[]): Map<string, MediaUsage[]> {
