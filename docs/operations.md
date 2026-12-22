@@ -136,13 +136,13 @@ The audit log inside the panel is append-only, but whoever controls the server c
 
 ## Software bill of materials
 
-Every image contains a CycloneDX software bill of materials of the production dependencies at `/app/sbom.cdx.json`:
+Every image contains a CycloneDX software bill of materials at `/app/sbom.cdx.json`. It lists every npm package in the image and is written after the development tools are removed:
 
 ```bash
 docker compose exec servitor cat /app/sbom.cdx.json
 ```
 
-For a checkout of the repository, `npm run --silent sbom` prints the same list.
+In a checkout of the repository, `npm run --silent sbom` prints the list for everything that is installed there, development tools included.
 
 ## Dependency updates
 
