@@ -1,6 +1,6 @@
-import sharp from 'sharp';
+import sharp, { type Sharp } from 'sharp';
 import { MAX_MEDIA_INPUT_PIXELS, MEDIA_EDIT_MIN_SIDE } from '../../constants/media';
-import type { ImageCrop, ImageEdit, ImageEditOutput } from './image-editing.interfaces';
+import type { ImageCrop, ImageEdit, ImageEditOutput, RawImage } from './image-editing.interfaces';
 
 const CONTRAST_PIVOT = 128;
 
@@ -59,24 +59,31 @@ export async function applyImageEdit(input: Buffer, edit: ImageEdit): Promise<Im
 	}
 }
 
-async function turn(
-	input: Buffer,
-	edit: ImageEdit
-): Promise<{ data: Buffer; width: number; height: number; channels: 1 | 2 | 3 | 4 }> {
-	const pipeline = sharp(input, { limitInputPixels: MAX_MEDIA_INPUT_PIXELS });
+async function turn(input: Buffer, edit: ImageEdit): Promise<RawImage> {
+	const mirrored = sharp(input, { limitInputPixels: MAX_MEDIA_INPUT_PIXELS });
 
 	if (edit.flipVertical) {
-		pipeline.flip();
+		mirrored.flip();
 	}
 
 	if (edit.flipHorizontal) {
-		pipeline.flop();
+		mirrored.flop();
 	}
 
-	if (edit.rotation !== 0) {
-		pipeline.rotate(edit.rotation);
+	const flat = await rawImage(mirrored);
+
+	if (edit.rotation === 0) {
+		return flat;
 	}
 
+	return rawImage(
+		sharp(flat.data, {
+			raw: { width: flat.width, height: flat.height, channels: flat.channels }
+		}).rotate(edit.rotation)
+	);
+}
+
+async function rawImage(pipeline: Sharp): Promise<RawImage> {
 	const { data, info } = await pipeline.raw().toBuffer({ resolveWithObject: true });
 
 	return { data, width: info.width, height: info.height, channels: info.channels };

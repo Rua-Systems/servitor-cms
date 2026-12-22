@@ -5,15 +5,23 @@ export interface MediaUsagePost {
 	kind: PostKind;
 	title: string;
 	cardTypeName: string | null;
+	ownerId: string;
 }
 
-export interface MediaUsage extends MediaUsagePost {
+export interface MediaUsage {
 	postId: string;
+	kind: PostKind;
+	title: string;
+	cardTypeName: string | null;
 	roles: MediaUsageRole[];
+	current: boolean;
 }
 
-export interface MediaFolder extends MediaUsagePost {
+export interface MediaFolder {
 	postId: string;
+	kind: PostKind;
+	title: string;
+	cardTypeName: string | null;
 	count: number;
 }
 
@@ -21,4 +29,10 @@ export interface MediaUsageReference {
 	mediaId: string;
 	postId: string;
 	role: MediaUsageRole;
+	current: boolean;
+}
+
+export interface MediaUsageViewer {
+	id: string;
+	seesEveryPost: boolean;
 }

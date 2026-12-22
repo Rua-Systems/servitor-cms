@@ -18,6 +18,13 @@ export interface ImageEdit {
 	grayscale: boolean;
 }
 
+export interface RawImage {
+	data: Buffer;
+	width: number;
+	height: number;
+	channels: 1 | 2 | 3 | 4;
+}
+
 export type ImageEditOutput =
 	{ status: 'edited'; data: Buffer } | { status: 'too_small' } | { status: 'invalid_image' };
 

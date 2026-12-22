@@ -16,10 +16,20 @@ import type {
 	MediaFolder,
 	MediaUsage,
 	MediaUsagePost,
-	MediaUsageReference
+	MediaUsageReference,
+	MediaUsageViewer
 } from './media-usage.interfaces';
 
-const USED_PAIRS = sql`(
+export const MEDIA_FOLDER_LIMIT = 60;
+
+const IS_CURRENT_REVISION = sql`${postRevisions.id} in (${postTranslations.workingRevisionId}, ${postTranslations.pendingRevisionId}, ${postTranslations.liveRevisionId})`;
+
+const POST_LEVEL_PAIRS = sql`
+	select ${postGallery.mediaId} as media_id, ${postGallery.postId} as post_id from ${postGallery}
+	union
+	select ${posts.coverMediaId}, ${posts.id} from ${posts} where ${posts.coverMediaId} is not null`;
+
+const EVERY_PAIR = sql`(
 	select ${postRevisionMedia.mediaId} as media_id, ${postTranslations.postId} as post_id
 	from ${postRevisionMedia}
 	inner join ${postRevisions} on ${postRevisions.id} = ${postRevisionMedia.revisionId}
@@ -30,44 +40,61 @@ const USED_PAIRS = sql`(
 	inner join ${postTranslations} on ${postTranslations.id} = ${postRevisions.translationId}
 	where ${postRevisions.ogMediaId} is not null
 	union
-	select ${postGallery.mediaId}, ${postGallery.postId} from ${postGallery}
+	${POST_LEVEL_PAIRS}
+)`;
+
+const CURRENT_PAIRS = sql`(
+	select ${postRevisionMedia.mediaId} as media_id, ${postTranslations.postId} as post_id
+	from ${postRevisionMedia}
+	inner join ${postRevisions} on ${postRevisions.id} = ${postRevisionMedia.revisionId}
+	inner join ${postTranslations} on ${postTranslations.id} = ${postRevisions.translationId}
+	where ${IS_CURRENT_REVISION}
 	union
-	select ${posts.coverMediaId}, ${posts.id} from ${posts} where ${posts.coverMediaId} is not null
+	select ${postRevisions.ogMediaId}, ${postTranslations.postId}
+	from ${postRevisions}
+	inner join ${postTranslations} on ${postTranslations.id} = ${postRevisions.translationId}
+	where ${postRevisions.ogMediaId} is not null and ${IS_CURRENT_REVISION}
+	union
+	${POST_LEVEL_PAIRS}
 )`;
 
 export function usageCondition(usage: MediaUsageFilter, postId: string | null): SQL | undefined {
 	if (postId !== null) {
-		return sql`${media.id} in (select used.media_id from ${USED_PAIRS} as used where used.post_id = ${postId})`;
+		return sql`${media.id} in (select used.media_id from ${CURRENT_PAIRS} as used where used.post_id = ${postId})`;
 	}
 
 	switch (usage) {
 		case 'posts':
-			return sql`${media.id} in (select used.media_id from ${USED_PAIRS} as used inner join ${posts} on ${posts.id} = used.post_id where ${posts.cardTypeId} is null)`;
+			return sql`${media.id} in (select used.media_id from ${CURRENT_PAIRS} as used inner join ${posts} on ${posts.id} = used.post_id where ${posts.cardTypeId} is null)`;
 		case 'cards':
-			return sql`${media.id} in (select used.media_id from ${USED_PAIRS} as used inner join ${posts} on ${posts.id} = used.post_id where ${posts.cardTypeId} is not null)`;
+			return sql`${media.id} in (select used.media_id from ${CURRENT_PAIRS} as used inner join ${posts} on ${posts.id} = used.post_id where ${posts.cardTypeId} is not null)`;
 		case 'unused':
-			return sql`${media.id} not in (select used.media_id from ${USED_PAIRS} as used)`;
+			return sql`${media.id} not in (select used.media_id from ${EVERY_PAIR} as used)`;
 		default:
 			return undefined;
 	}
 }
 
-const MEDIA_FOLDER_LIMIT = 60;
-
 export function mediaFolders(
 	db: DatabaseExecutor,
-	ownerId: string | null,
+	viewer: MediaUsageViewer,
+	includeOthers: boolean,
 	kind: PostKind
 ): MediaFolder[] {
 	let kindCondition = isNull(posts.cardTypeId);
-	let ownerCondition: SQL | undefined = undefined;
+	let mediaOwnerCondition: SQL | undefined = undefined;
+	let postOwnerCondition: SQL | undefined = undefined;
 
 	if (kind === 'card') {
 		kindCondition = isNotNull(posts.cardTypeId);
 	}
 
-	if (ownerId !== null) {
-		ownerCondition = eq(media.ownerId, ownerId);
+	if (!includeOthers) {
+		mediaOwnerCondition = eq(media.ownerId, viewer.id);
+	}
+
+	if (!viewer.seesEveryPost) {
+		postOwnerCondition = eq(posts.ownerId, viewer.id);
 	}
 
 	const rows = db
@@ -75,12 +102,14 @@ export function mediaFolders(
 			postId: sql<string>`used.post_id`,
 			count: sql<number>`count(distinct used.media_id)`
 		})
-		.from(sql`${USED_PAIRS} as used`)
+		.from(sql`${CURRENT_PAIRS} as used`)
 		.innerJoin(media, sql`${media.id} = used.media_id`)
 		.innerJoin(posts, sql`${posts.id} = used.post_id`)
-		.where(and(eq(media.kind, 'library'), kindCondition, ownerCondition))
+		.where(
+			and(eq(media.kind, 'library'), kindCondition, mediaOwnerCondition, postOwnerCondition)
+		)
 		.groupBy(sql`used.post_id`)
-		.orderBy(desc(posts.updatedAt))
+		.orderBy(desc(posts.updatedAt), desc(posts.id))
 		.limit(MEDIA_FOLDER_LIMIT)
 		.all();
 	const details = postDetails(
@@ -93,14 +122,38 @@ export function mediaFolders(
 		const detail = details.get(row.postId);
 
 		if (detail !== undefined) {
-			folders.push({ postId: row.postId, count: row.count, ...detail });
+			folders.push({
+				postId: row.postId,
+				kind: detail.kind,
+				title: detail.title,
+				cardTypeName: detail.cardTypeName,
+				count: row.count
+			});
 		}
 	}
 
 	return folders;
 }
 
-export function mediaUsages(db: DatabaseExecutor, mediaIds: string[]): Map<string, MediaUsage[]> {
+export function mediaFolder(
+	db: DatabaseExecutor,
+	viewer: MediaUsageViewer,
+	postId: string
+): Omit<MediaFolder, 'count'> | null {
+	const detail = postDetails(db, [postId]).get(postId);
+
+	if (detail === undefined || !visibleTo(viewer, detail)) {
+		return null;
+	}
+
+	return { postId, kind: detail.kind, title: detail.title, cardTypeName: detail.cardTypeName };
+}
+
+export function mediaUsages(
+	db: DatabaseExecutor,
+	viewer: MediaUsageViewer,
+	mediaIds: string[]
+): Map<string, MediaUsage[]> {
 	const result = new Map<string, MediaUsage[]>();
 
 	if (mediaIds.length === 0) {
@@ -113,7 +166,7 @@ export function mediaUsages(db: DatabaseExecutor, mediaIds: string[]): Map<strin
 	for (const reference of references) {
 		const detail = details.get(reference.postId);
 
-		if (detail === undefined) {
+		if (detail === undefined || !visibleTo(viewer, detail)) {
 			continue;
 		}
 
@@ -121,14 +174,19 @@ export function mediaUsages(db: DatabaseExecutor, mediaIds: string[]): Map<strin
 		let usage = usages.find((entry) => entry.postId === reference.postId);
 
 		if (usage === undefined) {
-			usage = { postId: reference.postId, ...detail, roles: [] };
+			usage = {
+				postId: reference.postId,
+				kind: detail.kind,
+				title: detail.title,
+				cardTypeName: detail.cardTypeName,
+				roles: [],
+				current: false
+			};
 			usages.push(usage);
 			result.set(reference.mediaId, usages);
 		}
 
-		if (!usage.roles.includes(reference.role)) {
-			usage.roles.push(reference.role);
-		}
+		addReference(usage, reference);
 	}
 
 	for (const usages of result.values()) {
@@ -139,22 +197,50 @@ export function mediaUsages(db: DatabaseExecutor, mediaIds: string[]): Map<strin
 			);
 		}
 
-		usages.sort((first, second) => first.title.localeCompare(second.title));
+		usages.sort(
+			(first, second) =>
+				Number(second.current) - Number(first.current) ||
+				first.title.localeCompare(second.title)
+		);
 	}
 
 	return result;
 }
 
+function addReference(usage: MediaUsage, reference: MediaUsageReference): void {
+	if (reference.current && !usage.current) {
+		usage.current = true;
+		usage.roles = [];
+	}
+
+	if (reference.current !== usage.current) {
+		return;
+	}
+
+	if (!usage.roles.includes(reference.role)) {
+		usage.roles.push(reference.role);
+	}
+}
+
+function visibleTo(viewer: MediaUsageViewer, post: MediaUsagePost): boolean {
+	return viewer.seesEveryPost || post.ownerId === viewer.id;
+}
+
 function usageReferences(db: DatabaseExecutor, mediaIds: string[]): MediaUsageReference[] {
+	const current = sql<number>`${IS_CURRENT_REVISION}`;
 	const content = db
-		.select({ mediaId: postRevisionMedia.mediaId, postId: postTranslations.postId })
+		.select({
+			mediaId: postRevisionMedia.mediaId,
+			postId: postTranslations.postId,
+			current
+		})
 		.from(postRevisionMedia)
 		.innerJoin(postRevisions, eq(postRevisions.id, postRevisionMedia.revisionId))
 		.innerJoin(postTranslations, eq(postTranslations.id, postRevisions.translationId))
 		.where(inArray(postRevisionMedia.mediaId, mediaIds))
 		.all();
 	const social = db
-		.select({ mediaId: postRevisions.ogMediaId, postId: postTranslations.postId })
+		.select({ mediaId: postRevisions.ogMediaId, postId: postTranslations.postId, current })
 		.from(postRevisions)
 		.innerJoin(postTranslations, eq(postTranslations.id, postRevisions.translationId))
 		.where(and(isNotNull(postRevisions.ogMediaId), inArray(postRevisions.ogMediaId, mediaIds)))
@@ -172,23 +258,43 @@ function usageReferences(db: DatabaseExecutor, mediaIds: string[]): MediaUsageRe
 	const references: MediaUsageReference[] = [];
 
 	for (const row of content) {
-		references.push({ mediaId: row.mediaId, postId: row.postId, role: 'content' });
+		references.push({
+			mediaId: row.mediaId,
+			postId: row.postId,
+			role: 'content',
+			current: row.current === 1
+		});
 	}
 
 	for (const row of cover) {
 		if (row.mediaId !== null) {
-			references.push({ mediaId: row.mediaId, postId: row.postId, role: 'cover' });
+			references.push({
+				mediaId: row.mediaId,
+				postId: row.postId,
+				role: 'cover',
+				current: true
+			});
 		}
 	}
 
 	for (const row of social) {
 		if (row.mediaId !== null) {
-			references.push({ mediaId: row.mediaId, postId: row.postId, role: 'social' });
+			references.push({
+				mediaId: row.mediaId,
+				postId: row.postId,
+				role: 'social',
+				current: row.current === 1
+			});
 		}
 	}
 
 	for (const row of gallery) {
-		references.push({ mediaId: row.mediaId, postId: row.postId, role: 'gallery' });
+		references.push({
+			mediaId: row.mediaId,
+			postId: row.postId,
+			role: 'gallery',
+			current: true
+		});
 	}
 
 	return references;
@@ -213,7 +319,12 @@ function postDetails(db: DatabaseExecutor, postIds: string[]): Map<string, Media
 	});
 
 	for (const row of db
-		.select({ id: posts.id, cardTypeId: posts.cardTypeId, cardTypeName: cardTypes.name })
+		.select({
+			id: posts.id,
+			ownerId: posts.ownerId,
+			cardTypeId: posts.cardTypeId,
+			cardTypeName: cardTypes.name
+		})
 		.from(posts)
 		.leftJoin(cardTypes, eq(cardTypes.id, posts.cardTypeId))
 		.where(inArray(posts.id, postIds))
@@ -227,7 +338,8 @@ function postDetails(db: DatabaseExecutor, postIds: string[]): Map<string, Media
 		details.set(row.id, {
 			kind,
 			title: titles.get(row.id) ?? '',
-			cardTypeName: row.cardTypeName
+			cardTypeName: row.cardTypeName,
+			ownerId: row.ownerId
 		});
 	}
 

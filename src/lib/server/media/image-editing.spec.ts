@@ -60,6 +60,41 @@ describe('applyImageEdit', () => {
 		expect(await pixel(image, 50, 190)).toEqual([0, 0, 255]);
 	});
 
+	it('mirrors first and turns after that', async () => {
+		const corners = await Promise.all(
+			['#ff0000', '#00ff00', '#0000ff', '#ffffff'].map((background) =>
+				sharp({ create: { width: 50, height: 50, channels: 3, background } })
+					.png()
+					.toBuffer()
+			)
+		);
+		const quadrants = await sharp({
+			create: { width: 100, height: 100, channels: 3, background: '#000000' }
+		})
+			.composite([
+				{ input: corners[0], left: 0, top: 0 },
+				{ input: corners[1], left: 50, top: 0 },
+				{ input: corners[2], left: 0, top: 50 },
+				{ input: corners[3], left: 50, top: 50 }
+			])
+			.png()
+			.toBuffer();
+		const result = await applyImageEdit(quadrants, {
+			...UNCHANGED_IMAGE,
+			flipHorizontal: true,
+			rotation: 90
+		});
+
+		if (result.status !== 'edited') {
+			throw new Error(`Expected an edited image, got ${result.status}`);
+		}
+
+		expect(await pixel(result.data, 25, 25)).toEqual([255, 255, 255]);
+		expect(await pixel(result.data, 75, 25)).toEqual([0, 255, 0]);
+		expect(await pixel(result.data, 25, 75)).toEqual([0, 0, 255]);
+		expect(await pixel(result.data, 75, 75)).toEqual([255, 0, 0]);
+	});
+
 	it('crops a part of the turned image', async () => {
 		const image = await edited({
 			rotation: 90,

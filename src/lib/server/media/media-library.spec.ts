@@ -22,6 +22,7 @@ import { createTestRuntime } from '../testing/runtime';
 import { avatarMediaId, removeAvatar, replaceAvatar } from './avatars';
 import {
 	deleteMedia,
+	findMediaFolder,
 	listMedia,
 	listMediaFolders,
 	listOwnMedia,
@@ -71,7 +72,8 @@ function referenceFromRevision(
 	mediaId: string,
 	field: 'content' | 'og' | 'cover',
 	title = 'Post',
-	cardTypeId: string | null = null
+	cardTypeId: string | null = null,
+	postOwnerId = owner.id
 ): string {
 	const db = harness.runtime.db;
 	const postId = crypto.randomUUID();
@@ -88,7 +90,7 @@ function referenceFromRevision(
 		ogMediaId = mediaId;
 	}
 
-	db.insert(posts).values({ id: postId, ownerId: owner.id, coverMediaId, cardTypeId }).run();
+	db.insert(posts).values({ id: postId, ownerId: postOwnerId, coverMediaId, cardTypeId }).run();
 	db.insert(postTranslations).values({ id: translationId, postId, languageCode: 'en' }).run();
 	db.insert(postRevisions)
 		.values({
@@ -302,9 +304,17 @@ describe('where media is used', () => {
 				kind: 'card',
 				title: 'Canoe',
 				cardTypeName: 'Product',
-				roles: ['cover', 'gallery']
+				roles: ['cover', 'gallery'],
+				current: true
 			},
-			{ postId, kind: 'post', title: 'Lake trip', cardTypeName: null, roles: ['content'] }
+			{
+				postId,
+				kind: 'post',
+				title: 'Lake trip',
+				cardTypeName: null,
+				roles: ['content'],
+				current: true
+			}
 		]);
 	});
 
@@ -374,6 +384,75 @@ describe('where media is used', () => {
 		expect(() => listMediaFolders(harness.runtime.db, owner, true, 'post')).toThrow(
 			expect.objectContaining({ status: 403 })
 		);
+	});
+
+	it('tells an image of an earlier version from one that is used now', async () => {
+		const replaced = await upload(owner);
+		const replacement = await upload(owner);
+		const postId = referenceFromRevision(replaced, 'content', 'Lake trip');
+		const db = harness.runtime.db;
+		const translation = db
+			.select()
+			.from(postTranslations)
+			.where(eq(postTranslations.postId, postId))
+			.all()[0];
+		const revisionId = crypto.randomUUID();
+
+		db.insert(postRevisions)
+			.values({
+				id: revisionId,
+				translationId: translation.id,
+				authorId: owner.id,
+				title: 'Lake trip',
+				slug: 'lake-trip-again',
+				contentJson: '{"type":"doc","content":[{"type":"paragraph"}]}',
+				contentHtml: '<p></p>',
+				contentText: '',
+				readingTimeMinutes: 0
+			})
+			.run();
+		db.insert(postRevisionMedia).values({ revisionId, mediaId: replacement }).run();
+		db.update(postTranslations)
+			.set({ workingRevisionId: revisionId })
+			.where(eq(postTranslations.id, translation.id))
+			.run();
+
+		function found(usage: 'posts' | 'unused', post: string | null = null) {
+			return listMedia(db, owner, false, { usage, postId: post }, 1).items.map(
+				(item) => item.id
+			);
+		}
+
+		expect(loadMediaItem(db, owner, replaced)?.usages).toEqual([
+			{
+				postId,
+				kind: 'post',
+				title: 'Lake trip',
+				cardTypeName: null,
+				roles: ['content'],
+				current: false
+			}
+		]);
+		expect(loadMediaItem(db, owner, replacement)?.usages[0].current).toBe(true);
+		expect(found('posts')).toEqual([replacement]);
+		expect(found('posts', postId)).toEqual([replacement]);
+		expect(found('unused')).toEqual([]);
+		expect(listMediaFolders(db, owner, false, 'post')[0].count).toBe(1);
+		expect(await deleteMedia(harness.runtime, owner, replaced)).toBe('in_use');
+	});
+
+	it('hides the posts of other people from an author', async () => {
+		const own = await upload(owner);
+		const postId = referenceFromRevision(own, 'content', 'Staff notes', null, other.id);
+
+		expect(loadMediaItem(harness.runtime.db, owner, own)).toMatchObject({
+			inUse: true,
+			usages: []
+		});
+		expect(listMediaFolders(harness.runtime.db, owner, false, 'post')).toEqual([]);
+		expect(findMediaFolder(harness.runtime.db, owner, postId)).toBeNull();
+		expect(findMediaFolder(harness.runtime.db, other, postId)?.title).toBe('Staff notes');
+		expect(loadMediaItem(harness.runtime.db, other, own)?.usages[0].title).toBe('Staff notes');
 	});
 
 	it('shows the media of everyone to staff only', async () => {

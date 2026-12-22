@@ -19,8 +19,8 @@ import { RATE_LIMIT_RULES } from '../security/rate-limiter';
 import { reportSecurityEvent } from '../security/security-events';
 import { detectImageFormat } from './image-format';
 import { processImage } from './image-processing';
-import { mediaFolders, mediaUsages, usageCondition } from './media-usage';
-import type { MediaFolder } from './media-usage.interfaces';
+import { mediaFolder, mediaFolders, mediaUsages, usageCondition } from './media-usage';
+import type { MediaFolder, MediaUsageViewer } from './media-usage.interfaces';
 import type { PostKind } from '../posts/posts.interfaces';
 import type {
 	MediaAltTextInput,
@@ -202,13 +202,25 @@ export function listMediaFolders(
 ): MediaFolder[] {
 	requirePermission(actor, 'media.upload', null);
 
-	if (!includeOthers) {
-		return mediaFolders(db, actor.id, kind);
+	if (includeOthers) {
+		requirePermission(actor, 'media.list_all', null);
 	}
 
-	requirePermission(actor, 'media.list_all', null);
+	return mediaFolders(db, usageViewer(actor), includeOthers, kind);
+}
 
-	return mediaFolders(db, null, kind);
+export function findMediaFolder(
+	db: AppDatabase,
+	actor: AuthUser,
+	postId: string
+): Omit<MediaFolder, 'count'> | null {
+	requirePermission(actor, 'media.upload', null);
+
+	return mediaFolder(db, usageViewer(actor), postId);
+}
+
+function usageViewer(actor: AuthUser): MediaUsageViewer {
+	return { id: actor.id, seesEveryPost: can(actor, 'post.list_all', null) };
 }
 
 function ownerFilter(actor: AuthUser, includeOthers: boolean): SQL | undefined {
@@ -227,7 +239,7 @@ function mediaViews(db: AppDatabase, actor: AuthUser, rows: MediaListRow[]): Med
 	const ids = rows.map((row) => row.id);
 	const altTexts = altTextsOf(db, ids);
 	const used = mediaInUse(db, ids);
-	const usages = mediaUsages(db, ids);
+	const usages = mediaUsages(db, usageViewer(actor), ids);
 
 	return rows.map((row) => ({
 		...row,
