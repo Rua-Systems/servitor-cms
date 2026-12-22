@@ -130,6 +130,7 @@ test('files are found by the post that uses them and edited into a new image', a
 	).toBeVisible();
 
 	await grid.getByRole('link', { name: 'Open image, 600 × 300' }).click();
+	await expect(page).toHaveURL(/\/panel\/media\/[0-9a-f-]{36}$/);
 
 	const originalUrl = page.url();
 	const usages = page.getByTestId('media-usages');
