@@ -49,7 +49,7 @@ jobs:
           curl --fail --silent --show-error --output /dev/null http://127.0.0.1:3000/panel/login
           docker compose exec -T servitor node build/cli.js backup
           docker compose exec -T servitor sh -c 'test "$(id -u)" != "0"'
-          docker compose exec -T servitor node -e "JSON.parse(require('fs').readFileSync('sbom.cdx.json', 'utf8'))"
+          docker compose exec -T servitor node -e "const names = JSON.parse(require('fs').readFileSync('sbom.cdx.json', 'utf8')).components.map((component) => component.name); for (const name of ['better-auth', 'better-sqlite3', 'katex', 'sharp', 'tar']) { if (!names.includes(name)) { throw new Error(name + ' is missing from the bill of materials'); } } if (names.includes('eslint')) { throw new Error('development tools are in the bill of materials'); }"
       - name: Show logs
         if: failure()
         run: docker compose logs

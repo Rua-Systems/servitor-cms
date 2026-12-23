@@ -10,7 +10,10 @@ RUN npm ci
 
 COPY . .
 
-RUN npm run build && npm run --silent sbom > sbom.cdx.json && npm prune --omit=dev
+RUN npm run build \
+	&& npm prune --omit=dev \
+	&& npm pkg delete devDependencies \
+	&& npm run --silent sbom > sbom.cdx.json
 
 FROM node:24-alpine AS runtime
 

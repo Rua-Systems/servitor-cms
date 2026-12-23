@@ -28,7 +28,7 @@
 		"test:e2e": "playwright install && playwright test",
 		"db:generate": "drizzle-kit generate",
 		"auth:schema": "auth generate --config src/lib/server/auth/schema-config.ts --output src/lib/server/db/auth.schema.ts --yes",
-		"sbom": "node -e \"require('node:fs').rmSync('node_modules/'+String.fromCharCode(36)+'app',{recursive:true,force:true})\" && npm sbom --sbom-format cyclonedx --sbom-type application --omit dev"
+		"sbom": "node -e \"require('node:fs').rmSync('node_modules/'+String.fromCharCode(36)+'app',{recursive:true,force:true})\" && npm sbom --sbom-format cyclonedx --sbom-type application"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",

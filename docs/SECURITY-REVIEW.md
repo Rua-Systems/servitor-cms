@@ -886,11 +886,11 @@ Version 0.2.0 added backups and restores to the panel. They were designed agains
 
 #### V15.1 Secure Coding and Architecture Documentation
 
-| ID      | Level | Result | Notes                                                                                                                                                                                   |
-| ------- | ----- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| V15.1.1 | 1     | Fixed  | Remediation time frames for vulnerable dependencies are now documented in SECURITY.md.                                                                                                  |
-| V15.1.2 | 2     | Fixed  | A CycloneDX SBOM of the production dependencies is generated with `npm sbom` and included in every image; all packages come from the npm registry and are pinned with integrity hashes. |
-| V15.1.3 | 2     | Fixed  | Resource-intensive functions and their limits are documented in [Resource-intensive functions](#resource-intensive-functions).                                                          |
+| ID      | Level | Result | Notes                                                                                                                                                                                                                           |
+| ------- | ----- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| V15.1.1 | 1     | Fixed  | Remediation time frames for vulnerable dependencies are now documented in SECURITY.md.                                                                                                                                          |
+| V15.1.2 | 2     | Fixed  | A CycloneDX SBOM of the packages in the image is generated with `npm sbom`, after the development tools are removed, and included in every image; all packages come from the npm registry and are pinned with integrity hashes. |
+| V15.1.3 | 2     | Fixed  | Resource-intensive functions and their limits are documented in [Resource-intensive functions](#resource-intensive-functions).                                                                                                  |
 
 #### V15.2 Security Architecture and Dependencies
 

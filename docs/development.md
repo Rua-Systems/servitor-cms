@@ -37,20 +37,20 @@ Open `http://localhost:5173/panel/login` and sign in as the founder. Like the pr
 
 ## Commands
 
-| Command                | Purpose                                                                         |
-| ---------------------- | ------------------------------------------------------------------------------- |
-| `npm run dev`          | Development server with hot reload at `http://localhost:5173`.                  |
-| `npm run build`        | Production build into `build/`: the SvelteKit app, `server.js` and `cli.js`.    |
-| `npm run check`        | Compiles the messages and type-checks the project with `svelte-check`.          |
-| `npm run lint`         | Prettier, ESLint and markdownlint, without changing files.                      |
-| `npm run format`       | Formats every file with Prettier.                                               |
-| `npm run test:unit`    | Vitest in watch mode. Add `-- --run` for a single run.                          |
-| `npm run test:e2e`     | Builds the app and runs the Playwright tests against it.                        |
-| `npm test`             | Unit tests once, then the end-to-end tests.                                     |
-| `npm run db:generate`  | Creates a migration from changes to the database schema.                        |
-| `npm run auth:schema`  | Regenerates the Better Auth tables in `src/lib/server/db/auth.schema.ts`.       |
-| `npm run i18n:compile` | Compiles the messages into `src/lib/paraglide`.                                 |
-| `npm run sbom`         | Prints the CycloneDX software bill of materials of the production dependencies. |
+| Command                | Purpose                                                                      |
+| ---------------------- | ---------------------------------------------------------------------------- |
+| `npm run dev`          | Development server with hot reload at `http://localhost:5173`.               |
+| `npm run build`        | Production build into `build/`: the SvelteKit app, `server.js` and `cli.js`. |
+| `npm run check`        | Compiles the messages and type-checks the project with `svelte-check`.       |
+| `npm run lint`         | Prettier, ESLint and markdownlint, without changing files.                   |
+| `npm run format`       | Formats every file with Prettier.                                            |
+| `npm run test:unit`    | Vitest in watch mode. Add `-- --run` for a single run.                       |
+| `npm run test:e2e`     | Builds the app and runs the Playwright tests against it.                     |
+| `npm test`             | Unit tests once, then the end-to-end tests.                                  |
+| `npm run db:generate`  | Creates a migration from changes to the database schema.                     |
+| `npm run auth:schema`  | Regenerates the Better Auth tables in `src/lib/server/db/auth.schema.ts`.    |
+| `npm run i18n:compile` | Compiles the messages into `src/lib/paraglide`.                              |
+| `npm run sbom`         | Prints the CycloneDX software bill of materials of the installed packages.   |
 
 The command line from [Operations](operations.md#command-line) works on a local build as well. It reads its configuration from the environment, so pass the `.env` file to Node:
 

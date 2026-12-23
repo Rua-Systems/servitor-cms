@@ -19,6 +19,7 @@ All notable changes to Servitor CMS are listed here. Versions follow [Semantic V
 ### Fixed
 
 - Reloading a public page or a page of the documentation no longer shows it without styles. The answer that told the browser its copy was still current carried the strict policy meant for files instead of the policy of the page, and browsers applied it to their copy.
+- The software bill of materials in the image lists every package in the image. It left out the packages that development tools use as well, among them Better Auth, Drizzle, better-sqlite3 and Zod.
 
 ## 0.4.0 - 2026-10-16
 
