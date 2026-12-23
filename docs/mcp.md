@@ -74,7 +74,7 @@ Revoke the key under **Integrations → API keys** to cut an assistant off at on
 ## Technical details
 
 - Protocol revisions `2025-11-25`, `2025-06-18` and `2025-03-26`, over Streamable HTTP. A client that asks for another revision is offered `2025-11-25`. The revision `2026-07-28`, which works without the `initialize` handshake, is not supported yet.
-- The server keeps no sessions and opens no event stream: every `POST` is answered with one JSON object, a notification with `202`. `GET` and `DELETE` get `405`. Batches are refused.
+- The server keeps no sessions and opens no event stream: every `POST` is answered with one JSON object, a notification with `202`. `GET` and `DELETE` get `405`. A batch (an array of messages) is accepted only from a client of the revision `2025-03-26`, which is the one revision that has batches: it holds up to 20 messages, is answered with an array, and every message in it counts against the rate limit of the key.
 - Tool input is checked against the schema of the tool. A refused call comes back as a tool result with `isError`, with the same error codes as the REST API, for example `conflict: …` or `read_only_key: …`. An unknown tool is a protocol error.
 - There is no OAuth: the key in the `Authorization` header is the only way in. A missing or wrong key is answered with `401`.
 - A browser on another site cannot use the server. A request with an `Origin` header that is neither the site itself nor on the list under **Integrations → CORS** is answered with `403`, and the preflight does not allow `POST` in any case.

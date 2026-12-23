@@ -10,6 +10,10 @@ export const MCP_SERVER_NAME = 'servitor-cms';
 
 export const MCP_SERVER_TITLE = 'Servitor CMS';
 
+export const MCP_BATCH_PROTOCOL_VERSION = '2025-03-26';
+
+export const MCP_MAX_BATCH_SIZE = 20;
+
 export const MCP_DEFAULT_PER_PAGE = 10;
 
 export const MCP_MAX_PER_PAGE = 20;

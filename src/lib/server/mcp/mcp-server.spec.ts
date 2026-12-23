@@ -1,7 +1,7 @@
 import { count, eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { API_WRITE_RATE_LIMIT_PER_MINUTE } from '../../constants/api';
-import { MCP_PROTOCOL_VERSIONS } from '../../constants/mcp';
+import { MCP_MAX_BATCH_SIZE, MCP_PROTOCOL_VERSIONS } from '../../constants/mcp';
 import type { AuthUser } from '../auth/auth';
 import { contentLanguages, corsOrigins, posts, user } from '../db/schema';
 import { ensureDefaultContentLanguage } from '../languages/languages';
@@ -182,20 +182,17 @@ describe('the connection', () => {
 		expect(newer.result?.protocolVersion).toBe(MCP_PROTOCOL_VERSIONS[0]);
 	});
 
-	it('refuses a version header it does not know, and batches', async () => {
+	it('refuses a version header it does not know', async () => {
 		const unknown = await send(
 			keys.read,
 			{ jsonrpc: '2.0', id: 1, method: 'ping' },
 			{ 'mcp-protocol-version': '2026-07-28' }
 		);
-		const batch = await send(keys.read, [{ jsonrpc: '2.0', id: 1, method: 'ping' }]);
-
 		expect(unknown.status).toBe(400);
 		expect(((await unknown.json()) as RpcBody).error?.data).toMatchObject({
 			supported: [...MCP_PROTOCOL_VERSIONS],
 			requested: '2026-07-28'
 		});
-		expect(batch.status).toBe(400);
 		expect(
 			(
 				await send(
@@ -205,6 +202,57 @@ describe('the connection', () => {
 				)
 			).status
 		).toBe(200);
+	});
+
+	it('answers a batch of the oldest revision with an array, and no other', async () => {
+		const batch = await send(keys.read, [
+			{ jsonrpc: '2.0', id: 1, method: 'ping' },
+			{ jsonrpc: '2.0', method: 'notifications/initialized' },
+			{ jsonrpc: '2.0', id: 2, method: 'tools/list' },
+			{ jsonrpc: '2.0', id: 3, method: 'initialize', params: {} },
+			'nonsense'
+		]);
+		const answers = (await batch.json()) as RpcBody[];
+		const notifications = await send(
+			keys.read,
+			[{ jsonrpc: '2.0', method: 'notifications/initialized' }],
+			{ 'mcp-protocol-version': '2025-03-26' }
+		);
+		const newer = await send(keys.read, [{ jsonrpc: '2.0', id: 1, method: 'ping' }], {
+			'mcp-protocol-version': MCP_PROTOCOL_VERSIONS[0]
+		});
+		const tooMany = await send(
+			keys.read,
+			Array.from({ length: MCP_MAX_BATCH_SIZE + 1 }, (_, id) => ({
+				jsonrpc: '2.0',
+				id,
+				method: 'ping'
+			}))
+		);
+
+		expect(batch.status).toBe(200);
+		expect(answers.map((entry) => entry.id)).toEqual([1, 2, 3, null]);
+		expect(answers[0].result).toEqual({});
+		expect(answers[1].result?.tools).toHaveLength(4);
+		expect(answers[2].error?.code).toBe(-32600);
+		expect(answers[3].error?.code).toBe(-32600);
+		expect(notifications.status).toBe(202);
+		expect(newer.status).toBe(400);
+		expect(tooMany.status).toBe(400);
+		expect((await send(keys.read, [])).status).toBe(400);
+	});
+
+	it('counts every message of a batch against the limit of the key', async () => {
+		const limited = insertTestApiKey(harness.runtime.db, ada.id, { rateLimitPerMinute: 3 });
+		const first = await send(limited.key, [
+			{ jsonrpc: '2.0', id: 1, method: 'ping' },
+			{ jsonrpc: '2.0', id: 2, method: 'ping' },
+			{ jsonrpc: '2.0', id: 3, method: 'ping' }
+		]);
+		const second = await send(limited.key, { jsonrpc: '2.0', id: 4, method: 'ping' });
+
+		expect(first.status).toBe(200);
+		expect(second.status).toBe(429);
 	});
 
 	it('accepts notifications without an answer and answers ping', async () => {

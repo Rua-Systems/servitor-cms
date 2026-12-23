@@ -63,10 +63,7 @@ export function apiContext(runtime: Runtime, key: ApiKeyContext): ApiRequestCont
 	};
 }
 
-function admit(runtime: Runtime, event: ApiEvent, headers: Headers): ApiRequestContext {
-	rejectKeyInQuery(event.url);
-
-	const key = authenticate(runtime, event.request.headers.get('authorization'));
+export function consumeRequestBudget(runtime: Runtime, key: ApiKeyContext, headers: Headers): void {
 	const limit = key.rateLimitPerMinute ?? loadSystemSettings(runtime.db).defaultApiRateLimit;
 	const decision = runtime.rateLimiter.consume(`api:${key.id}`, {
 		windowMs: API_RATE_LIMIT_WINDOW_MS,
@@ -82,6 +79,14 @@ function admit(runtime: Runtime, event: ApiEvent, headers: Headers): ApiRequestC
 			'Retry-After': String(decision.retryAfterSeconds)
 		});
 	}
+}
+
+function admit(runtime: Runtime, event: ApiEvent, headers: Headers): ApiRequestContext {
+	rejectKeyInQuery(event.url);
+
+	const key = authenticate(runtime, event.request.headers.get('authorization'));
+
+	consumeRequestBudget(runtime, key, headers);
 
 	return apiContext(runtime, key);
 }
