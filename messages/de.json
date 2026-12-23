@@ -1102,5 +1102,8 @@
 	"calendar_undated_title": "Ohne Datum",
 	"calendar_undated_description": "Entwürfe und Inhalte, die auf die Prüfung warten und nach der Freigabe sofort veröffentlicht werden. Zuletzt geänderte zuerst.",
 	"calendar_undated_empty": "Nichts wartet ohne Datum.",
-	"calendar_undated_more": "{count} weitere stehen in den Listen der Beiträge, Karten und Seiten."
+	"calendar_undated_more": "{count} weitere stehen in den Listen der Beiträge, Karten und Seiten.",
+	"posts_views": "Aufrufe: {count}",
+	"dashboard_most_viewed_title": "Meistgelesen",
+	"dashboard_most_viewed_description": "Aufrufe auf der öffentlichen Website in den letzten {days} Tagen. Ohne Cookies gezählt; Besuche angemeldeter Benutzer und von Bots werden nicht mitgezählt."
 }

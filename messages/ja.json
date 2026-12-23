@@ -1102,5 +1102,8 @@
 	"calendar_undated_title": "日付なし",
 	"calendar_undated_description": "下書きと、レビュー待ちで承認されるとすぐに公開されるコンテンツ。最近変更されたものが先です。",
 	"calendar_undated_empty": "日付なしで待っているものはありません。",
-	"calendar_undated_more": "ほかに {count} 件が投稿、カード、ページの一覧にあります。"
+	"calendar_undated_more": "ほかに {count} 件が投稿、カード、ページの一覧にあります。",
+	"posts_views": "閲覧数: {count}",
+	"dashboard_most_viewed_title": "よく読まれている記事",
+	"dashboard_most_viewed_description": "公開サイトでの直近 {days} 日間の閲覧数です。Cookie を使わずに数えます。サインイン中のユーザーとボットの訪問は含まれません。"
 }

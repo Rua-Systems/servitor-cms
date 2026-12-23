@@ -38,6 +38,12 @@ export const API_SORT_FIELDS = ['published_at', 'updated_at'] as const;
 
 export type ApiSortField = (typeof API_SORT_FIELDS)[number];
 
+export const API_POST_SORT_FIELDS = [...API_SORT_FIELDS, 'views'] as const;
+
+export type ApiPostSortField = (typeof API_POST_SORT_FIELDS)[number];
+
+export const API_VIEW_SORT_DAYS = 30;
+
 export const API_SORT_ORDERS = ['asc', 'desc'] as const;
 
 export type ApiSortOrder = (typeof API_SORT_ORDERS)[number];

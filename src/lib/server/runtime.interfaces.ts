@@ -7,6 +7,7 @@ import type { AppDatabase } from './db';
 import type { Mailer } from './email/mailer.interfaces';
 import type { MediaStore } from './media/media-store';
 import type { RateLimiter } from './security/rate-limiter';
+import type { ViewGate } from './views/view-gate';
 
 export interface Runtime {
 	readonly env: Env;
@@ -18,4 +19,5 @@ export interface Runtime {
 	readonly totpReplay: TotpReplayGuard;
 	readonly media: MediaStore;
 	readonly mailer: Mailer;
+	readonly views: ViewGate;
 }

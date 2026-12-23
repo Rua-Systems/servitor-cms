@@ -1102,5 +1102,8 @@
 	"calendar_undated_title": "Without a date",
 	"calendar_undated_description": "Drafts, and content that is waiting for review and will be published once it is approved. Most recently changed first.",
 	"calendar_undated_empty": "Nothing is waiting without a date.",
-	"calendar_undated_more": "{count} more are in the lists of posts, cards and pages."
+	"calendar_undated_more": "{count} more are in the lists of posts, cards and pages.",
+	"posts_views": "Views: {count}",
+	"dashboard_most_viewed_title": "Most read",
+	"dashboard_most_viewed_description": "Views on the public site in the last {days} days. Counted without cookies; visits by signed-in users and by bots are left out."
 }

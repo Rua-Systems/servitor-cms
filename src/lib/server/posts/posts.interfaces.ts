@@ -60,6 +60,7 @@ export interface PostListItem {
 	menuOrder: number | null;
 	hiddenByModerator: boolean;
 	translations: TranslationSummary[];
+	views: number;
 	updatedAt: Date;
 }
 

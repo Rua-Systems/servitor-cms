@@ -1102,5 +1102,8 @@
 	"calendar_undated_title": "Tarihi olmayanlar",
 	"calendar_undated_description": "Taslaklar ve inceleme bekleyip onaylanınca hemen yayınlanacak içerikler. En son değişen en üsttedir.",
 	"calendar_undated_empty": "Tarihsiz bekleyen bir şey yok.",
-	"calendar_undated_more": "{count} tane daha gönderi, kart ve sayfa listelerinde."
+	"calendar_undated_more": "{count} tane daha gönderi, kart ve sayfa listelerinde.",
+	"posts_views": "Okunma: {count}",
+	"dashboard_most_viewed_title": "En çok okunanlar",
+	"dashboard_most_viewed_description": "Herkese açık sitede son {days} gündeki okunmalar. Çerez kullanılmadan sayılır; giriş yapmış kullanıcıların ve botların ziyaretleri sayılmaz."
 }

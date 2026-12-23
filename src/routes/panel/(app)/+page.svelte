@@ -7,6 +7,7 @@
 	import PostListEntry from '#lib/components/posts/post-list-entry.svelte';
 	import * as Alert from '#lib/components/ui/alert/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
+	import { postTitle } from '#lib/i18n/post-messages.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import type { PageProps } from './$types';
 
@@ -89,4 +90,34 @@
 			</a>
 		</div>
 	</div>
+	{#if data.mostViewed.length > 0}
+		<div class="grid gap-4">
+			<div class="grid gap-1">
+				<h2 class="text-lg font-semibold">{m.dashboard_most_viewed_title()}</h2>
+				<p class="text-sm text-muted-foreground">
+					{m.dashboard_most_viewed_description({ days: String(data.viewDays) })}
+				</p>
+			</div>
+			<ol class="grid gap-2" data-testid="most-viewed">
+				{#each data.mostViewed as entry (entry.translationId)}
+					<li
+						class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-2xl border bg-card px-4 py-3 text-sm"
+					>
+						<span class="flex flex-wrap items-baseline gap-x-2">
+							<a
+								href={resolve(`panel/posts/${entry.postId}/${entry.languageCode}`)}
+								class="font-medium underline-offset-4 hover:underline"
+							>
+								{postTitle(entry.title)}
+							</a>
+							<span class="text-xs text-muted-foreground">{entry.languageCode}</span>
+						</span>
+						<span class="text-muted-foreground tabular-nums">
+							{m.posts_views({ count: String(entry.views) })}
+						</span>
+					</li>
+				{/each}
+			</ol>
+		</div>
+	{/if}
 </section>

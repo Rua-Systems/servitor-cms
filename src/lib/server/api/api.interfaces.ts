@@ -1,4 +1,9 @@
-import type { ApiContentFormat, ApiSortField, ApiSortOrder } from '../../constants/api';
+import type {
+	ApiContentFormat,
+	ApiPostSortField,
+	ApiSortField,
+	ApiSortOrder
+} from '../../constants/api';
 import type { CardFieldKind } from '../../constants/cards';
 import type { MediaVariant } from '../../constants/media';
 import type { CardFieldDefinition, CardValue } from '../../modules/interfaces/cards.interfaces';
@@ -144,7 +149,7 @@ export interface ApiPostFilters {
 	search: string | null;
 	publishedFrom: Date | null;
 	publishedTo: Date | null;
-	sort: ApiSortField;
+	sort: ApiPostSortField;
 	order: ApiSortOrder;
 	page: number;
 	perPage: number;

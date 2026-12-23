@@ -1102,5 +1102,8 @@
 	"calendar_undated_title": "没有日期",
 	"calendar_undated_description": "草稿，以及等待审核、批准后立即发布的内容。最近更改的排在前面。",
 	"calendar_undated_empty": "没有无日期的待处理内容。",
-	"calendar_undated_more": "另有 {count} 项在文章、卡片和页面列表中。"
+	"calendar_undated_more": "另有 {count} 项在文章、卡片和页面列表中。",
+	"posts_views": "浏览量：{count}",
+	"dashboard_most_viewed_title": "阅读最多",
+	"dashboard_most_viewed_description": "公开站点最近 {days} 天的浏览量。统计不使用 Cookie；已登录用户和机器人的访问不计入。"
 }

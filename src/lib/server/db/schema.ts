@@ -9,4 +9,5 @@ export * from './tables/media';
 export * from './tables/posts';
 export * from './tables/settings';
 export * from './tables/users';
+export * from './tables/views';
 export * from './tables/webhooks';

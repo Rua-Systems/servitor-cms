@@ -1102,5 +1102,8 @@
 	"calendar_undated_title": "Sans date",
 	"calendar_undated_description": "Les brouillons et le contenu en attente de relecture, publié dès son approbation. Les plus récemment modifiés d’abord.",
 	"calendar_undated_empty": "Rien n’attend sans date.",
-	"calendar_undated_more": "{count} de plus se trouvent dans les listes d’articles, de cartes et de pages."
+	"calendar_undated_more": "{count} de plus se trouvent dans les listes d’articles, de cartes et de pages.",
+	"posts_views": "Vues : {count}",
+	"dashboard_most_viewed_title": "Les plus lus",
+	"dashboard_most_viewed_description": "Vues sur le site public au cours des {days} derniers jours. Comptées sans cookies ; les visites des utilisateurs connectés et des robots sont exclues."
 }

@@ -21,6 +21,7 @@ import { can, publishesDirectly, requirePermission } from '../permissions/permis
 import type { PostSubject } from '../permissions/permissions.interfaces';
 import type { Runtime } from '../runtime.interfaces';
 import { enqueuePostEvent } from '../webhooks/outbox';
+import { totalViewsByPost } from '../views/view-totals';
 import { kindOf, ofKind } from './post-kind';
 import type {
 	PostCreateResult,
@@ -230,11 +231,16 @@ export function listPosts(
 		summaries.set(postId, list);
 	});
 
+	const views = totalViewsByPost(
+		db,
+		rows.map((row) => row.id)
+	);
 	const items: PostListItem[] = rows.map((row) => ({
 		...row,
 		kind,
 		own: row.ownerId === actor.id,
-		translations: summaries.get(row.id) ?? []
+		translations: summaries.get(row.id) ?? [],
+		views: views.get(row.id) ?? 0
 	}));
 
 	return { items, page, pageCount, total };

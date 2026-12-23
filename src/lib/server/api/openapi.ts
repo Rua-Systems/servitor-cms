@@ -12,7 +12,9 @@ import {
 	API_MAX_PER_PAGE,
 	API_PREFIX,
 	API_SEARCH_MAX_LENGTH,
+	API_POST_SORT_FIELDS,
 	API_SORT_FIELDS,
+	API_VIEW_SORT_DAYS,
 	API_SORT_ORDERS
 } from '../../constants/api';
 import { CARD_FIELD_KINDS } from '../../constants/cards';
@@ -535,11 +537,15 @@ const paths = {
 			queryParameter('published_to', 'Latest publication date or date-time.', {
 				type: 'string'
 			}),
-			queryParameter('sort', 'Sort field.', {
-				type: 'string',
-				enum: [...API_SORT_FIELDS],
-				default: 'published_at'
-			}),
+			queryParameter(
+				'sort',
+				`Sort field. "views" orders by the views of the last ${String(API_VIEW_SORT_DAYS)} days in the returned languages.`,
+				{
+					type: 'string',
+					enum: [...API_POST_SORT_FIELDS],
+					default: 'published_at'
+				}
+			),
 			queryParameter('order', 'Sort direction.', {
 				type: 'string',
 				enum: [...API_SORT_ORDERS],

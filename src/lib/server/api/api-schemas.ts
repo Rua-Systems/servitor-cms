@@ -12,6 +12,7 @@ import {
 	API_MAX_PAGE,
 	API_MAX_PER_PAGE,
 	API_SEARCH_MAX_LENGTH,
+	API_POST_SORT_FIELDS,
 	API_SORT_FIELDS,
 	API_SORT_ORDERS
 } from '../../constants/api';
@@ -54,7 +55,7 @@ export const POST_LIST_QUERY = z.strictObject({
 	q: z.string().trim().min(1).max(API_SEARCH_MAX_LENGTH).optional(),
 	published_from: dateBoundary('00:00:00.000').optional(),
 	published_to: dateBoundary('23:59:59.999').optional(),
-	sort: z.enum(API_SORT_FIELDS).default('published_at'),
+	sort: z.enum(API_POST_SORT_FIELDS).default('published_at'),
 	order: z.enum(API_SORT_ORDERS).default('desc'),
 	page,
 	per_page: perPage,

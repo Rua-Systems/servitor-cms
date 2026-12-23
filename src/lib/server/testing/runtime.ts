@@ -14,6 +14,7 @@ import { MediaStore } from '../media/media-store';
 import type { EmailMessage } from '../email/mailer.interfaces';
 import type { Runtime } from '../runtime.interfaces';
 import { RateLimiter } from '../security/rate-limiter';
+import { ViewGate } from '../views/view-gate';
 import { secretKeys } from '../security/secret-keys';
 import { TestCookieJar } from './cookie-jar';
 import { createTestDatabase } from './database';
@@ -67,7 +68,8 @@ export function createTestRuntime(options: TestRuntimeOptions = {}) {
 
 				emails.push(message);
 			}
-		}
+		},
+		views: new ViewGate(now)
 	};
 
 	media.prepare();
