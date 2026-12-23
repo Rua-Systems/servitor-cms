@@ -1020,5 +1020,6 @@
 	"media_editor_saving": "Enregistrement…",
 	"media_error_animated": "Les images animées ne peuvent pas être modifiées.",
 	"media_error_unchanged": "Modifiez quelque chose avant d'enregistrer.",
-	"media_error_too_small": "La partie choisie est trop petite. Choisissez une partie plus grande."
+	"media_error_too_small": "La partie choisie est trop petite. Choisissez une partie plus grande.",
+	"public_menu": "Pages"
 }

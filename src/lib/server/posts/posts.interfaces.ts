@@ -2,7 +2,12 @@ import type { TranslationStatus } from '../../constants/content';
 import type { UserRole } from '../../constants/users';
 import type { TranslatedCardValues } from '../../modules/interfaces/cards.interfaces';
 
-export type PostKind = 'post' | 'card';
+export type PostKind = 'post' | 'card' | 'page';
+
+export interface PostKindSource {
+	cardTypeId: string | null;
+	isPage: boolean;
+}
 
 export interface PostRecord {
 	id: string;
@@ -12,6 +17,8 @@ export interface PostRecord {
 	categoryId: string | null;
 	coverMediaId: string | null;
 	cardTypeId: string | null;
+	isPage: boolean;
+	menuOrder: number | null;
 	hiddenByModerator: boolean;
 	hiddenReason: string | null;
 	createdAt: Date;

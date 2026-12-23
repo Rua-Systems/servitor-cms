@@ -1,19 +1,12 @@
-import { and, eq, inArray, isNotNull, isNull, type SQL } from 'drizzle-orm';
+import { and, eq, inArray, isNotNull, or, type SQL } from 'drizzle-orm';
+import { ofKind } from '../posts/post-kind';
 import type { PostKind } from '../posts/posts.interfaces';
 import type { DatabaseExecutor } from '../db';
 import { contentLanguages, postTranslations, posts } from '../db/schema';
 
-function kindRule(kind: PostKind): SQL {
-	if (kind === 'card') {
-		return isNotNull(posts.cardTypeId);
-	}
-
-	return isNull(posts.cardTypeId);
-}
-
 function visibilityRule(kind: PostKind): SQL {
 	const rule = and(
-		kindRule(kind),
+		ofKind(kind),
 		eq(posts.hiddenByModerator, false),
 		eq(postTranslations.status, 'published'),
 		isNotNull(postTranslations.liveRevisionId),
@@ -22,6 +15,16 @@ function visibilityRule(kind: PostKind): SQL {
 
 	if (rule === undefined) {
 		throw new Error('The public visibility rule is empty');
+	}
+
+	return rule;
+}
+
+export function publiclyReadable(db: DatabaseExecutor): SQL {
+	const rule = or(publiclyVisible(db, 'post'), publiclyVisible(db, 'page'));
+
+	if (rule === undefined) {
+		throw new Error('The rule for what the public site shows is empty');
 	}
 
 	return rule;

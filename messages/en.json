@@ -1020,5 +1020,6 @@
 	"media_editor_saving": "Saving…",
 	"media_error_animated": "Animated images cannot be edited.",
 	"media_error_unchanged": "Change something before you save.",
-	"media_error_too_small": "The part you chose is too small. Choose a larger part."
+	"media_error_too_small": "The part you chose is too small. Choose a larger part.",
+	"public_menu": "Pages"
 }

@@ -273,6 +273,12 @@ const matrix: PermissionCase[] = [
 		author: true,
 		trustedAuthor: true
 	}),
+	...row('create pages', 'page.create', null, {
+		founder: true,
+		admin: true,
+		author: false,
+		trustedAuthor: false
+	}),
 	...row("list everyone's posts", 'post.list_all', null, {
 		founder: true,
 		admin: true,

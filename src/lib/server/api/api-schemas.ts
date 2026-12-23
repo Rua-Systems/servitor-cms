@@ -107,6 +107,17 @@ export const CARD_LIST_QUERY = z.strictObject({
 
 export const CARD_LIST_REPEATABLE = ['lang'] as const;
 
+export const PAGE_LIST_QUERY = z.strictObject({
+	lang: z.array(languageTag).min(1).max(API_MAX_LANGUAGE_FILTERS).optional(),
+	menu: z.enum(['true', 'false']).default('false'),
+	page,
+	per_page: perPage,
+	fallback: z.enum(API_FALLBACK_MODES).default('none'),
+	content_format: contentFormat
+});
+
+export const PAGE_LIST_REPEATABLE = ['lang'] as const;
+
 export const LIST_QUERY = z.strictObject({ page, per_page: perPage });
 
 export const TAG_LIST_QUERY = z.strictObject({ lang: languageTag, page, per_page: perPage });
@@ -122,6 +133,9 @@ export const API_QUERY_SCHEMAS = {
 	'/cards': CARD_LIST_QUERY,
 	'/cards/{id}': POST_QUERY,
 	'/cards/by-slug/{lang}/{slug}': POST_QUERY,
+	'/pages': PAGE_LIST_QUERY,
+	'/pages/{id}': POST_QUERY,
+	'/pages/by-slug/{lang}/{slug}': POST_QUERY,
 	'/card-types': LIST_QUERY,
 	'/languages': LIST_QUERY,
 	'/categories': LIST_QUERY,

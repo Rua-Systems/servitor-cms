@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, isNotNull, isNull, sql, type SQL } from 'drizzle-orm';
+import { and, desc, eq, inArray, isNotNull, sql, type SQL } from 'drizzle-orm';
 import { MEDIA_USAGE_ROLES, type MediaUsageFilter } from '../../constants/media';
 import type { DatabaseExecutor } from '../db';
 import {
@@ -11,6 +11,7 @@ import {
 	postTranslations
 } from '../db/schema';
 import { listTranslations, summarizeTranslations } from '../posts/posts';
+import { kindOf, ofKind } from '../posts/post-kind';
 import type { PostKind } from '../posts/posts.interfaces';
 import type {
 	MediaFolder,
@@ -65,9 +66,11 @@ export function usageCondition(usage: MediaUsageFilter, postId: string | null): 
 
 	switch (usage) {
 		case 'posts':
-			return sql`${media.id} in (select used.media_id from ${CURRENT_PAIRS} as used inner join ${posts} on ${posts.id} = used.post_id where ${posts.cardTypeId} is null)`;
+			return sql`${media.id} in (select used.media_id from ${CURRENT_PAIRS} as used inner join ${posts} on ${posts.id} = used.post_id where ${ofKind('post')})`;
 		case 'cards':
-			return sql`${media.id} in (select used.media_id from ${CURRENT_PAIRS} as used inner join ${posts} on ${posts.id} = used.post_id where ${posts.cardTypeId} is not null)`;
+			return sql`${media.id} in (select used.media_id from ${CURRENT_PAIRS} as used inner join ${posts} on ${posts.id} = used.post_id where ${ofKind('card')})`;
+		case 'pages':
+			return sql`${media.id} in (select used.media_id from ${CURRENT_PAIRS} as used inner join ${posts} on ${posts.id} = used.post_id where ${ofKind('page')})`;
 		case 'unused':
 			return sql`${media.id} not in (select used.media_id from ${EVERY_PAIR} as used)`;
 		default:
@@ -81,13 +84,9 @@ export function mediaFolders(
 	includeOthers: boolean,
 	kind: PostKind
 ): MediaFolder[] {
-	let kindCondition = isNull(posts.cardTypeId);
+	const kindCondition = ofKind(kind);
 	let mediaOwnerCondition: SQL | undefined = undefined;
 	let postOwnerCondition: SQL | undefined = undefined;
-
-	if (kind === 'card') {
-		kindCondition = isNotNull(posts.cardTypeId);
-	}
 
 	if (!includeOthers) {
 		mediaOwnerCondition = eq(media.ownerId, viewer.id);
@@ -323,20 +322,15 @@ function postDetails(db: DatabaseExecutor, postIds: string[]): Map<string, Media
 			id: posts.id,
 			ownerId: posts.ownerId,
 			cardTypeId: posts.cardTypeId,
+			isPage: posts.isPage,
 			cardTypeName: cardTypes.name
 		})
 		.from(posts)
 		.leftJoin(cardTypes, eq(cardTypes.id, posts.cardTypeId))
 		.where(inArray(posts.id, postIds))
 		.all()) {
-		let kind: PostKind = 'post';
-
-		if (row.cardTypeId !== null) {
-			kind = 'card';
-		}
-
 		details.set(row.id, {
-			kind,
+			kind: kindOf(row),
 			title: titles.get(row.id) ?? '',
 			cardTypeName: row.cardTypeName,
 			ownerId: row.ownerId

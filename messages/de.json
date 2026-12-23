@@ -1020,5 +1020,6 @@
 	"media_editor_saving": "Wird gespeichert…",
 	"media_error_animated": "Animierte Bilder können nicht bearbeitet werden.",
 	"media_error_unchanged": "Ändern Sie etwas, bevor Sie speichern.",
-	"media_error_too_small": "Der gewählte Teil ist zu klein. Wählen Sie einen größeren Teil."
+	"media_error_too_small": "Der gewählte Teil ist zu klein. Wählen Sie einen größeren Teil.",
+	"public_menu": "Seiten"
 }

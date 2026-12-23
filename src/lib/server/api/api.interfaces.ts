@@ -82,6 +82,26 @@ export interface ApiPost {
 	translations: ApiTranslation[];
 }
 
+export type ApiPageTranslation = Omit<ApiTranslation, 'tags'>;
+
+export interface ApiPage {
+	id: string;
+	cover: ApiMedia | null;
+	menu_order: number | null;
+	published_at: string | null;
+	updated_at: string;
+	translations: ApiPageTranslation[];
+}
+
+export interface ApiPageFilters {
+	languages: string[] | null;
+	fallback: boolean;
+	menuOnly: boolean;
+	page: number;
+	perPage: number;
+	contentFormat: ApiContentFormat;
+}
+
 export interface ApiListMeta {
 	page: number;
 	per_page: number;

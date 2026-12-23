@@ -117,6 +117,10 @@ const translationProperties = {
 	}
 };
 
+const pageTranslationProperties = Object.fromEntries(
+	Object.entries(translationProperties).filter(([name]) => name !== 'tags')
+);
+
 const translationRequired = [
 	'id',
 	'language',
@@ -275,6 +279,40 @@ const schemas = {
 			published_at: { type: ['string', 'null'], format: 'date-time' },
 			updated_at: dateTime,
 			translations: { type: 'array', items: ref('schemas', 'Translation') }
+		}
+	},
+	PageTranslation: {
+		type: 'object',
+		required: [
+			...translationRequired.filter((name) => name !== 'tags'),
+			'url',
+			'reading_time_minutes'
+		],
+		properties: {
+			...pageTranslationProperties,
+			url: {
+				type: ['string', 'null'],
+				format: 'uri',
+				description: 'Address on the public reading site, or null in headless mode.'
+			},
+			reading_time_minutes: { type: 'integer', minimum: 0 }
+		}
+	},
+	Page: {
+		type: 'object',
+		required: ['id', 'cover', 'menu_order', 'published_at', 'updated_at', 'translations'],
+		properties: {
+			id: { type: 'string', format: 'uuid' },
+			cover: { oneOf: [ref('schemas', 'Media'), { type: 'null' }] },
+			menu_order: {
+				type: ['integer', 'null'],
+				minimum: 0,
+				description:
+					'Place of the page in the menu of the site, lowest first; null when it is not in the menu.'
+			},
+			published_at: { type: ['string', 'null'], format: 'date-time' },
+			updated_at: dateTime,
+			translations: { type: 'array', items: ref('schemas', 'PageTranslation') }
 		}
 	},
 	CardField: {
@@ -615,6 +653,56 @@ const paths = {
 			ref('parameters', 'content_format')
 		],
 		itemOf('Card'),
+		true
+	),
+	'/pages': operation(
+		'listPages',
+		'List published pages with their translations, menu pages first',
+		[
+			queryParameter(
+				'lang',
+				'Only translations in these languages. Repeat the parameter or separate codes with commas.',
+				{
+					type: 'array',
+					items: { type: 'string' },
+					maxItems: API_MAX_LANGUAGE_FILTERS
+				}
+			),
+			queryParameter('menu', 'With true, only pages that have a place in the menu.', {
+				type: 'string',
+				enum: ['true', 'false'],
+				default: 'false'
+			}),
+			...pageParameters,
+			queryParameter(
+				'fallback',
+				'With default, pages without a translation in the requested languages return their default-language translation.',
+				{ type: 'string', enum: [...API_FALLBACK_MODES], default: 'none' }
+			),
+			ref('parameters', 'content_format')
+		],
+		listOf('Page'),
+		false
+	),
+	'/pages/{id}': operation(
+		'getPage',
+		'Get a page with all its published translations',
+		[
+			pathParameter('id', 'Page ID.', { type: 'string', format: 'uuid' }),
+			ref('parameters', 'content_format')
+		],
+		itemOf('Page'),
+		true
+	),
+	'/pages/by-slug/{lang}/{slug}': operation(
+		'getPageBySlug',
+		'Get a page by the slug of one of its translations',
+		[
+			pathParameter('lang', 'Language code of the translation.', { type: 'string' }),
+			pathParameter('slug', 'Slug of the translation.', { type: 'string' }),
+			ref('parameters', 'content_format')
+		],
+		itemOf('Page'),
 		true
 	),
 	'/card-types': operation(

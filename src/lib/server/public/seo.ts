@@ -70,9 +70,18 @@ export function postSeo(input: PostSeoInput): PublicSeo {
 		input.defaultLanguage
 	);
 	let documentTitle = `${post.title} · ${input.siteName}`;
+	let type: PublicSeo['type'] = 'article';
+	let publishedTime = isoOrNull(post.publishedAt);
+	let jsonLd = articleJsonLd(input, canonical, title, description, image);
 
 	if ((post.metaTitle ?? '').trim() !== '') {
 		documentTitle = title;
+	}
+
+	if (post.isPage) {
+		type = 'website';
+		publishedTime = null;
+		jsonLd = pageJsonLd(input, canonical, title, description, image);
 	}
 
 	return {
@@ -82,11 +91,11 @@ export function postSeo(input: PostSeoInput): PublicSeo {
 		canonical,
 		robots: input.robots,
 		alternates,
-		type: 'article',
+		type,
 		siteName: input.siteName,
 		locale: ogLocale(post.languageCode),
 		image,
-		publishedTime: isoOrNull(post.publishedAt),
+		publishedTime,
 		modifiedTime: post.modifiedAt.toISOString(),
 		feed: {
 			title: input.feedTitle,
@@ -94,8 +103,37 @@ export function postSeo(input: PostSeoInput): PublicSeo {
 		},
 		previous: null,
 		next: null,
-		jsonLd: serializeJsonLd(articleJsonLd(input, canonical, title, description, image))
+		jsonLd: serializeJsonLd(jsonLd)
 	};
+}
+
+function pageJsonLd(
+	input: PostSeoInput,
+	canonical: string,
+	name: string,
+	description: string,
+	image: SeoImage | null
+): Record<string, unknown> {
+	const { post } = input;
+	const page: Record<string, unknown> = {
+		'@context': 'https://schema.org',
+		'@type': 'WebPage',
+		name,
+		inLanguage: post.languageCode,
+		url: canonical,
+		dateModified: post.modifiedAt.toISOString(),
+		isPartOf: { '@type': 'WebSite', name: input.siteName }
+	};
+
+	if (description !== '') {
+		page.description = description;
+	}
+
+	if (image !== null) {
+		page.primaryImageOfPage = { '@type': 'ImageObject', url: image.url };
+	}
+
+	return page;
 }
 
 export function listingSeo(input: ListingSeoInput): PublicSeo {

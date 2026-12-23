@@ -1020,5 +1020,6 @@
 	"media_editor_saving": "正在保存…",
 	"media_error_animated": "动态图片无法编辑。",
 	"media_error_unchanged": "请先做出更改再保存。",
-	"media_error_too_small": "您选择的部分太小，请选择更大的区域。"
+	"media_error_too_small": "您选择的部分太小，请选择更大的区域。",
+	"public_menu": "页面"
 }

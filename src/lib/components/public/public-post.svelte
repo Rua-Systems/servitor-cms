@@ -35,13 +35,15 @@
 				{post.excerpt}
 			</p>
 		{/if}
-		<p class="flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted-foreground">
-			<span>{m.public_by({ name: post.authorName })}</span>
-			{#if post.publishedAt !== null}
-				<PublicDate value={post.publishedAt} />
-			{/if}
-			<span>{m.posts_reading_time({ minutes: String(post.readingTimeMinutes) })}</span>
-		</p>
+		{#if !post.isPage}
+			<p class="flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted-foreground">
+				<span>{m.public_by({ name: post.authorName })}</span>
+				{#if post.publishedAt !== null}
+					<PublicDate value={post.publishedAt} />
+				{/if}
+				<span>{m.posts_reading_time({ minutes: String(post.readingTimeMinutes) })}</span>
+			</p>
+		{/if}
 		{#if otherLanguages.length > 0}
 			<nav
 				aria-label={m.public_available_in()}

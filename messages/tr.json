@@ -1020,5 +1020,6 @@
 	"media_editor_saving": "Kaydediliyor…",
 	"media_error_animated": "Hareketli görseller düzenlenemez.",
 	"media_error_unchanged": "Kaydetmeden önce bir değişiklik yapın.",
-	"media_error_too_small": "Seçtiğiniz bölüm çok küçük. Daha büyük bir bölüm seçin."
+	"media_error_too_small": "Seçtiğiniz bölüm çok küçük. Daha büyük bir bölüm seçin.",
+	"public_menu": "Sayfalar"
 }

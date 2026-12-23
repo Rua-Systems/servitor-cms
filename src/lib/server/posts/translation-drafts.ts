@@ -102,6 +102,12 @@ export function saveTranslationDraft(
 		return { status: tags.status };
 	}
 
+	let tagNames = tags.names;
+
+	if (post.isPage) {
+		tagNames = [];
+	}
+
 	const cardValues = translatedCardValues(runtime.db, post.cardTypeId, input.cardValues);
 
 	if (cardValues === null) {
@@ -160,7 +166,7 @@ export function saveTranslationDraft(
 			contentHtml: rendered.content.html,
 			contentText: rendered.content.text,
 			readingTimeMinutes: rendered.content.readingTimeMinutes,
-			tags: tags.names,
+			tags: tagNames,
 			mediaIds: rendered.content.mediaIds,
 			cardValues
 		};

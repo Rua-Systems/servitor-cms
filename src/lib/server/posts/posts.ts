@@ -1,4 +1,4 @@
-import { and, asc, count, desc, eq, inArray, isNotNull, isNull, sql, type SQL } from 'drizzle-orm';
+import { and, asc, count, desc, eq, inArray, isNotNull, sql, type SQL } from 'drizzle-orm';
 import type { TranslationStatus } from '../../constants/content';
 import { recordAuditEntry } from '../audit/audit-log';
 import type { AuthUser } from '../auth/auth';
@@ -20,6 +20,7 @@ import { can, publishesDirectly, requirePermission } from '../permissions/permis
 import type { PostSubject } from '../permissions/permissions.interfaces';
 import type { Runtime } from '../runtime.interfaces';
 import { enqueuePostEvent } from '../webhooks/outbox';
+import { ofKind } from './post-kind';
 import type {
 	PostCreateResult,
 	PostDeleteResult,
@@ -52,6 +53,8 @@ export function findPost(db: DatabaseExecutor, postId: string): PostRecord | nul
 			categoryId: posts.categoryId,
 			coverMediaId: posts.coverMediaId,
 			cardTypeId: posts.cardTypeId,
+			isPage: posts.isPage,
+			menuOrder: posts.menuOrder,
 			hiddenByModerator: posts.hiddenByModerator,
 			hiddenReason: posts.hiddenReason,
 			createdAt: posts.createdAt,
@@ -183,7 +186,7 @@ export function listPosts(
 ): PostListPage {
 	const filter = and(
 		listFilter(actor, includeOthers),
-		kindFilter(kind),
+		ofKind(kind),
 		titleFilter(filters.search),
 		statusFilter(filters.status)
 	);
@@ -244,6 +247,10 @@ export function updatePostSettings(
 	}
 
 	requirePermission(actor, 'post.edit', postSubject(post));
+
+	if (post.isPage && input.categoryId !== null) {
+		return 'unknown_category';
+	}
 
 	if (input.categoryId !== null && !categoryExists(runtime.db, input.categoryId)) {
 		return 'unknown_category';
@@ -341,14 +348,6 @@ export function deletePost(
 
 export function canViewPost(actor: AuthUser, post: PostRecord): boolean {
 	return can(actor, 'post.view', postSubject(post));
-}
-
-function kindFilter(kind: PostKind): SQL {
-	if (kind === 'card') {
-		return isNotNull(posts.cardTypeId);
-	}
-
-	return isNull(posts.cardTypeId);
 }
 
 function titleFilter(search: string): SQL | undefined {
@@ -463,7 +462,7 @@ function categoryExists(db: DatabaseExecutor, categoryId: string): boolean {
 	return row !== undefined;
 }
 
-function hasLiveTranslation(db: DatabaseExecutor, postId: string): boolean {
+export function hasLiveTranslation(db: DatabaseExecutor, postId: string): boolean {
 	const row = db
 		.select({ id: postTranslations.id })
 		.from(postTranslations)

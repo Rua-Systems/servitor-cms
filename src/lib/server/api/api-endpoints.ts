@@ -5,6 +5,7 @@ import { ApiError, apiErrorResponse, notFoundError } from './api-errors';
 import { cardQueryValues } from './api-card-fields';
 import { findApiCard, findApiCardBySlug, listApiCardTypes, listApiCards } from './api-cards';
 import { handleApiRequest, languageInScope } from './api-handler';
+import { findApiPage, findApiPageBySlug, listApiPages } from './api-pages';
 import { findApiPost, findApiPostBySlug, listApiPosts } from './api-posts';
 import { parseQuery, parseQueryValues, rejectKeyInQuery } from './api-query';
 import { listApiAuthors, listApiCategories, listApiLanguages, listApiTags } from './api-resources';
@@ -14,6 +15,8 @@ import {
 	CARD_LIST_REPEATABLE,
 	EMPTY_QUERY,
 	LIST_QUERY,
+	PAGE_LIST_QUERY,
+	PAGE_LIST_REPEATABLE,
 	POST_ID_PARAM,
 	POST_LIST_QUERY,
 	POST_LIST_REPEATABLE,
@@ -109,6 +112,65 @@ export function postBySlugEndpoint(
 		}
 
 		const result = findApiPostBySlug(context, languageCode, slug, query.content_format);
+
+		if (result === null) {
+			throw notFoundError();
+		}
+
+		return apiJson(event.request, result.body, result.lastModified, headers);
+	});
+}
+
+export function pagesEndpoint(runtime: Runtime, event: ApiEvent): Response {
+	return handleApiRequest(runtime, event, (context, headers) => {
+		const query = parseQuery(event.url, PAGE_LIST_QUERY, PAGE_LIST_REPEATABLE);
+		const result = listApiPages(context, {
+			languages: requestedLanguages(context, query.lang),
+			fallback: query.fallback === 'default',
+			menuOnly: query.menu === 'true',
+			page: query.page,
+			perPage: query.per_page,
+			contentFormat: query.content_format
+		});
+
+		return apiJson(event.request, result.body, result.lastModified, headers);
+	});
+}
+
+export function pageEndpoint(runtime: Runtime, event: ApiEvent, id: string): Response {
+	return handleApiRequest(runtime, event, (context, headers) => {
+		const query = parseQuery(event.url, POST_QUERY);
+		const pageId = POST_ID_PARAM.safeParse(id);
+
+		if (!pageId.success) {
+			throw notFoundError();
+		}
+
+		const result = findApiPage(context, pageId.data, query.content_format);
+
+		if (result === null) {
+			throw notFoundError();
+		}
+
+		return apiJson(event.request, result.body, result.lastModified, headers);
+	});
+}
+
+export function pageBySlugEndpoint(
+	runtime: Runtime,
+	event: ApiEvent,
+	language: string,
+	slug: string
+): Response {
+	return handleApiRequest(runtime, event, (context, headers) => {
+		const query = parseQuery(event.url, POST_QUERY);
+		const languageCode = languageInScope(context, language);
+
+		if (languageCode === null || !isValidSlug(slug)) {
+			throw notFoundError();
+		}
+
+		const result = findApiPageBySlug(context, languageCode, slug, query.content_format);
 
 		if (result === null) {
 			throw notFoundError();

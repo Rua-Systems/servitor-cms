@@ -28,6 +28,8 @@ export const posts = sqliteTable(
 		coverMediaId: text('cover_media_id').references(() => media.id),
 		cardTypeId: text('card_type_id').references(() => cardTypes.id),
 		cardValuesJson: text('card_values_json').notNull().default('{}'),
+		isPage: flag('is_page').notNull().default(false),
+		menuOrder: integer('menu_order'),
 		hiddenByModerator: flag('hidden_by_moderator').notNull().default(false),
 		hiddenBy: text('hidden_by').references(() => user.id),
 		hiddenReason: text('hidden_reason'),
@@ -40,6 +42,9 @@ export const posts = sqliteTable(
 		index('posts_category').on(table.categoryId),
 		index('posts_cover_media').on(table.coverMediaId),
 		index('posts_card_type').on(table.cardTypeId),
+		index('posts_menu')
+			.on(table.menuOrder)
+			.where(sql`is_page = 1 and menu_order is not null`),
 		check(
 			'posts_moderation',
 			sql`(hidden_by_moderator = 0 and hidden_by is null and hidden_reason is null and hidden_at is null) or (hidden_by_moderator = 1 and hidden_by is not null and hidden_reason is not null and hidden_at is not null)`

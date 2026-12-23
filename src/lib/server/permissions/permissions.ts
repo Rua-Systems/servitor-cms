@@ -21,6 +21,7 @@ const RULES: PermissionRules = {
 	'user.create_password_reset_link': (actor, target) =>
 		isOther(actor, target) && canManageRole(actor, target.role),
 	'post.create': () => true,
+	'page.create': (actor) => isStaff(actor),
 	'post.list': () => true,
 	'post.list_all': (actor) => isStaff(actor),
 	'post.view': (actor, post) => isOwner(actor, post) || isStaff(actor),

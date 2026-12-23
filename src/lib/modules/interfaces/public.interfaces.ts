@@ -42,11 +42,17 @@ export interface PublicPostPage {
 	total: number;
 }
 
+export interface PublicMenuItem {
+	slug: string;
+	title: string;
+}
+
 export interface PublicPostView {
 	translationId: string;
 	postId: string;
 	languageCode: string;
 	slug: string;
+	isPage: boolean;
 	title: string;
 	excerpt: string;
 	metaTitle: string | null;

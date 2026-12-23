@@ -13,6 +13,15 @@ const CARD_EVENTS: Record<PostWebhookEvent, WebhookEvent> = {
 	'post.deleted': 'card.deleted'
 };
 
+const PAGE_EVENTS: Record<PostWebhookEvent, WebhookEvent> = {
+	'post.published': 'page.published',
+	'post.updated': 'page.updated',
+	'post.unpublished': 'page.unpublished',
+	'post.hidden': 'page.hidden',
+	'post.unhidden': 'page.unhidden',
+	'post.deleted': 'page.deleted'
+};
+
 export function enqueuePostEvent(
 	tx: DatabaseExecutor,
 	postEvent: PostWebhookEvent,
@@ -26,6 +35,11 @@ export function enqueuePostEvent(
 	if (cardType !== null) {
 		event = CARD_EVENTS[postEvent];
 		subject = { card_id: target.postId, card_type: cardType };
+	}
+
+	if (isPage(tx, target.postId)) {
+		event = PAGE_EVENTS[postEvent];
+		subject = { page_id: target.postId };
 	}
 
 	const subscribers = tx
@@ -65,6 +79,12 @@ export function enqueuePostEvent(
 	}
 
 	return subscribers.length;
+}
+
+function isPage(tx: DatabaseExecutor, postId: string): boolean {
+	const row = tx.select({ isPage: posts.isPage }).from(posts).where(eq(posts.id, postId)).get();
+
+	return row?.isPage ?? false;
 }
 
 function cardTypeKeyOf(tx: DatabaseExecutor, postId: string): string | null {

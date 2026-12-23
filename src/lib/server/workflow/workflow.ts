@@ -14,7 +14,7 @@ import type {
 	TranslationDraftInput,
 	TranslationRecord
 } from '../posts/posts.interfaces';
-import { missingPublishRequirement } from '../posts/publish-requirements';
+import { missingPublishRequirement, pagePublishRequirement } from '../posts/publish-requirements';
 import type { PublishRequirementStatus } from '../posts/publish-requirements.interfaces';
 import { readRevisionPayload, samePayload } from '../posts/revision-store';
 import { saveTranslationDraft } from '../posts/translation-drafts';
@@ -220,6 +220,10 @@ function publishRequirement(
 ): PublishRequirementStatus | null {
 	if (post.cardTypeId !== null) {
 		return cardPublishRequirement(runtime.db, post, input);
+	}
+
+	if (post.isPage) {
+		return pagePublishRequirement(input);
 	}
 
 	return missingPublishRequirement(input);

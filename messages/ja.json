@@ -1020,5 +1020,6 @@
 	"media_editor_saving": "保存中…",
 	"media_error_animated": "アニメーション画像は編集できません。",
 	"media_error_unchanged": "保存する前に何か変更してください。",
-	"media_error_too_small": "選んだ部分が小さすぎます。もっと大きい部分を選んでください。"
+	"media_error_too_small": "選んだ部分が小さすぎます。もっと大きい部分を選んでください。",
+	"public_menu": "ページ"
 }
