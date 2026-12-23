@@ -68,6 +68,13 @@ export function apiJson(
 	return new Response(text, { status: 200, headers });
 }
 
+export function apiPrivateJson(body: unknown, status: number, headers: Headers): Response {
+	headers.set('Cache-Control', 'no-store');
+	headers.set('Content-Type', 'application/json; charset=utf-8');
+
+	return new Response(JSON.stringify(body), { status, headers });
+}
+
 export function latestDate(dates: (Date | null)[]): Date | null {
 	let latest: Date | null = null;
 

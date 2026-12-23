@@ -1,19 +1,26 @@
 import type { RequestEvent } from '@sveltejs/kit';
+import { API_DRAFTS_PATH } from '../../constants/api';
 import type { Runtime } from '../runtime.interfaces';
 import { isValidSlug } from '../content/slugs';
 import { ApiError, apiErrorResponse, notFoundError } from './api-errors';
 import { cardQueryValues } from './api-card-fields';
 import { findApiCard, findApiCardBySlug, listApiCardTypes, listApiCards } from './api-cards';
-import { handleApiRequest, languageInScope } from './api-handler';
+import { createApiDraft, listApiDrafts, readApiDraft, saveApiDraft } from './api-drafts';
+import { handleApiRequest, handleApiWrite, languageInScope, writeContext } from './api-handler';
 import { findApiPage, findApiPageBySlug, listApiPages } from './api-pages';
 import { listApiRelatedPosts, listApiSeries } from './api-series';
 import { findApiPost, findApiPostBySlug, listApiPosts } from './api-posts';
-import { parseQuery, parseQueryValues, rejectKeyInQuery } from './api-query';
+import { parseBody, parseQuery, parseQueryValues, rejectKeyInQuery } from './api-query';
 import { listApiAuthors, listApiCategories, listApiLanguages, listApiTags } from './api-resources';
-import { apiJson } from './api-response';
+import { apiJson, apiPrivateJson } from './api-response';
 import {
 	CARD_LIST_QUERY,
 	CARD_LIST_REPEATABLE,
+	DRAFT_CREATE_BODY,
+	DRAFT_LANGUAGE_PARAM,
+	DRAFT_LIST_QUERY,
+	DRAFT_QUERY,
+	DRAFT_SAVE_BODY,
 	EMPTY_QUERY,
 	LIST_QUERY,
 	PAGE_LIST_QUERY,
@@ -356,4 +363,77 @@ export function openApiEndpoint(runtime: Runtime, event: ApiEvent): Response {
 	}
 
 	return apiJson(event.request, openApiDocument(runtime.env.ORIGIN), null, new Headers());
+}
+
+function draftId(id: string): string {
+	const postId = POST_ID_PARAM.safeParse(id);
+
+	if (!postId.success) {
+		throw notFoundError();
+	}
+
+	return postId.data;
+}
+
+export function draftsEndpoint(runtime: Runtime, event: ApiEvent): Response {
+	return handleApiRequest(runtime, event, (context, headers) => {
+		const write = writeContext(runtime, context);
+		const query = parseQuery(event.url, DRAFT_LIST_QUERY);
+
+		return apiPrivateJson(listApiDrafts(write, query.page, query.per_page), 200, headers);
+	});
+}
+
+export function draftEndpoint(runtime: Runtime, event: ApiEvent, id: string): Response {
+	return handleApiRequest(runtime, event, (context, headers) => {
+		const write = writeContext(runtime, context);
+		const query = parseQuery(event.url, DRAFT_QUERY);
+
+		return apiPrivateJson(
+			readApiDraft(runtime, write, draftId(id), query.content),
+			200,
+			headers
+		);
+	});
+}
+
+export function createDraftEndpoint(runtime: Runtime, event: ApiEvent): Promise<Response> {
+	return handleApiWrite(runtime, event, (context, headers, body) => {
+		parseQuery(event.url, EMPTY_QUERY);
+
+		const result = createApiDraft(runtime, context, parseBody(body, DRAFT_CREATE_BODY));
+
+		headers.set('Location', `${context.origin}${API_DRAFTS_PATH}/${result.data.id}`);
+
+		return apiPrivateJson(result, 201, headers);
+	});
+}
+
+export function saveDraftEndpoint(
+	runtime: Runtime,
+	event: ApiEvent,
+	id: string,
+	language: string
+): Promise<Response> {
+	return handleApiWrite(runtime, event, (context, headers, body) => {
+		parseQuery(event.url, EMPTY_QUERY);
+
+		const code = DRAFT_LANGUAGE_PARAM.safeParse(language);
+
+		if (!code.success) {
+			throw notFoundError();
+		}
+
+		return apiPrivateJson(
+			saveApiDraft(
+				runtime,
+				context,
+				draftId(id),
+				code.data,
+				parseBody(body, DRAFT_SAVE_BODY)
+			),
+			200,
+			headers
+		);
+	});
 }

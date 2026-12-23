@@ -18,6 +18,7 @@ export const apiKeys = sqliteTable(
 		expiresAt: timestamp('expires_at'),
 		lastUsedAt: timestamp('last_used_at'),
 		revokedAt: timestamp('revoked_at'),
+		writeUserId: text('write_user_id').references(() => user.id),
 		createdBy: text('created_by')
 			.notNull()
 			.references(() => user.id),

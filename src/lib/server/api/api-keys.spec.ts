@@ -55,7 +55,8 @@ const INPUT: ApiKeyInput = {
 	languages: null,
 	categories: null,
 	expiresAt: null,
-	rateLimitPerMinute: null
+	rateLimitPerMinute: null,
+	writeUserId: null
 };
 
 async function created(input: ApiKeyInput = INPUT) {
@@ -167,7 +168,8 @@ describe('authenticating keys', () => {
 			id: result.id,
 			rateLimitPerMinute: null,
 			languages: ['en'],
-			categories: null
+			categories: null,
+			writeUserId: null
 		});
 		expect(listApiKeys(harness.runtime.db)[0].lastUsedAt).not.toBeNull();
 	});

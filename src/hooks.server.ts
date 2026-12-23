@@ -15,8 +15,8 @@ import { contentLanguageOfPath, isPublicPath } from '#lib/public/paths.ts';
 import { isAllowedOrigin } from '#lib/server/api/cors.ts';
 import {
 	applyCorsHeaders,
+	isAllowedMethod,
 	isApiPath,
-	isReadMethod,
 	methodNotAllowedResponse,
 	preflightResponse
 } from '#lib/server/api/cors-headers.ts';
@@ -111,9 +111,9 @@ const handleApi: Handle = async ({ event, resolve }) => {
 		return preflightResponse(allowedOrigin, requestOrigin);
 	}
 
-	let response = methodNotAllowedResponse();
+	let response = methodNotAllowedResponse(event.url.pathname);
 
-	if (isReadMethod(event.request.method)) {
+	if (isAllowedMethod(event.request.method, event.url.pathname)) {
 		response = await resolve(event);
 	}
 

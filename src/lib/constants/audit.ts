@@ -49,6 +49,7 @@ export const AUDIT_ACTIONS = [
 	'post.deleted',
 	'api_key.created',
 	'api_key.revoked',
+	'api.draft_created',
 	'cors.origin_added',
 	'cors.origin_removed',
 	'webhook.created',

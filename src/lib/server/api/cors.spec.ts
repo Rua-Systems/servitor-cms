@@ -14,6 +14,7 @@ import {
 import {
 	applyCorsHeaders,
 	isApiPath,
+	isAllowedMethod,
 	methodNotAllowedResponse,
 	preflightResponse
 } from './cors-headers';
@@ -150,10 +151,52 @@ describe('CORS headers', () => {
 	});
 
 	it('refuses methods other than GET with the error shape', async () => {
-		const response = methodNotAllowedResponse();
+		const response = methodNotAllowedResponse('/api/v1/posts');
 
 		expect(response.status).toBe(405);
 		expect(response.headers.get('allow')).toBe('GET, HEAD, OPTIONS');
 		expect(await response.json()).toMatchObject({ error: { code: 'method_not_allowed' } });
+	});
+
+	it('accepts a write only where drafts are written', () => {
+		const id = '3f2504e0-4f89-41d3-9a0c-0305e82c3301';
+		const allowed: [string, string][] = [
+			['GET', '/api/v1/posts'],
+			['HEAD', '/api/v1/drafts'],
+			['POST', '/api/v1/drafts'],
+			['PUT', `/api/v1/drafts/${id}/en`]
+		];
+		const refused: [string, string][] = [
+			['POST', '/api/v1/posts'],
+			['POST', `/api/v1/drafts/${id}`],
+			['POST', `/api/v1/drafts/${id}/en`],
+			['PUT', '/api/v1/drafts'],
+			['PUT', `/api/v1/drafts/${id}`],
+			['PUT', `/api/v1/posts/${id}/en`],
+			['PUT', `/api/v1/drafts/${id}/en/publish`],
+			['PATCH', `/api/v1/drafts/${id}/en`],
+			['DELETE', `/api/v1/drafts/${id}`],
+			['DELETE', `/api/v1/drafts/${id}/en`],
+			['POST', '/api/v1/draftsx']
+		];
+
+		for (const [method, path] of allowed) {
+			expect([method, path, isAllowedMethod(method, path)]).toEqual([method, path, true]);
+		}
+
+		for (const [method, path] of refused) {
+			expect([method, path, isAllowedMethod(method, path)]).toEqual([method, path, false]);
+		}
+
+		expect(methodNotAllowedResponse('/api/v1/drafts').headers.get('allow')).toBe(
+			'GET, HEAD, OPTIONS, POST'
+		);
+	});
+
+	it('does not open writes to scripts on other sites', () => {
+		const response = preflightResponse('https://app.example');
+
+		expect(response.headers.get('access-control-allow-methods')).toBe('GET, HEAD, OPTIONS');
+		expect(response.headers.get('access-control-allow-headers')).not.toContain('Content-Type');
 	});
 });

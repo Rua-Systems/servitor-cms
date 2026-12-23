@@ -66,6 +66,20 @@ export const API_MAX_CARD_FILTER_VALUES = 50;
 
 export const API_CARD_FILTER_VALUE_MAX_LENGTH = 500;
 
+export const API_DRAFTS_PATH = `${API_PREFIX}/drafts`;
+
+export const API_WRITE_RATE_LIMIT_PER_MINUTE = 30;
+
+export const API_WRITE_BODY_MAX_LENGTH = 1_500_000;
+
+export const API_WRITE_CONTENT_FORMATS = ['html', 'markdown', 'json'] as const;
+
+export type ApiWriteContentFormat = (typeof API_WRITE_CONTENT_FORMATS)[number];
+
+export const API_DRAFT_CONTENT_FORMATS = ['html', 'json'] as const;
+
+export type ApiDraftContentFormat = (typeof API_DRAFT_CONTENT_FORMATS)[number];
+
 export const API_QUERY_KEY_NAMES = ['key', 'api_key', 'apikey', 'access_token', 'token'] as const;
 
 export const CORS_ORIGIN_MAX_LENGTH = 300;
