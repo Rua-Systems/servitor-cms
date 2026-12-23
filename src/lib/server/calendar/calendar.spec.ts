@@ -8,6 +8,7 @@ import { createPage } from '../pages/pages';
 import { TestCookieJar } from '../testing/cookie-jar';
 import { createTestPost, paragraphs, publishTestDraft, saveTestDraft } from '../testing/posts';
 import { createTestRuntime } from '../testing/runtime';
+import { hidePost } from '../workflow/moderation';
 import { unpublishTranslation } from '../workflow/workflow';
 import { listCalendarEntries, listUndatedEntries, readCalendarMonth } from './calendar';
 
@@ -153,6 +154,21 @@ describe('listCalendarEntries', () => {
 			['Scheduled', 'scheduled', '2090-01-10T09:00:00.000Z', 'post']
 		]);
 		expect(entries.every((entry) => entry.own && entry.ownerName === 'Ada')).toBe(true);
+		expect(entries.some((entry) => entry.hidden)).toBe(false);
+	});
+
+	it('marks a post that a moderator hid', () => {
+		const postId = place(author, 'Hidden', 'published', '2090-01-12T09:00:00Z');
+
+		hidePost(harness.runtime, request(), founder, postId, 'Wrong');
+
+		expect(
+			listCalendarEntries(harness.runtime.db, author, false, JANUARY).map((entry) => [
+				entry.title,
+				entry.status,
+				entry.hidden
+			])
+		).toEqual([['Hidden', 'published', true]]);
 	});
 
 	it('covers the weeks around the month and nothing further', () => {

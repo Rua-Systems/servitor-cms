@@ -10,7 +10,7 @@
 | Pending review | The requested time, when the author asked for one. |
 | Published      | The time the translation was published first.      |
 
-An entry links to the editor of that translation. Cards and pages are labelled, and so is content of other people.
+An entry links to the editor of that translation, or to the read-only view when you may not edit it. Cards and pages are labelled, and so are content of other people and content that a moderator has hidden.
 
 Authors see their own content. Admins and the founder also start with their own, and **Everyone's** shows the content of all users.
 

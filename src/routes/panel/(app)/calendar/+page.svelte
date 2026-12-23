@@ -105,6 +105,10 @@
 			details.push(m.posts_owner({ name: entry.ownerName }));
 		}
 
+		if (entry.hidden) {
+			details.push(m.posts_hidden());
+		}
+
 		if (entry.at !== null) {
 			time = new Intl.DateTimeFormat(getLocale(), {
 				hour: '2-digit',
@@ -127,6 +131,7 @@
 			languageCode: entry.languageCode,
 			status: entry.status,
 			statusLabel: translationStatusLabel(entry.status),
+			hidden: entry.hidden,
 			at: entry.at,
 			title: postTitle(entry.title),
 			detail: details.join(' · '),
@@ -300,6 +305,11 @@
 												>
 													{entry.title}
 												</span>
+												{#if entry.hidden}
+													<span class="text-destructive">
+														{m.posts_hidden()}
+													</span>
+												{/if}
 											</a>
 										</li>
 									{/each}

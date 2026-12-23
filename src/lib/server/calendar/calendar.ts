@@ -102,7 +102,8 @@ function selectEntries(
 			ownerId: posts.ownerId,
 			ownerName: user.name,
 			cardTypeId: posts.cardTypeId,
-			isPage: posts.isPage
+			isPage: posts.isPage,
+			hidden: posts.hiddenByModerator
 		})
 		.from(postTranslations)
 		.innerJoin(posts, eq(posts.id, postTranslations.postId))
@@ -129,7 +130,8 @@ function selectEntries(
 			at,
 			title: summaries[index].title,
 			ownerName: row.ownerName,
-			own: row.ownerId === actor.id
+			own: row.ownerId === actor.id,
+			hidden: row.hidden
 		};
 	});
 }

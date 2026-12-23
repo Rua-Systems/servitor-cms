@@ -16,6 +16,7 @@ export interface CalendarEntry {
 	title: string;
 	ownerName: string;
 	own: boolean;
+	hidden: boolean;
 }
 
 export interface CalendarUndated {
