@@ -13,6 +13,8 @@ All notable changes to Servitor CMS are listed here. Versions follow [Semantic V
 - Admins and the founder can look at the files of everyone. Only the owner of a file can describe, edit or delete it.
 - A post that gets another slug keeps its old addresses: `/blog/<language>/<old-slug>` redirects to the new address with `301`. The API lists earlier slugs of every translation in `previous_slugs`, and the `by-slug` endpoints still find a post or card by an earlier slug.
 - **Pages** are new: standalone content such as About or Contact, created by admins and the founder in the post editor. A page has no category and no tags, stays out of the lists and feeds of posts, and can take a place in the menu that the public site shows in its header. Pages have their own API endpoints under `/api/v1/pages` and their own webhook events with the `page.` prefix.
+- **Series** group posts that are read in order. Admins and the founder create series under **Structure → Series**; the owner of a post chooses the series and a part number in the post settings. The public page of a post lists the parts a reader can see and links to the previous and the next part. The API has `GET /api/v1/series`, the field `series` on every post and the filter `series` on the list of posts.
+- **Related posts**: the public page of a post lists up to three posts of the same language that share tags or the category, and `GET /api/v1/posts/{id}/related?lang=` serves them to other sites.
 
 ### Changed
 
@@ -26,6 +28,7 @@ All notable changes to Servitor CMS are listed here. Versions follow [Semantic V
 - Links and bookmarks to **Media** keep working; the page is still at `/panel/media`.
 - A second migration adds the table that remembers earlier slugs. Slugs that were changed before this version are not known and still answer with `404`.
 - A third migration adds two columns to the posts table for pages and rebuilds the table of webhook deliveries so that it accepts page events. Deliveries and their attempts are kept. Webhooks that exist already are not subscribed to the page events; tick them in the webhook when a site shows pages.
+- A fourth migration adds the tables for series and two columns to the posts table. Every post in the API gains the field `series`, which is `null` until a post joins a series.
 - API responses gain the field `previous_slugs` in every translation of a post or card. Clients that reject unknown fields need an update.
 
 ## 0.4.1 - 2026-12-22

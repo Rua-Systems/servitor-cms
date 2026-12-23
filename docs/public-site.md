@@ -22,6 +22,10 @@ Longer lists are paginated with **Newer posts** and **Older posts**. The header 
 
 A post page shows the title, the author, the publication date, the reading time, the cover image, the content, the category and the tags. When the post is published in other languages, **Also available in** links to those translations.
 
+A post that belongs to a [series](languages-and-categories.md#series) shows the parts of the series above its content and links to the previous and the next part below it.
+
+**Related posts** at the end lists up to three other published posts of the same language. A post is related when it shares tags or the category: each shared tag counts twice as much as the same category, and the newest post wins among equals. The section is left out when nothing is related.
+
 Images are delivered in several sizes and the browser picks the one that fits the screen. Code blocks are highlighted, math is rendered to HTML, and videos from YouTube and Vimeo are embedded through their privacy-friendly players in a sandbox.
 
 ### Posts that moved

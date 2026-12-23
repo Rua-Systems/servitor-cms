@@ -30,7 +30,7 @@ Accounts exist only through the founder seed and invitations; there is no public
 | Approve or reject authors' submissions                    | Yes     | Yes   | No                          |
 | Hide or unhide an author's post                           | Yes     | Yes   | No                          |
 | Hide or unhide an admin's post                            | Yes     | No    | No                          |
-| Manage content languages and categories                   | Yes     | Yes   | No                          |
+| Manage content languages, categories and series           | Yes     | Yes   | No                          |
 | Manage API keys, webhooks and the CORS allowlist          | Yes     | Yes   | No                          |
 | View the audit log                                        | Yes     | Yes   | No                          |
 | Change system settings                                    | Yes     | No    | No                          |

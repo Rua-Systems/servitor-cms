@@ -79,9 +79,10 @@ The reading time is calculated automatically from the content.
 **Post settings** are shared by every translation of the post:
 
 - **Category**: at most one category per post.
+- **Series** and **Part number**: the [series](languages-and-categories.md#series) the post belongs to and its place in it. The fields appear once a series exists.
 - **Cover image**: one of your images, shown at the top of the post and in lists.
 
-While a translation is live and your changes need approval, the category and the cover are locked, because they would change the live post without review. **Save settings** stores them.
+While a translation is live and your changes need approval, the category, the series and the cover are locked, because they would change the live post without review. **Save settings** stores them.
 
 ## Previewing
 

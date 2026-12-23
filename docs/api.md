@@ -44,7 +44,9 @@ curl -H "Authorization: Bearer svt_your_key" "https://cms.example.com/api/v1/lan
 | `GET /api/v1/pages/by-slug/{lang}/{slug}` | The same, looked up by the slug of one translation. |
 | `GET /api/v1/card-types`                  | Card types with their fields.                       |
 | `GET /api/v1/languages`                   | Enabled content languages.                          |
+| `GET /api/v1/posts/{id}/related?lang=`    | Posts related to a post in one language.            |
 | `GET /api/v1/categories`                  | Categories with their names and slugs per language. |
+| `GET /api/v1/series`                      | The series in use, with names and slugs.            |
 | `GET /api/v1/tags?lang={code}`            | The tags of a language with their post counts.      |
 | `GET /api/v1/authors`                     | Public author profiles: ID, name, bio and avatar.   |
 | `GET /api/v1/openapi.json`                | The OpenAPI description. It needs no key.           |
@@ -55,20 +57,26 @@ Only `GET`, `HEAD` and `OPTIONS` are accepted; other methods get `405`. A reques
 
 `GET /api/v1/posts` accepts these parameters:
 
-| Parameter                        | Meaning                                                                                                               |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `lang`                           | Language codes. Repeat the parameter or separate codes with commas. At most 20.                                       |
-| `category`, `tag`, `author`      | IDs to filter by.                                                                                                     |
-| `q`                              | Full-text search over title, excerpt and content, up to 200 characters and 10 terms. Accents are ignored.             |
-| `published_from`, `published_to` | A date such as `2026-09-01`, covering the whole day in UTC, or a date-time with an offset.                            |
-| `sort`                           | `published_at` (default) or `updated_at`.                                                                             |
-| `order`                          | `desc` (default) or `asc`.                                                                                            |
-| `page`                           | The page, from 1.                                                                                                     |
-| `per_page`                       | Items per page, 20 by default and at most 100.                                                                        |
-| `fallback`                       | `default` includes posts that have no translation in the requested languages with their default-language translation. |
-| `content_format`                 | `html` (default), `json` for the editor document, or `both`.                                                          |
+| Parameter                             | Meaning                                                                                                               |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `lang`                                | Language codes. Repeat the parameter or separate codes with commas. At most 20.                                       |
+| `category`, `series`, `tag`, `author` | IDs to filter by.                                                                                                     |
+| `q`                                   | Full-text search over title, excerpt and content, up to 200 characters and 10 terms. Accents are ignored.             |
+| `published_from`, `published_to`      | A date such as `2026-09-01`, covering the whole day in UTC, or a date-time with an offset.                            |
+| `sort`                                | `published_at` (default) or `updated_at`.                                                                             |
+| `order`                               | `desc` (default) or `asc`.                                                                                            |
+| `page`                                | The page, from 1.                                                                                                     |
+| `per_page`                            | Items per page, 20 by default and at most 100.                                                                        |
+| `fallback`                            | `default` includes posts that have no translation in the requested languages with their default-language translation. |
+| `content_format`                      | `html` (default), `json` for the editor document, or `both`.                                                          |
 
 Unknown parameters and invalid values are answered with `400 invalid_query`, so typos do not go unnoticed. The single-post and single-card endpoints accept `content_format`; the other lists accept `page` and `per_page`, and `tags` requires `lang`.
+
+### Series and related posts
+
+Every post has `series`: `null`, or the `id` of its series and its `position`, the part number, which can be `null`. `GET /api/v1/series` lists the series that have at least one published post the key may read, with their names and slugs per language. To build the list of parts, request `GET /api/v1/posts?series=<id>` and sort by `series.position`; parts without a number come last, oldest first.
+
+`GET /api/v1/posts/{id}/related?lang=<code>` returns the posts that share tags or the category with a post in that language, most related first. `lang` is required because tags belong to a language. `limit` sets how many are returned: 5 by default, at most 10. The answer has the shape of the list of posts, and only contains posts the key may read. It is `404` when the post has no published translation in that language.
 
 ### Listing cards
 
