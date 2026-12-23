@@ -95,7 +95,7 @@ Coolify runs the published image behind its own proxy, which obtains the certifi
    ```yaml
    services:
      servitor:
-       image: ghcr.io/rua-systems/servitor-cms:0.4.0
+       image: ghcr.io/rua-systems/servitor-cms:0.4.1
        environment:
          ORIGIN: ${ORIGIN:?}
          BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?}
@@ -175,14 +175,14 @@ Servitor applies database migrations automatically on start. Migrations only mov
 docker compose exec servitor node build/cli.js backup
 ```
 
-Then check out the tag of the new version, so that `docker-compose.yml` and `.env.example` match it, for example for 0.4.0:
+Then check out the tag of the new version, so that `docker-compose.yml` and `.env.example` match it, for example for 0.4.1:
 
 ```bash
 git fetch --tags
 ```
 
 ```bash
-git checkout v0.4.0
+git checkout v0.4.1
 ```
 
 Compare `.env.example` with your `.env`, set `SERVITOR_VERSION` to the new version, and pull and start the image:
