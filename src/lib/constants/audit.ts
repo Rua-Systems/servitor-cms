@@ -57,6 +57,8 @@ export const AUDIT_ACTIONS = [
 	'webhook.deleted',
 	'webhook.secret_rotated',
 	'settings.updated',
+	'ai.settings_updated',
+	'ai.translation_created',
 	'backup.created',
 	'backup.failed',
 	'backup.downloaded',

@@ -43,7 +43,8 @@ Servitor CMS is built to be safe to run on the public internet with little confi
 - API keys and one-time links are stored only as hashes. API keys in the query string are refused, because addresses end up in logs.
 - The API exposes only published content and changes nothing, unless a key was given a user to write as. Such a key writes drafts as that user with the rights of an author: it publishes nothing, reaches nothing of other users, and cannot be used by a script on another site. The [MCP server](mcp.md) at `/api/v1/mcp` uses the same keys and the same rules, and offers no tool that publishes, deletes or uploads. Browsers can use it only from origins on the exact-match allowlist, without credentials.
 - Webhooks are signed with HMAC-SHA256, sent only to addresses that pass the SSRF checks, never follow redirects and have a short timeout.
-- Two-factor secrets and webhook secrets are encrypted at rest under keys derived from `BETTER_AUTH_SECRET`, which can be rotated without losing data.
+- Two-factor secrets, webhook secrets and the API key for [AI translation](ai-translation.md) are encrypted at rest under keys derived from `BETTER_AUTH_SECRET`, which can be rotated without losing data.
+- AI translation is off by default. While it is on, the text of a draft is sent to Anthropic only when a person who may edit that post asks for a translation; the address is fixed, the key is never shown again, and the answer passes the same checks as content typed by a user. See [what leaves the server](ai-translation.md#what-leaves-the-server).
 
 ## Operations
 
@@ -66,3 +67,4 @@ Servitor CMS is built to be safe to run on the public internet with little confi
 - Ship the [logs](operations.md#logs) to a separate system if the records must survive a compromise of the server.
 - Update to new versions promptly.
 - Give API keys the smallest scope that works and revoke keys that are no longer used.
+- Before you turn on AI translation, decide whether unpublished drafts may be sent to Anthropic, and give the Anthropic key a spending limit in the Claude Console.

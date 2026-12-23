@@ -27,6 +27,7 @@ This documentation is available in two places: in the `docs` folder of the repos
 - [Pages](pages.md): standalone pages such as About or Contact, and the menu of the public site.
 - [Files](media.md): images of posts and cards, where they are used, editing, alternative texts and upload limits.
 - [Calendar](calendar.md): what is scheduled and what was published, day by day.
+- [AI translation](ai-translation.md): draft the translation of a post with Claude and your own Anthropic API key.
 - [Languages and categories](languages-and-categories.md): content languages, categories, series and tags.
 - [Settings and audit log](settings.md): system settings and the audit log.
 - [Public site](public-site.md): the reading pages, feeds, sitemaps and headless mode.

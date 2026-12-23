@@ -1,5 +1,6 @@
 import { sql } from 'drizzle-orm';
 import { check, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { AI_DEFAULT_MODEL } from '../../../constants/ai';
 import { user } from '../auth.schema';
 import { flag, updatedAt } from './columns';
 
@@ -40,4 +41,17 @@ export const backupSchedule = sqliteTable(
 		check('backup_schedule_hour', sql`hour between 0 and 23`),
 		check('backup_schedule_retention', sql`retention between 1 and 365`)
 	]
+);
+
+export const aiSettings = sqliteTable(
+	'ai_settings',
+	{
+		id: integer('id').primaryKey(),
+		enabled: flag('enabled').notNull().default(false),
+		model: text('model').notNull().default(AI_DEFAULT_MODEL),
+		apiKeyCiphertext: text('api_key_ciphertext'),
+		updatedBy: text('updated_by').references(() => user.id, { onDelete: 'set null' }),
+		updatedAt: updatedAt()
+	},
+	() => [check('ai_settings_singleton', sql`id = 1`)]
 );

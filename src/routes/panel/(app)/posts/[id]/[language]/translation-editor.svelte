@@ -2,6 +2,7 @@
 	import Eye from '@lucide/svelte/icons/eye';
 	import EyeOff from '@lucide/svelte/icons/eye-off';
 	import History from '@lucide/svelte/icons/history';
+	import Languages from '@lucide/svelte/icons/languages';
 	import Images from '@lucide/svelte/icons/images';
 	import Save from '@lucide/svelte/icons/save';
 	import Send from '@lucide/svelte/icons/send';
@@ -37,7 +38,12 @@
 	} from '#lib/constants/content.ts';
 	import { PAGE_MENU_ORDER_MAX } from '#lib/constants/pages.ts';
 	import { hasDocumentContent } from '#lib/content/document-content.ts';
-	import { languageLabel, postErrorMessage, postTitle } from '#lib/i18n/post-messages.ts';
+	import {
+		languageLabel,
+		aiErrorMessage,
+		postErrorMessage,
+		postTitle
+	} from '#lib/i18n/post-messages.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { cn } from '#lib/utils.ts';
 	import { errorCodeOf, publishOutcomeOf, savedDraftOf, workflowNoticeOf } from './draft-results';
@@ -130,8 +136,22 @@
 	]);
 	const inSeries = $derived(data.card === null && !data.post.isPage);
 	const cardForm = $derived(form !== null && form !== undefined && 'cardForm' in form);
+	const aiError = $derived(aiErrorMessage(errorCodeOf(form)));
+	const aiDetail = $derived.by(() => {
+		if (
+			form !== null &&
+			form !== undefined &&
+			'aiDetail' in form &&
+			typeof form.aiDetail === 'string'
+		) {
+			return m.posts_ai_error_detail({ detail: form.aiDetail });
+		}
+
+		return null;
+	});
+	let translating = $state(false);
 	const formError = $derived.by(() => {
-		if (cardForm) {
+		if (cardForm || aiError !== null) {
 			return null;
 		}
 
@@ -729,7 +749,14 @@
 				</a>
 			{/each}
 			{#if addableLanguages.length > 0}
-				<form method="POST" action="?/addTranslation" class="flex items-center gap-2">
+				<form
+					method="POST"
+					action="?/addTranslation"
+					class="flex flex-wrap items-center gap-2"
+					onsubmit={(event) => {
+						translating = event.submitter?.getAttribute('formaction') === '?/translate';
+					}}
+				>
 					<Label for="add-translation-language" class="sr-only">
 						{m.posts_add_translation_language()}
 					</Label>
@@ -742,10 +769,39 @@
 					<Button type="submit" size="sm" variant="outline">
 						{m.posts_add_translation()}
 					</Button>
+					{#if data.aiTranslation}
+						<Button
+							type="submit"
+							size="sm"
+							variant="outline"
+							formaction="?/translate"
+							title={m.posts_translate_with_ai_hint()}
+							disabled={translating}
+							data-testid="translate-with-ai"
+						>
+							<Languages />
+							{m.posts_translate_with_ai()}
+						</Button>
+					{/if}
 				</form>
 			{/if}
 		</nav>
 	</div>
+	{#if translating}
+		<Alert.Root>
+			<Alert.Description>{m.posts_translate_with_ai_hint()}</Alert.Description>
+		</Alert.Root>
+	{/if}
+	{#if aiError !== null}
+		<Alert.Root variant="destructive" data-testid="ai-error">
+			<Alert.Description>
+				{aiError}
+				{#if aiDetail !== null}
+					<span class="block">{aiDetail}</span>
+				{/if}
+			</Alert.Description>
+		</Alert.Root>
+	{/if}
 	{#if conflict}
 		<Alert.Root variant="destructive">
 			<Alert.Description>

@@ -1,4 +1,5 @@
 import type { Logger } from 'pino';
+import type { DraftTranslator } from './ai/translator.interfaces';
 import type { Auth } from './auth/auth';
 import type { LoginLockout } from './auth/login-lockout';
 import type { TotpReplayGuard } from './auth/totp-replay';
@@ -20,4 +21,5 @@ export interface Runtime {
 	readonly media: MediaStore;
 	readonly mailer: Mailer;
 	readonly views: ViewGate;
+	readonly translator: DraftTranslator;
 }

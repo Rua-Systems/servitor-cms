@@ -18,6 +18,7 @@ All notable changes to Servitor CMS are listed here. Versions follow [Semantic V
 - **Views**: Servitor counts how often a post or page is read on the public site, without cookies and without storing anything about the reader. The post lists show the number, the dashboard lists the most read posts of the last 30 days, and `sort=views` on `GET /api/v1/posts` returns the most read first.
 - **Writing drafts through the API**: an API key can be given a user to write as, under **Integrations → API keys**. Such a key creates posts and saves working drafts as that user through `/api/v1/drafts`, from HTML, Markdown or the document as JSON. It has the rights of an author, reaches only the posts of that user and publishes nothing; a person publishes in the panel. Existing keys stay read-only.
 - **MCP server**: an AI assistant that speaks the Model Context Protocol connects to `/api/v1/mcp` with an API key. It can search and read published posts and, with a key that writes, read and save drafts. There is no tool that publishes; see [MCP server](docs/mcp.md).
+- **AI translation**: the founder can enter an Anthropic API key under **Settings → Set up AI translation**. The editor of a post or page then offers **Translate with AI**, which drafts the translation into a language the post does not have yet. It is off by default, sends the text of that one draft to Anthropic only when someone presses the button, and publishes nothing. See [AI translation](docs/ai-translation.md).
 - **Related posts**: the public page of a post lists up to three posts of the same language that share tags or the category, and `GET /api/v1/posts/{id}/related?lang=` serves them to other sites.
 
 ### Changed
@@ -32,6 +33,7 @@ All notable changes to Servitor CMS are listed here. Versions follow [Semantic V
 - Links and bookmarks to **Media** keep working; the page is still at `/panel/media`.
 - A second migration adds the table that remembers earlier slugs. Slugs that were changed before this version are not known and still answer with `404`.
 - A third migration adds two columns to the posts table for pages and rebuilds the table of webhook deliveries so that it accepts page events. Deliveries and their attempts are kept. Webhooks that exist already are not subscribed to the page events; tick them in the webhook when a site shows pages.
+- A seventh migration adds the table of the AI settings. It is empty, and no text leaves the server, until the founder turns AI translation on.
 - A sixth migration adds a column to the API keys that names the user a key writes as. It is empty for existing keys, which keep reading only.
 - A fifth migration adds the table of views per translation and day. Counting starts with this version. Behind a reverse proxy it needs `ADDRESS_HEADER`, as the rate limits do.
 - A fourth migration adds the tables for series and two columns to the posts table. Every post in the API gains the field `series`, which is `null` until a post joins a series.

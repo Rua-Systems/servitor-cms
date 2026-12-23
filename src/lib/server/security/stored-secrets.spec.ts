@@ -2,7 +2,7 @@ import { symmetricDecrypt } from 'better-auth/crypto';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { confirmTwoFactorEnrollment, startTwoFactorEnrollment } from '../auth/two-factor-settings';
-import { twoFactor, webhooks } from '../db/schema';
+import { aiSettings, twoFactor, webhooks } from '../db/schema';
 import { createTestRuntime } from '../testing/runtime';
 import { generateTotp } from '../testing/totp';
 import { decryptSecret, encryptSecret } from '../webhooks/secret-box';
@@ -67,6 +67,15 @@ async function seedSecrets(): Promise<{ totpSecret: string; webhookId: string }>
 		})
 		.run();
 
+	harness.runtime.db
+		.insert(aiSettings)
+		.values({
+			id: 1,
+			enabled: true,
+			apiKeyCiphertext: encryptSecret('provider-key', secretKeys(harness.runtime.env))
+		})
+		.run();
+
 	return {
 		totpSecret: await symmetricDecrypt({
 			key: onlyKey(harness.runtime.env.BETTER_AUTH_SECRET),
@@ -82,7 +91,7 @@ describe('reencryptStoredSecrets', () => {
 		const rotated = { current: NEW_SECRET, previous: [harness.runtime.env.BETTER_AUTH_SECRET] };
 
 		expect(await reencryptStoredSecrets(harness.runtime.db, rotated)).toEqual({
-			reencrypted: 2,
+			reencrypted: 3,
 			unreadable: 0
 		});
 
@@ -96,6 +105,12 @@ describe('reencryptStoredSecrets', () => {
 		expect(
 			decryptSecret(webhook?.secretCiphertext ?? '', { current: NEW_SECRET, previous: [] })
 		).toBe('whsec_value');
+		expect(
+			decryptSecret(
+				harness.runtime.db.select().from(aiSettings).get()?.apiKeyCiphertext ?? '',
+				{ current: NEW_SECRET, previous: [] }
+			)
+		).toBe('provider-key');
 		expect(stored?.secret.startsWith(`$ba$${secretVersion(NEW_SECRET)}$`)).toBe(true);
 		expect(
 			await symmetricDecrypt({ key: onlyKey(NEW_SECRET), data: stored?.secret ?? '' })
@@ -113,7 +128,7 @@ describe('reencryptStoredSecrets', () => {
 
 		expect(
 			await reencryptStoredSecrets(harness.runtime.db, { current: NEW_SECRET, previous: [] })
-		).toEqual({ reencrypted: 0, unreadable: 2 });
+		).toEqual({ reencrypted: 0, unreadable: 3 });
 		expect(harness.runtime.db.select().from(twoFactor).get()?.secret).toBe(before?.secret);
 	});
 });

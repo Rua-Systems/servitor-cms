@@ -74,6 +74,7 @@ The documentation lives in [docs/](docs/README.md), and every installation serve
 - **Deployment and operations**: [Deployment](docs/deployment.md) behind Caddy, Nginx or Coolify, [Operations](docs/operations.md) with recovery, secret rotation and logs, [Backups and restores](docs/backups.md), and [Email](docs/email.md).
 - **Using the panel**: [The panel and your account](docs/panel.md), [Users and roles](docs/users.md), [Writing posts](docs/posts.md), [Publishing](docs/publishing.md), [Media](docs/media.md), [Languages and categories](docs/languages-and-categories.md), [Settings and audit log](docs/settings.md) and the [Public site](docs/public-site.md).
 - **Integrations**: the [REST API](docs/api.md), the [MCP server](docs/mcp.md) and [Webhooks](docs/webhooks.md).
+- **AI translation**: optional [draft translations with Claude](docs/ai-translation.md) and your own Anthropic API key, off by default.
 - **Reference**: [Security](docs/security.md), the [Security review](docs/SECURITY-REVIEW.md), [Troubleshooting](docs/troubleshooting.md) and [Development](docs/development.md).
 
 ## Built with

@@ -228,7 +228,7 @@ Per-webhook secrets and API keys are generated on the server, shown once, and ca
 | App to its data                     | SQLite database and upload files on the `/data` volume                                               | The app                        |
 | Health check                        | HTTP to `127.0.0.1` inside the container                                                             | The container runtime          |
 
-Webhook URLs are the only external locations that users choose. They are limited to staff, pass the SSRF checks before every delivery and never follow redirects. The application makes no other outgoing connections: no telemetry (Better Auth's is disabled), no fonts, scripts or images from other hosts and no update checks.
+Webhook URLs are the only external locations that users choose. They are limited to staff, pass the SSRF checks before every delivery and never follow redirects. The only other outgoing connection is to `https://api.anthropic.com`, a fixed address, and only when the founder has turned on [AI translation](ai-translation.md) and a user asks for a translation. Beyond that the application makes no outgoing connections: no telemetry (Better Auth's is disabled), no fonts, scripts or images from other hosts and no update checks.
 
 ## Data protection
 
@@ -831,13 +831,13 @@ Version 0.2.0 added backups and restores to the panel. They were designed agains
 
 #### V13.2 Backend Communication Configuration
 
-| ID      | Level | Result         | Notes                                                                                                                                                               |
-| ------- | ----- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| V13.2.1 | 2     | Not applicable | There are no backend components besides the embedded SQLite database; SMTP is an external service that is authenticated with its own credentials over TLS.          |
-| V13.2.2 | 2     | Pass           | The container runs as the unprivileged `node` user with a read-only root filesystem, no capabilities and `no-new-privileges`; only `/data` and `/tmp` are writable. |
-| V13.2.3 | 2     | Pass           | There are no default credentials; SMTP credentials and all secrets must be supplied by the operator.                                                                |
-| V13.2.4 | 2     | Pass           | Outbound connections go only to the configured SMTP server and to webhook targets that staff added to the allowlist in the panel and that pass the SSRF checks.     |
-| V13.2.5 | 2     | Pass           | The server fetches nothing else; images, fonts and scripts are all served from the application itself.                                                              |
+| ID      | Level | Result         | Notes                                                                                                                                                                                                                                         |
+| ------- | ----- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| V13.2.1 | 2     | Not applicable | There are no backend components besides the embedded SQLite database; SMTP is an external service that is authenticated with its own credentials over TLS.                                                                                    |
+| V13.2.2 | 2     | Pass           | The container runs as the unprivileged `node` user with a read-only root filesystem, no capabilities and `no-new-privileges`; only `/data` and `/tmp` are writable.                                                                           |
+| V13.2.3 | 2     | Pass           | There are no default credentials; SMTP credentials and all secrets must be supplied by the operator.                                                                                                                                          |
+| V13.2.4 | 2     | Pass           | Outbound connections go only to the configured SMTP server, to webhook targets that staff added in the panel and that pass the SSRF checks, and, when the founder turned on AI translation, to the fixed address `https://api.anthropic.com`. |
+| V13.2.5 | 2     | Pass           | The server fetches nothing else; images, fonts and scripts are all served from the application itself.                                                                                                                                        |
 
 #### V13.3 Secret Management
 

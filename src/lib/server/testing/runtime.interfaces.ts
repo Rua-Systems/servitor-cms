@@ -1,3 +1,4 @@
+import type { TranslationOutcome, TranslationRequest } from '../ai/translator.interfaces';
 import type { USER_ROLES } from '../../constants/users';
 
 export interface TestRuntimeOptions {
@@ -11,4 +12,9 @@ export interface TestUserInput {
 	role?: (typeof USER_ROLES)[number];
 	name?: string;
 	mustChangePassword?: boolean;
+}
+
+export interface FakeTranslations {
+	requests: TranslationRequest[];
+	next: TranslationOutcome | null;
 }

@@ -67,6 +67,7 @@
 		"vitest": "^5.1.2"
 	},
 	"dependencies": {
+		"@anthropic-ai/sdk": "^1.25.0",
 		"@floating-ui/dom": "^1.8.1",
 		"@sindresorhus/slugify": "^3.0.1",
 		"@tiptap/core": "^3.35.3",

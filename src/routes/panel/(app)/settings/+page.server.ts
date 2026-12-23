@@ -1,5 +1,6 @@
 import { fail } from '@sveltejs/kit';
 import { z } from 'zod';
+import { loadAiSettings } from '#lib/server/ai/ai-settings.ts';
 import { requireActor } from '#lib/server/auth/actor.ts';
 import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
 import { optionalCodeField, passwordField } from '#lib/server/auth/form-fields.ts';
@@ -50,6 +51,7 @@ export const load: PageServerLoad = ({ locals }) => {
 
 	return {
 		settings: loadSystemSettings(db),
+		ai: loadAiSettings(db),
 		languages: listEnabledLanguages(db),
 		actorTwoFactorEnabled: user.twoFactorEnabled === true,
 		limits: {

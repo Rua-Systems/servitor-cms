@@ -1,7 +1,7 @@
 import { symmetricDecrypt, symmetricEncrypt } from 'better-auth/crypto';
 import { eq } from 'drizzle-orm';
 import type { AppDatabase } from '../db';
-import { twoFactor, webhooks } from '../db/schema';
+import { aiSettings, twoFactor, webhooks } from '../db/schema';
 import { decryptSecret, encryptSecret, sealedWithCurrentKey } from '../webhooks/secret-box';
 import { allSecrets, secretVersion, versionedSecrets } from './secret-keys';
 import type { SecretKeys } from './secret-keys.interfaces';
@@ -16,6 +16,7 @@ export async function reencryptStoredSecrets(
 	const report: ReencryptionReport = { reencrypted: 0, unreadable: 0 };
 
 	reencryptWebhookSecrets(db, keys, report);
+	reencryptAiKey(db, keys, report);
 	await reencryptTwoFactorSecrets(db, keys, report);
 
 	return report;
@@ -57,6 +58,33 @@ function reencryptWebhookSecrets(
 			.run();
 		report.reencrypted += 1;
 	}
+}
+
+function reencryptAiKey(db: AppDatabase, keys: SecretKeys, report: ReencryptionReport): void {
+	const row = db
+		.select({ apiKeyCiphertext: aiSettings.apiKeyCiphertext })
+		.from(aiSettings)
+		.where(eq(aiSettings.id, 1))
+		.get();
+	const sealed = row?.apiKeyCiphertext ?? null;
+
+	if (sealed === null || sealedWithCurrentKey(sealed, keys)) {
+		return;
+	}
+
+	const plaintext = decryptSecret(sealed, keys);
+
+	if (plaintext === null) {
+		report.unreadable += 1;
+
+		return;
+	}
+
+	db.update(aiSettings)
+		.set({ apiKeyCiphertext: encryptSecret(plaintext, keys) })
+		.where(eq(aiSettings.id, 1))
+		.run();
+	report.reencrypted += 1;
 }
 
 async function reencryptTwoFactorSecrets(
