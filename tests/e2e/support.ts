@@ -79,6 +79,21 @@ export async function signIn(page: Page, email: string, password: string): Promi
 	await page.getByRole('button', { name: 'Sign in' }).click();
 }
 
+export async function ensureContentLanguage(page: Page, code: string, name: string): Promise<void> {
+	await expect(async () => {
+		await page.goto('/panel/languages');
+
+		const list = page.getByTestId('language-list');
+
+		if (!(await list.textContent())?.includes(name)) {
+			await page.getByLabel('Language code').fill(code);
+			await page.getByRole('button', { name: 'Add language' }).click();
+		}
+
+		await expect(list).toContainText(name, { timeout: 3_000 });
+	}).toPass({ intervals: [500], timeout: 45_000 });
+}
+
 export async function openPublicPage(page: Page, path: string): Promise<void> {
 	await expect(async () => {
 		expect((await page.goto(path))?.status()).toBe(200);
