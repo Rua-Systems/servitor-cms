@@ -70,15 +70,14 @@ test('staff write a page that joins the menu and stays out of the lists of posts
 	await expect(reader.locator('meta[property="og:type"]')).toHaveAttribute('content', 'website');
 
 	await expect(async () => {
-		const sitemap = await (await reader.request.get('/blog/en/sitemap.xml')).text();
+		const sitemap = await reader.request.get('/blog/en/sitemap.xml');
+		const feed = await reader.request.get('/blog/en/rss.xml');
 
-		expect(sitemap).toContain(`/blog/en/${slug}`);
+		expect(sitemap.status()).toBe(200);
+		expect(feed.status()).toBe(200);
+		expect(await sitemap.text()).toContain(`/blog/en/${slug}`);
+		expect(await feed.text()).not.toContain(slug);
 	}).toPass({ intervals: [1_000], timeout: 45_000 });
-
-	const feed = await reader.request.get('/blog/en/rss.xml');
-
-	expect(feed.status()).toBe(200);
-	expect(await feed.text()).not.toContain(slug);
 });
 
 test('authors cannot list or create pages', async ({ browser }) => {
