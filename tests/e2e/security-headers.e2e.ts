@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { E2E_ORIGIN } from '../../playwright.env';
 import { createUser, newClient, signIn, uniqueEmail } from './support';
 
 const PASSWORD = 'e2e-Headers-Passphrase-2026';
@@ -74,7 +75,11 @@ test('signing out asks the browser to clear cached data', async ({ browser }) =>
 	await signIn(page, email, PASSWORD);
 	await expect(page).toHaveURL(/\/panel$/);
 
-	const response = await page.request.post('/panel/logout', { maxRedirects: 0 });
+	const response = await page.request.post('/panel/logout', {
+		maxRedirects: 0,
+		headers: { origin: E2E_ORIGIN },
+		form: {}
+	});
 
 	expect(response.status()).toBe(303);
 	expect(response.headers()['location']).toBe('/panel/login');

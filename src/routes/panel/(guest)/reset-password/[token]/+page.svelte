@@ -1,7 +1,7 @@
 <script lang="ts">
-	import AccountLinkForm from '$lib/components/account-link-form.svelte';
-	import { newPasswordMessage } from '$lib/i18n/auth-messages';
-	import { m } from '$lib/paraglide/messages';
+	import AccountLinkForm from '#lib/components/account-link-form.svelte';
+	import { newPasswordMessage } from '#lib/i18n/auth-messages.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();

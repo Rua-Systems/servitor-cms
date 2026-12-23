@@ -1,7 +1,7 @@
-import { requireActor } from '$lib/server/auth/actor';
-import { requiresTwoFactorEnrollment } from '$lib/server/auth/two-factor-policy';
-import { can } from '$lib/server/permissions/permissions';
-import { getRuntime } from '$lib/server/runtime';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { requiresTwoFactorEnrollment } from '#lib/server/auth/two-factor-policy.ts';
+import { can } from '#lib/server/permissions/permissions.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { LayoutServerLoad } from './$types';
 
 export const load: LayoutServerLoad = ({ locals }) => {

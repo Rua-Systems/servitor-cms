@@ -1,18 +1,18 @@
 import { error, fail } from '@sveltejs/kit';
 import { z } from 'zod';
-import { getLocale } from '$lib/paraglide/runtime';
-import { createAuthRequest } from '$lib/server/auth/auth-request';
-import { emailField } from '$lib/server/auth/form-fields';
-import { readFormFields } from '$lib/server/http/form';
-import { getRuntime } from '$lib/server/runtime';
-import { requestPasswordReset } from '$lib/server/users/password-reset-request';
+import { getLocale } from '#lib/paraglide/runtime.js';
+import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
+import { emailField } from '#lib/server/auth/form-fields.ts';
+import { readFormFields } from '#lib/server/http/form.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
+import { requestPasswordReset } from '#lib/server/users/password-reset-request.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const requestSchema = z.object({ email: emailField });
 
 function requireEmail(): void {
 	if (!getRuntime().mailer.enabled) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 }
 

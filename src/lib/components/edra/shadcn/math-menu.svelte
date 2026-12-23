@@ -1,9 +1,9 @@
 <script lang="ts">
 	import type { BubbleMenuPluginProps } from '@tiptap/extension-bubble-menu';
-	import { Button } from '$lib/components/ui/button';
-	import { Textarea } from '$lib/components/ui/textarea';
-	import { MAX_LATEX_LENGTH } from '$lib/constants/content';
-	import { m } from '$lib/paraglide/messages';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Textarea } from '#lib/components/ui/textarea/index.ts';
+	import { MAX_LATEX_LENGTH } from '#lib/constants/content.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import { BubbleMenu, getEditor, useEditorState } from '../tiptap';
 	import { bubbleOptions } from './bubble-options';
 	import type { MathMenuProps } from './math-menu.interfaces';

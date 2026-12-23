@@ -19,7 +19,7 @@ import Underline from '@lucide/svelte/icons/underline';
 import Undo from '@lucide/svelte/icons/undo-2';
 import Video from '@lucide/svelte/icons/video';
 import type { Editor } from '@tiptap/core';
-import { m } from '$lib/paraglide/messages';
+import { m } from '#lib/paraglide/messages.js';
 import type {
 	CommandStatus,
 	EdraActions,

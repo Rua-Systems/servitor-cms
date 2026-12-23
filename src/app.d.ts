@@ -1,5 +1,5 @@
-import type { AuthSession, AuthUser } from '$lib/server/auth/auth';
-import type { UserPreferences } from '$lib/server/preferences/preferences.interfaces';
+import type { AuthSession, AuthUser } from '#lib/server/auth/auth.ts';
+import type { UserPreferences } from '#lib/server/preferences/preferences.interfaces.ts';
 
 declare global {
 	namespace App {

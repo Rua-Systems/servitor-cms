@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { svelteFiles } from '$lib/server/testing/source-files';
+import { svelteFiles } from '#lib/server/testing/source-files.ts';
 
 const SOURCE_ROOT = 'src';
 

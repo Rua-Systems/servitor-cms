@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import { Textarea } from '$lib/components/ui/textarea';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { Textarea } from '#lib/components/ui/textarea/index.ts';
 	import {
 		CARD_LONG_TEXT_MAX_LENGTH,
 		CARD_TEXT_MAX_LENGTH,
 		CARD_URL_MAX_LENGTH
-	} from '$lib/constants/cards';
-	import { m } from '$lib/paraglide/messages';
+	} from '#lib/constants/cards.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { CardValueInputProps } from './card-value-input.interfaces';
 
 	const SELECT_CLASS =

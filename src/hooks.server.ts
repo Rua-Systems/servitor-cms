@@ -1,42 +1,49 @@
-import { building, dev } from '$app/environment';
-import { redirect, type Handle, type HandleServerError, type ServerInit } from '@sveltejs/kit';
-import { sequence } from '@sveltejs/kit/hooks';
-import { isDocsPath, isMediaPath, isPanelPath } from '$lib/constants/routes';
-import { contentUiLocale, resolveUiLocale } from '$lib/i18n/locale-resolution';
-import { getTextDirection } from '$lib/paraglide/runtime';
-import { contentLanguageOfPath, isPublicPath } from '$lib/public/paths';
-import { isAllowedOrigin } from '$lib/server/api/cors';
+import { redirect } from '@sveltejs/kit';
+import { building, dev } from '$app/env';
+
+import {
+	sequence,
+	type Handle,
+	type HandleServerError,
+	type ServerInit
+} from '@sveltejs/kit/hooks';
+
+import { isDocsPath, isMediaPath, isPanelPath } from '#lib/constants/routes.ts';
+import { contentUiLocale, resolveUiLocale } from '#lib/i18n/locale-resolution.ts';
+import { getTextDirection } from '#lib/paraglide/runtime.js';
+import { contentLanguageOfPath, isPublicPath } from '#lib/public/paths.ts';
+import { isAllowedOrigin } from '#lib/server/api/cors.ts';
 import {
 	applyCorsHeaders,
 	isApiPath,
 	isReadMethod,
 	methodNotAllowedResponse,
 	preflightResponse
-} from '$lib/server/api/cors-headers';
-import { paraglideMiddleware } from '$lib/paraglide/server';
-import { resolvePanelRedirect } from '$lib/server/auth/access-gate';
-import { createAuthRequest } from '$lib/server/auth/auth-request';
-import { loadActiveSession } from '$lib/server/auth/sessions';
-import { requiresTwoFactorEnrollment } from '$lib/server/auth/two-factor-policy';
-import { reportServerError } from '$lib/server/errors/server-error';
-import { applyPanelCachePolicy, applySecurityHeaders } from '$lib/server/http/security-headers';
+} from '#lib/server/api/cors-headers.ts';
+import { paraglideMiddleware } from '#lib/paraglide/server.js';
+import { resolvePanelRedirect } from '#lib/server/auth/access-gate.ts';
+import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
+import { loadActiveSession } from '#lib/server/auth/sessions.ts';
+import { requiresTwoFactorEnrollment } from '#lib/server/auth/two-factor-policy.ts';
+import { reportServerError } from '#lib/server/errors/server-error.ts';
+import { applyPanelCachePolicy, applySecurityHeaders } from '#lib/server/http/security-headers.ts';
 import {
 	registerRequestLocaleStrategy,
 	rememberRequestLocale
-} from '$lib/server/i18n/request-locale';
+} from '#lib/server/i18n/request-locale.ts';
 import {
 	mirrorPreferenceCookies,
 	readLocaleCookie,
 	readThemeCookie
-} from '$lib/server/preferences/preference-cookies';
-import { DEFAULT_THEME, loadPreferences, panelTheme } from '$lib/server/preferences/preferences';
-import { getLogger, getRuntime, startRuntime } from '$lib/server/runtime';
-import { dataPaths } from '$lib/server/operations/backup';
-import { markInstanceRunning } from '$lib/server/operations/instance';
-import { inMaintenance } from '$lib/server/operations/restart';
-import { startBackupScheduler } from '$lib/server/backups/backup-scheduler';
-import { startWebhookWorker } from '$lib/server/webhooks/delivery-worker';
-import { startScheduler } from '$lib/server/workflow/scheduler';
+} from '#lib/server/preferences/preference-cookies.ts';
+import { DEFAULT_THEME, loadPreferences, panelTheme } from '#lib/server/preferences/preferences.ts';
+import { getLogger, getRuntime, startRuntime } from '#lib/server/runtime.ts';
+import { dataPaths } from '#lib/server/operations/backup.ts';
+import { markInstanceRunning } from '#lib/server/operations/instance.ts';
+import { inMaintenance } from '#lib/server/operations/restart.ts';
+import { startBackupScheduler } from '#lib/server/backups/backup-scheduler.ts';
+import { startWebhookWorker } from '#lib/server/webhooks/delivery-worker.ts';
+import { startScheduler } from '#lib/server/workflow/scheduler.ts';
 
 registerRequestLocaleStrategy();
 
@@ -54,6 +61,8 @@ export const init: ServerInit = async () => {
 };
 
 const MAINTENANCE_RETRY_SECONDS = '15';
+
+const INTERNAL_ERROR_STATUS = 500;
 
 const handleMaintenance: Handle = ({ event, resolve }) => {
 	if (!inMaintenance()) {
@@ -153,9 +162,7 @@ const handleLocale: Handle = ({ event, resolve }) => {
 };
 
 const handleParaglide: Handle = ({ event, resolve }) => {
-	return paraglideMiddleware(event.request, ({ request, locale }) => {
-		event.request = request;
-
+	return paraglideMiddleware(event.request, ({ locale }) => {
 		return resolve(event, {
 			transformPageChunk: ({ html }) => {
 				return html
@@ -214,15 +221,21 @@ export const handle: Handle = sequence(
 	handlePanelAccess
 );
 
-export const handleError: HandleServerError = ({ error, event, status, message }) => {
+export const handleError: HandleServerError = (caught) => {
+	let status = INTERNAL_ERROR_STATUS;
+
+	if (caught.kind !== 'unknown') {
+		status = caught.error.status;
+	}
+
 	return reportServerError(
 		{
-			error,
+			error: caught.error,
+			expected: caught.kind === 'app',
 			status,
-			message,
-			requestId: event.locals.requestId,
-			method: event.request.method,
-			routeId: event.route.id
+			requestId: caught.event.locals.requestId,
+			method: caught.event.request.method,
+			routeId: caught.event.route.id
 		},
 		getLogger()
 	);

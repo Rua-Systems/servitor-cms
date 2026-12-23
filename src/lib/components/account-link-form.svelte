@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
-	import PasswordInput from '$lib/components/password-input.svelte';
-	import * as Alert from '$lib/components/ui/alert';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card';
-	import { Label } from '$lib/components/ui/label';
-	import { m } from '$lib/paraglide/messages';
+	import PasswordInput from '#lib/components/password-input.svelte';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { AccountLinkFormProps } from './account-link-form.interfaces';
 
 	let {
@@ -36,12 +36,13 @@
 			<Alert.Root>
 				<Alert.Description>{completedMessage}</Alert.Description>
 			</Alert.Root>
-			<Button href={resolve('/panel/login')}>{m.login_go_to_sign_in()}</Button>
+			<Button href={resolve('panel/login')}>{m.login_go_to_sign_in()}</Button>
 		{:else if description === null}
 			<Alert.Root>
 				<Alert.Description>{m.link_invalid()}</Alert.Description>
 			</Alert.Root>
-			<Button href={resolve('/panel/login')} variant="outline">
+
+			<Button href={resolve('panel/login')} variant="outline">
 				{m.login_go_to_sign_in()}
 			</Button>
 		{:else}

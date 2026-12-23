@@ -5,17 +5,17 @@
 	import Trash2 from '@lucide/svelte/icons/trash-2';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
-	import BackupRestoring from '$lib/components/backups/backup-restoring.svelte';
-	import ConfirmFields from '$lib/components/confirm-fields.svelte';
-	import PasswordInput from '$lib/components/password-input.svelte';
-	import * as Alert from '$lib/components/ui/alert';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import { archiveKindLabel, backupErrorMessage } from '$lib/i18n/backup-messages';
-	import { formatByteSize, formatDateTimeUtc } from '$lib/i18n/format';
-	import { m } from '$lib/paraglide/messages';
+	import BackupRestoring from '#lib/components/backups/backup-restoring.svelte';
+	import ConfirmFields from '#lib/components/confirm-fields.svelte';
+	import PasswordInput from '#lib/components/password-input.svelte';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { archiveKindLabel, backupErrorMessage } from '#lib/i18n/backup-messages.ts';
+	import { formatByteSize, formatDateTimeUtc } from '#lib/i18n/format.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { PageProps } from './$types';
 
 	const MAX_PASSPHRASE_LENGTH = 1024;
@@ -45,7 +45,7 @@
 </svelte:head>
 <section class="grid gap-6">
 	<div>
-		<Button href={resolve('/panel/backups')} variant="ghost" size="sm">
+		<Button href={resolve('panel/backups')} variant="ghost" size="sm">
 			<ArrowLeft />
 			{m.backups_back()}
 		</Button>
@@ -89,15 +89,15 @@
 			<Card.Content>
 				<form
 					method="POST"
-					action={resolve('/panel/backups/download')}
+					action={resolve('panel/backups/download')}
 					class="grid max-w-xl gap-6"
 				>
 					<input type="hidden" name="name" value={archive.name} />
 					<div class="grid gap-4 sm:grid-cols-2">
 						<div class="grid gap-2">
-							<Label for="download-passphrase"
-								>{m.backups_download_passphrase()}</Label
-							>
+							<Label for="download-passphrase">
+								{m.backups_download_passphrase()}
+							</Label>
 							<PasswordInput
 								id="download-passphrase"
 								toggleLabel={m.common_show_passphrase()}

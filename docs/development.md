@@ -108,7 +108,7 @@ The texts of the panel are in `messages/<locale>.json`, one file per panel langu
 
 ```svelte
 <script lang="ts">
-  import { m } from '$lib/paraglide/messages';
+  import { m } from '#lib/paraglide/messages.js';
 </script>
 
 <h1>{m.docs_title()}</h1>
@@ -127,11 +127,12 @@ npm run test:unit -- --run
 npx vitest run src/lib/server/docs
 ```
 
-End-to-end tests use Playwright and live in `tests/e2e`. The configuration builds the app, starts `build/server.js` at `http://127.0.0.1:4173` with a fresh data folder under `.tmp/e2e`, and runs a setup step that signs in the founder and replaces the seeded password before the other tests start.
+End-to-end tests use Playwright and live in `tests/e2e`. The configuration builds the app, starts `build/server.js` at `http://127.0.0.1:4173` with a fresh data folder under `.tmp/e2e`, and runs a setup step that signs in the founder and replaces the seeded password before the other tests start. Set `SERVITOR_E2E_PORT` to use another port when 4173 is taken.
 
 ```bash
 npm run test:e2e
 npx playwright test tests/e2e/docs.e2e.ts
+SERVITOR_E2E_PORT=4273 npx playwright test
 ```
 
 Every test must make at least one assertion. Permission-sensitive behavior needs tests for the allowed and the refused case.

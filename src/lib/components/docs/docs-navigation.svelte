@@ -1,16 +1,17 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { m } from '$lib/paraglide/messages';
-	import { cn } from '$lib/utils';
+	import { m } from '#lib/paraglide/messages.js';
+	import { cn } from '#lib/utils.ts';
 	import { docsSectionLabel } from './docs-labels';
 	import type { DocsNavigationProps } from './docs-navigation.interfaces';
+	import { docsPageHref } from './docs-paths';
 
 	let { sections, currentSlug }: DocsNavigationProps = $props();
 </script>
 
 {#snippet pageList()}
 	<a
-		href={resolve('/docs')}
+		href={resolve('docs')}
 		aria-current={currentSlug === null && 'page'}
 		class={cn(
 			'block rounded-3xl px-3 py-1.5 text-sm hover:bg-accent hover:text-accent-foreground',
@@ -29,7 +30,7 @@
 					{@const current = currentSlug === link.slug}
 					<li>
 						<a
-							href={resolve(link.path)}
+							href={docsPageHref(link.slug)}
 							aria-current={current && 'page'}
 							class={cn(
 								'block rounded-3xl px-3 py-1.5 text-sm hover:bg-accent hover:text-accent-foreground',

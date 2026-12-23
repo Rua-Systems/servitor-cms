@@ -10,8 +10,8 @@
 	import TableCellsMerge from '@lucide/svelte/icons/table-cells-merge';
 	import TableCellsSplit from '@lucide/svelte/icons/table-cells-split';
 	import Trash2 from '@lucide/svelte/icons/trash-2';
-	import { Separator } from '$lib/components/ui/separator';
-	import { m } from '$lib/paraglide/messages';
+	import { Separator } from '#lib/components/ui/separator/index.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import { BubbleMenu, getEditor, useEditorState } from '../tiptap';
 	import { bubbleOptions } from './bubble-options';
 	import ToolbarButton from './toolbar-button.svelte';

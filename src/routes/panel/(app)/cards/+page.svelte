@@ -1,17 +1,17 @@
 <script lang="ts">
 	import Plus from '@lucide/svelte/icons/plus';
 	import { resolve } from '$app/paths';
-	import FormattedDate from '$lib/components/formatted-date.svelte';
-	import NativeSelect from '$lib/components/native-select.svelte';
-	import Pager from '$lib/components/pager.svelte';
-	import TranslationStatusBadge from '$lib/components/posts/translation-status-badge.svelte';
-	import * as Alert from '$lib/components/ui/alert';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card';
-	import { Label } from '$lib/components/ui/label';
-	import { languageLabel, postErrorMessage, postTitle } from '$lib/i18n/post-messages';
-	import { m } from '$lib/paraglide/messages';
-	import { cn } from '$lib/utils';
+	import FormattedDate from '#lib/components/formatted-date.svelte';
+	import NativeSelect from '#lib/components/native-select.svelte';
+	import Pager from '#lib/components/pager.svelte';
+	import TranslationStatusBadge from '#lib/components/posts/translation-status-badge.svelte';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { languageLabel, postErrorMessage, postTitle } from '#lib/i18n/post-messages.ts';
+	import { m } from '#lib/paraglide/messages.js';
+	import { cn } from '#lib/utils.ts';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -60,7 +60,7 @@
 				<p class="text-sm text-muted-foreground">
 					{m.cards_no_types()}
 					{#if data.canManageTypes}
-						<a href={resolve('/panel/card-types')} class="underline underline-offset-4">
+						<a href={resolve('panel/card-types')} class="underline underline-offset-4">
 							{m.cards_create_type()}
 						</a>
 					{/if}
@@ -102,7 +102,7 @@
 	{#if data.canListAll}
 		<nav class="flex gap-2" aria-label={m.cards_scope()}>
 			<Button
-				href={resolve('/panel/cards')}
+				href={resolve('panel/cards')}
 				variant="outline"
 				size="sm"
 				class={cn(!data.showAll && 'bg-muted')}
@@ -133,7 +133,7 @@
 				<li class="grid gap-3 rounded-2xl border bg-card p-4">
 					<div class="flex flex-wrap items-baseline justify-between gap-2">
 						<a
-							href={resolve(`/panel/posts/${card.id}`)}
+							href={resolve(`panel/posts/${card.id}`)}
 							class="text-base font-semibold underline-offset-4 hover:underline"
 						>
 							{postTitle(card.translations[0]?.title ?? '')}

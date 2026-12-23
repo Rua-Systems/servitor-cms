@@ -1,5 +1,5 @@
-import type { Reroute } from '@sveltejs/kit';
-import { defineCustomClientStrategy, deLocalizeUrl } from '$lib/paraglide/runtime';
+import type { Reroute } from '@sveltejs/kit/hooks';
+import { defineCustomClientStrategy, deLocalizeUrl } from '#lib/paraglide/runtime.js';
 
 defineCustomClientStrategy('custom-document', {
 	getLocale: () => {

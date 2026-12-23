@@ -1,8 +1,8 @@
-import { absoluteUrl, blogSitemapPath } from '$lib/public/paths';
-import { buildSitemapIndex, XML_CONTENT_TYPE } from '$lib/server/public/feeds';
-import { listPublicLanguages } from '$lib/server/public/public-posts';
-import { requirePublicSite } from '$lib/server/public/public-site';
-import { getRuntime } from '$lib/server/runtime';
+import { absoluteUrl, blogSitemapPath } from '#lib/public/paths.ts';
+import { buildSitemapIndex, XML_CONTENT_TYPE } from '#lib/server/public/feeds.ts';
+import { listPublicLanguages } from '#lib/server/public/public-posts.ts';
+import { requirePublicSite } from '#lib/server/public/public-site.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = () => {

@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import FormattedDate from '$lib/components/formatted-date.svelte';
-	import * as Alert from '$lib/components/ui/alert';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import { corsErrorMessage } from '$lib/i18n/api-messages';
-	import { m } from '$lib/paraglide/messages';
+	import FormattedDate from '#lib/components/formatted-date.svelte';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { corsErrorMessage } from '#lib/i18n/api-messages.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -85,9 +85,9 @@
 							</div>
 							<form method="POST" action="?/remove" use:enhance>
 								<input type="hidden" name="id" value={entry.id} />
-								<Button type="submit" variant="outline" size="sm"
-									>{m.cors_remove()}</Button
-								>
+								<Button type="submit" variant="outline" size="sm">
+									{m.cors_remove()}
+								</Button>
 							</form>
 						</li>
 					{/each}

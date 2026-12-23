@@ -1,18 +1,18 @@
 <script lang="ts">
 	import KeyRound from '@lucide/svelte/icons/key-round';
 	import { enhance } from '$app/forms';
-	import ConfirmFields from '$lib/components/confirm-fields.svelte';
-	import CopyField from '$lib/components/copy-field.svelte';
-	import FormattedDate from '$lib/components/formatted-date.svelte';
-	import * as Alert from '$lib/components/ui/alert';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card';
-	import * as Dialog from '$lib/components/ui/dialog';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import { apiKeyErrorMessage, apiKeyStatusLabel } from '$lib/i18n/api-messages';
-	import { m } from '$lib/paraglide/messages';
-	import { cn } from '$lib/utils';
+	import ConfirmFields from '#lib/components/confirm-fields.svelte';
+	import CopyField from '#lib/components/copy-field.svelte';
+	import FormattedDate from '#lib/components/formatted-date.svelte';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import * as Dialog from '#lib/components/ui/dialog/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { apiKeyErrorMessage, apiKeyStatusLabel } from '#lib/i18n/api-messages.ts';
+	import { m } from '#lib/paraglide/messages.js';
+	import { cn } from '#lib/utils.ts';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -189,9 +189,9 @@
 							<div class="flex flex-wrap items-center justify-between gap-3">
 								<div class="grid gap-1">
 									<span class="font-medium">{key.name}</span>
-									<span class="font-mono text-xs text-muted-foreground"
-										>{key.prefix}…</span
-									>
+									<span class="font-mono text-xs text-muted-foreground">
+										{key.prefix}…
+									</span>
 								</div>
 								<div class="flex items-center gap-3">
 									<span

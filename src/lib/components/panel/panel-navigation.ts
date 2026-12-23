@@ -20,8 +20,8 @@ import type {
 	NavigationGroup,
 	NavigationItem,
 	PanelNavigationAccess
-} from '$lib/modules/interfaces/navigation.interfaces';
-import { m } from '$lib/paraglide/messages';
+} from '#lib/modules/interfaces/navigation.interfaces.ts';
+import { m } from '#lib/paraglide/messages.js';
 
 export function panelNavigation(access: PanelNavigationAccess): NavigationGroup[] {
 	const groups: NavigationGroup[] = [
@@ -30,17 +30,17 @@ export function panelNavigation(access: PanelNavigationAccess): NavigationGroup[
 			label: m.nav_overview(),
 			items: [
 				{
-					href: resolve('/panel'),
+					href: resolve('panel'),
 					label: m.nav_dashboard(),
 					icon: LayoutDashboard,
-					activePrefix: resolve('/panel'),
+					activePrefix: resolve('panel'),
 					exact: true
 				},
 				{
-					href: resolve('/panel/account/profile'),
+					href: resolve('panel/account/profile'),
 					label: m.nav_my_account(),
 					icon: UserRoundCog,
-					activePrefix: `${resolve('/panel')}/account`,
+					activePrefix: `${resolve('panel')}/account`,
 					exact: false
 				}
 			]
@@ -48,24 +48,24 @@ export function panelNavigation(access: PanelNavigationAccess): NavigationGroup[
 	];
 	const content: NavigationItem[] = [
 		{
-			href: resolve('/panel/posts'),
+			href: resolve('panel/posts'),
 			label: m.nav_posts(),
 			icon: FileText,
-			activePrefix: resolve('/panel/posts'),
+			activePrefix: resolve('panel/posts'),
 			exact: false
 		},
 		{
-			href: resolve('/panel/cards'),
+			href: resolve('panel/cards'),
 			label: m.nav_cards(),
 			icon: LayoutGrid,
-			activePrefix: resolve('/panel/cards'),
+			activePrefix: resolve('panel/cards'),
 			exact: false
 		},
 		{
-			href: resolve('/panel/media'),
+			href: resolve('panel/media'),
 			label: m.nav_media(),
 			icon: Images,
-			activePrefix: resolve('/panel/media'),
+			activePrefix: resolve('panel/media'),
 			exact: false
 		}
 	];
@@ -74,110 +74,110 @@ export function panelNavigation(access: PanelNavigationAccess): NavigationGroup[
 
 	if (access.reviews) {
 		content.push({
-			href: resolve('/panel/reviews'),
+			href: resolve('panel/reviews'),
 			label: m.nav_reviews(),
 			icon: ClipboardCheck,
-			activePrefix: resolve('/panel/reviews'),
+			activePrefix: resolve('panel/reviews'),
 			exact: false
 		});
 	}
 
 	if (access.languages) {
 		content.push({
-			href: resolve('/panel/languages'),
+			href: resolve('panel/languages'),
 			label: m.nav_languages(),
 			icon: Languages,
-			activePrefix: resolve('/panel/languages'),
+			activePrefix: resolve('panel/languages'),
 			exact: false
 		});
 	}
 
 	if (access.categories) {
 		content.push({
-			href: resolve('/panel/categories'),
+			href: resolve('panel/categories'),
 			label: m.nav_categories(),
 			icon: FolderTree,
-			activePrefix: resolve('/panel/categories'),
+			activePrefix: resolve('panel/categories'),
 			exact: false
 		});
 	}
 
 	if (access.cardTypes) {
 		content.push({
-			href: resolve('/panel/card-types'),
+			href: resolve('panel/card-types'),
 			label: m.nav_card_types(),
 			icon: LayoutTemplate,
-			activePrefix: resolve('/panel/card-types'),
+			activePrefix: resolve('panel/card-types'),
 			exact: false
 		});
 	}
 
 	if (access.apiKeys) {
 		integrations.push({
-			href: resolve('/panel/api-keys'),
+			href: resolve('panel/api-keys'),
 			label: m.nav_api_keys(),
 			icon: KeyRound,
-			activePrefix: resolve('/panel/api-keys'),
+			activePrefix: resolve('panel/api-keys'),
 			exact: false
 		});
 	}
 
 	if (access.webhooks) {
 		integrations.push({
-			href: resolve('/panel/webhooks'),
+			href: resolve('panel/webhooks'),
 			label: m.nav_webhooks(),
 			icon: Webhook,
-			activePrefix: resolve('/panel/webhooks'),
+			activePrefix: resolve('panel/webhooks'),
 			exact: false
 		});
 	}
 
 	if (access.cors) {
 		integrations.push({
-			href: resolve('/panel/cors'),
+			href: resolve('panel/cors'),
 			label: m.nav_cors(),
 			icon: Globe,
-			activePrefix: resolve('/panel/cors'),
+			activePrefix: resolve('panel/cors'),
 			exact: false
 		});
 	}
 
 	if (access.users) {
 		administration.push({
-			href: resolve('/panel/users'),
+			href: resolve('panel/users'),
 			label: m.nav_users(),
 			icon: Users,
-			activePrefix: resolve('/panel/users'),
+			activePrefix: resolve('panel/users'),
 			exact: false
 		});
 	}
 
 	if (access.audit) {
 		administration.push({
-			href: resolve('/panel/audit'),
+			href: resolve('panel/audit'),
 			label: m.nav_audit_log(),
 			icon: ScrollText,
-			activePrefix: resolve('/panel/audit'),
+			activePrefix: resolve('panel/audit'),
 			exact: false
 		});
 	}
 
 	if (access.settings) {
 		administration.push({
-			href: resolve('/panel/settings'),
+			href: resolve('panel/settings'),
 			label: m.nav_settings(),
 			icon: Settings,
-			activePrefix: resolve('/panel/settings'),
+			activePrefix: resolve('panel/settings'),
 			exact: false
 		});
 	}
 
 	if (access.backups) {
 		administration.push({
-			href: resolve('/panel/backups'),
+			href: resolve('panel/backups'),
 			label: m.nav_backups(),
 			icon: ArchiveRestore,
-			activePrefix: resolve('/panel/backups'),
+			activePrefix: resolve('panel/backups'),
 			exact: false
 		});
 	}
@@ -199,10 +199,10 @@ export function panelNavigation(access: PanelNavigationAccess): NavigationGroup[
 		label: m.nav_help(),
 		items: [
 			{
-				href: resolve('/docs'),
+				href: resolve('docs'),
 				label: m.nav_documentation(),
 				icon: BookOpen,
-				activePrefix: resolve('/docs'),
+				activePrefix: resolve('docs'),
 				exact: false
 			}
 		]

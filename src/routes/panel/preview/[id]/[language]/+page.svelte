@@ -1,9 +1,9 @@
 <script lang="ts">
 	import Eye from '@lucide/svelte/icons/eye';
 	import { resolve } from '$app/paths';
-	import PublicHead from '$lib/components/public/public-head.svelte';
-	import PublicPost from '$lib/components/public/public-post.svelte';
-	import { m } from '$lib/paraglide/messages';
+	import PublicHead from '#lib/components/public/public-head.svelte';
+	import PublicPost from '#lib/components/public/public-post.svelte';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -20,7 +20,7 @@
 				{m.public_preview_notice()}
 			</span>
 			<a
-				href={resolve(`/panel/posts/${data.post.postId}/${data.post.languageCode}`)}
+				href={resolve(`panel/posts/${data.post.postId}/${data.post.languageCode}`)}
 				class="underline underline-offset-4"
 			>
 				{m.public_preview_back()}

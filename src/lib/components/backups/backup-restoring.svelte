@@ -2,9 +2,9 @@
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
-	import * as Alert from '$lib/components/ui/alert';
-	import * as Card from '$lib/components/ui/card';
-	import { m } from '$lib/paraglide/messages';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import { m } from '#lib/paraglide/messages.js';
 
 	const POLL_MS = 1500;
 
@@ -14,7 +14,7 @@
 
 	async function healthy(): Promise<boolean> {
 		try {
-			return (await fetch(resolve('/healthz'), { cache: 'no-store' })).ok;
+			return (await fetch(resolve('healthz'), { cache: 'no-store' })).ok;
 		} catch {
 			return false;
 		}
@@ -33,7 +33,7 @@
 			if (!(await healthy())) {
 				wentDown = true;
 			} else if (wentDown) {
-				window.location.assign(resolve('/panel/login'));
+				window.location.assign(resolve('panel/login'));
 
 				return;
 			}

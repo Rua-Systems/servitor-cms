@@ -140,7 +140,7 @@ describe('rendering the enabled features', () => {
 		expect(content.html).toContain(
 			'<iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" title="YouTube"'
 		);
-		expect(content.html).toContain('<td colspan="2" rowspan="1"><p>cell</p></td>');
+		expect(content.html).toContain('<td colspan="2"><p>cell</p></td>');
 		expect(content.mediaIds).toEqual([MEDIA_ID]);
 		expect(content.text).toContain('Title');
 		expect(content.readingTimeMinutes).toBe(1);

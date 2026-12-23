@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { translationStatusLabel } from '$lib/i18n/post-messages';
-	import { m } from '$lib/paraglide/messages';
-	import { cn } from '$lib/utils';
+	import { translationStatusLabel } from '#lib/i18n/post-messages.ts';
+	import { m } from '#lib/paraglide/messages.js';
+	import { cn } from '#lib/utils.ts';
 	import type { TranslationStatusBadgeProps } from './translation-status-badge.interfaces';
 
 	let { status, pendingChanges = false }: TranslationStatusBadgeProps = $props();

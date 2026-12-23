@@ -1,16 +1,16 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { z } from 'zod';
 import { resolve } from '$app/paths';
-import { requireActor } from '$lib/server/auth/actor';
-import { listCardTypes } from '$lib/server/cards/card-types';
-import { createCard } from '$lib/server/cards/cards';
-import { readFormFields } from '$lib/server/http/form';
-import { defaultLanguageCode, listContentLanguages } from '$lib/server/languages/languages';
-import { readPageNumber } from '$lib/server/media/media-form';
-import { can, requirePermission } from '$lib/server/permissions/permissions';
-import { readLanguageCode } from '$lib/server/posts/post-form';
-import { listPosts } from '$lib/server/posts/posts';
-import { getRuntime } from '$lib/server/runtime';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { listCardTypes } from '#lib/server/cards/card-types.ts';
+import { createCard } from '#lib/server/cards/cards.ts';
+import { readFormFields } from '#lib/server/http/form.ts';
+import { defaultLanguageCode, listContentLanguages } from '#lib/server/languages/languages.ts';
+import { readPageNumber } from '#lib/server/media/media-form.ts';
+import { can, requirePermission } from '#lib/server/permissions/permissions.ts';
+import { readLanguageCode } from '#lib/server/posts/post-form.ts';
+import { listPosts } from '#lib/server/posts/posts.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const cardTypeIdSchema = z.uuid();
@@ -59,6 +59,6 @@ export const actions: Actions = {
 			return fail(400, { error: result.status });
 		}
 
-		redirect(303, resolve(`/panel/posts/${result.postId}/${result.languageCode}`));
+		redirect(303, resolve(`panel/posts/${result.postId}/${result.languageCode}`));
 	}
 };

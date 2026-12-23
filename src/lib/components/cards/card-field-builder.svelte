@@ -4,18 +4,18 @@
 	import Plus from '@lucide/svelte/icons/plus';
 	import Trash2 from '@lucide/svelte/icons/trash-2';
 	import { untrack } from 'svelte';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import { Textarea } from '$lib/components/ui/textarea';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { Textarea } from '#lib/components/ui/textarea/index.ts';
 	import {
 		CARD_FIELD_KINDS,
 		CARD_FIELD_LABEL_MAX_LENGTH,
 		MAX_CARD_FIELDS,
 		TRANSLATABLE_CARD_FIELD_KINDS
-	} from '$lib/constants/cards';
-	import { cardFieldKindLabel } from '$lib/i18n/card-messages';
-	import { m } from '$lib/paraglide/messages';
+	} from '#lib/constants/cards.ts';
+	import { cardFieldKindLabel } from '#lib/i18n/card-messages.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { CardFieldBuilderProps, CardFieldRow } from './card-field-builder.interfaces';
 	import { emptyRow, fieldFromRow, keyFromLabel, moveRow, rowFromField } from './card-field-rows';
 
@@ -99,9 +99,9 @@
 						</div>
 						{#if row.kind === 'price'}
 							<div class="grid gap-2">
-								<Label for={`field-${row.id}-currency`}
-									>{m.card_field_currency()}</Label
-								>
+								<Label for={`field-${row.id}-currency`}>
+									{m.card_field_currency()}
+								</Label>
 								<Input
 									id={`field-${row.id}-currency`}
 									bind:value={row.currency}
@@ -112,9 +112,9 @@
 						{/if}
 						{#if row.kind === 'select'}
 							<div class="grid gap-2 sm:col-span-2">
-								<Label for={`field-${row.id}-options`}
-									>{m.card_field_options()}</Label
-								>
+								<Label for={`field-${row.id}-options`}>
+									{m.card_field_options()}
+								</Label>
 								<Textarea
 									id={`field-${row.id}-options`}
 									bind:value={row.optionsText}

@@ -1,10 +1,10 @@
 import { fail } from '@sveltejs/kit';
-import { requireActor } from '$lib/server/auth/actor';
-import { createAuthRequest } from '$lib/server/auth/auth-request';
-import { requirePermission } from '$lib/server/permissions/permissions';
-import { getRuntime } from '$lib/server/runtime';
-import { readConfirmation, readWebhookInput } from '$lib/server/webhooks/webhook-form';
-import { createWebhook, listWebhooks } from '$lib/server/webhooks/webhooks';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
+import { requirePermission } from '#lib/server/permissions/permissions.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
+import { readConfirmation, readWebhookInput } from '#lib/server/webhooks/webhook-form.ts';
+import { createWebhook, listWebhooks } from '#lib/server/webhooks/webhooks.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ locals }) => {

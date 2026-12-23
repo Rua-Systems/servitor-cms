@@ -74,8 +74,8 @@
 		{/if}
 	{/if}
 	{#if seo.jsonLd !== null}
-		<svelte:element this={STRUCTURED_DATA_TAG} type="application/ld+json"
-			>{seo.jsonLd}</svelte:element
-		>
+		<svelte:element this={STRUCTURED_DATA_TAG} type="application/ld+json">
+			{seo.jsonLd}
+		</svelte:element>
 	{/if}
 </svelte:head>

@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import BackupCodes from '$lib/components/backup-codes.svelte';
-	import PasswordInput from '$lib/components/password-input.svelte';
-	import QrCode from '$lib/components/qr-code.svelte';
-	import * as Alert from '$lib/components/ui/alert';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import { reauthenticationMessage } from '$lib/i18n/auth-messages';
-	import { m } from '$lib/paraglide/messages';
+	import BackupCodes from '#lib/components/backup-codes.svelte';
+	import PasswordInput from '#lib/components/password-input.svelte';
+	import QrCode from '#lib/components/qr-code.svelte';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { reauthenticationMessage } from '#lib/i18n/auth-messages.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { PageProps, SubmitFunction } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -227,9 +227,9 @@
 							/>
 						</div>
 						<div>
-							<Button type="submit" disabled={submitting}
-								>{m.two_factor_confirm_submit()}</Button
-							>
+							<Button type="submit" disabled={submitting}>
+								{m.two_factor_confirm_submit()}
+							</Button>
 						</div>
 					</form>
 				</section>
@@ -259,9 +259,9 @@
 								{m.two_factor_restart_submit()}
 							</Button>
 						{:else}
-							<Button type="submit" disabled={submitting}
-								>{m.two_factor_start_submit()}</Button
-							>
+							<Button type="submit" disabled={submitting}>
+								{m.two_factor_start_submit()}
+							</Button>
 						{/if}
 					</div>
 				</form>

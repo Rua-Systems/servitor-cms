@@ -1,14 +1,14 @@
 import { error, fail } from '@sveltejs/kit';
 import { z } from 'zod';
-import { MANAGED_ROLES } from '$lib/constants/users';
-import { getLocale } from '$lib/paraglide/runtime';
-import { requireActor } from '$lib/server/auth/actor';
-import { createAuthRequest } from '$lib/server/auth/auth-request';
-import { optionalCodeField, passwordField } from '$lib/server/auth/form-fields';
-import { emailInvitation, emailPasswordResetLink } from '$lib/server/email/account-emails';
-import { readFormFields } from '$lib/server/http/form';
-import { can, requirePermission } from '$lib/server/permissions/permissions';
-import { getRuntime } from '$lib/server/runtime';
+import { MANAGED_ROLES } from '#lib/constants/users.ts';
+import { getLocale } from '#lib/paraglide/runtime.js';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
+import { optionalCodeField, passwordField } from '#lib/server/auth/form-fields.ts';
+import { emailInvitation, emailPasswordResetLink } from '#lib/server/email/account-emails.ts';
+import { readFormFields } from '#lib/server/http/form.ts';
+import { can, requirePermission } from '#lib/server/permissions/permissions.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import {
 	changeUserRole,
 	createInviteLink,
@@ -16,7 +16,7 @@ import {
 	findManagedUser,
 	setPublishDirectly,
 	setUserActive
-} from '$lib/server/users/user-management';
+} from '#lib/server/users/user-management.ts';
 import type { Actions, PageServerLoad, RequestEvent } from './$types';
 
 const userIdSchema = z.uuid();
@@ -33,7 +33,7 @@ function targetId(event: Pick<RequestEvent, 'params'>): string {
 	const parsed = userIdSchema.safeParse(event.params.id);
 
 	if (!parsed.success) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return parsed.data;
@@ -57,7 +57,7 @@ export const load: PageServerLoad = (event) => {
 	const target = findManagedUser(getRuntime().db, targetId(event));
 
 	if (!target) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return {
@@ -88,7 +88,7 @@ export const actions: Actions = {
 		const result = setUserActive(getRuntime(), createAuthRequest(event), user, id, value);
 
 		if (result === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		return { action: 'setActive' as const, active: value };
@@ -108,7 +108,7 @@ export const actions: Actions = {
 		const result = setPublishDirectly(getRuntime(), createAuthRequest(event), user, id, value);
 
 		if (result === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		return { action: 'setPublishDirectly' as const, changed: true };
@@ -132,7 +132,7 @@ export const actions: Actions = {
 		);
 
 		if (result === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result === 'updated' || result === 'unchanged') {
@@ -148,7 +148,7 @@ export const actions: Actions = {
 		const result = createPasswordResetLink(runtime, createAuthRequest(event), user, id);
 
 		if (result.status === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result.status === 'not_applicable') {
@@ -173,7 +173,7 @@ export const actions: Actions = {
 		const result = createInviteLink(runtime, createAuthRequest(event), user, id);
 
 		if (result.status === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result.status === 'not_applicable') {

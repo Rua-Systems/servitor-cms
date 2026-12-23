@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { Button } from '$lib/components/ui/button';
-	import * as Dialog from '$lib/components/ui/dialog';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import { parseVideoUrl } from '$lib/content/video-embeds';
-	import { m } from '$lib/paraglide/messages';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Dialog from '#lib/components/ui/dialog/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { parseVideoUrl } from '#lib/content/video-embeds.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { VideoEmbedDialogProps } from './video-embed-dialog.interfaces';
 
 	let { open = $bindable(false), onInsert }: VideoEmbedDialogProps = $props();

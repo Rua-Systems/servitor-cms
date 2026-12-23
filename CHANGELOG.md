@@ -2,6 +2,20 @@
 
 All notable changes to Servitor CMS are listed here. Versions follow [Semantic Versioning](https://semver.org/); before 1.0.0, a minor version may change configuration, the API or the data in incompatible ways, and its notes say so.
 
+## Unreleased
+
+### Security
+
+- Updated every dependency with a known vulnerability, among them Better Auth, tar, happy-dom, ws, Zod, sanitize-html, Nodemailer, Vite and SvelteKit. The critical report about Better Auth concerns signing in by magic link and through OAuth, which Servitor CMS does not offer.
+
+### Changed
+
+- The app is built with SvelteKit 3 and its Node adapter 6. Configuration, data and addresses stay as they are.
+- A request to the API with a method other than `GET`, `HEAD` or `OPTIONS` that has no `Content-Type` header is refused with `403` before it reaches the API; with a JSON body it gets `405` as before.
+- Pages no longer send a `Link` header to preload their styles and scripts; the same hints are part of the HTML.
+- Tables in new revisions leave out `colspan="1"` and `rowspan="1"`, which changes nothing about how they look.
+- The end-to-end tests can run on another port with `SERVITOR_E2E_PORT`.
+
 ## 0.4.0 - 2026-10-16
 
 ### Added

@@ -1,13 +1,13 @@
 import { error } from '@sveltejs/kit';
 import { z } from 'zod';
-import { requireActor } from '$lib/server/auth/actor';
-import { defaultLanguageCode } from '$lib/server/languages/languages';
-import { languageParam, postIdParam } from '$lib/server/posts/post-form';
-import { loadPostPreview } from '$lib/server/public/preview';
-import { findPublicLanguage } from '$lib/server/public/public-posts';
-import { postSeo } from '$lib/server/public/seo';
-import { getRuntime } from '$lib/server/runtime';
-import { loadSystemSettings } from '$lib/server/settings/system-settings';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { defaultLanguageCode } from '#lib/server/languages/languages.ts';
+import { languageParam, postIdParam } from '#lib/server/posts/post-form.ts';
+import { loadPostPreview } from '#lib/server/public/preview.ts';
+import { findPublicLanguage } from '#lib/server/public/public-posts.ts';
+import { postSeo } from '#lib/server/public/seo.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
+import { loadSystemSettings } from '#lib/server/settings/system-settings.ts';
 import type { PageServerLoad } from './$types';
 
 const revisionSchema = z.uuid().nullable();
@@ -21,14 +21,14 @@ export const load: PageServerLoad = ({ locals, params, url }) => {
 	const revision = revisionSchema.safeParse(url.searchParams.get('revision'));
 
 	if (!revision.success) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	const { db, env } = getRuntime();
 	const post = loadPostPreview(db, user, postId, languageCode, revision.data);
 
 	if (post === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	const siteName = loadSystemSettings(db).siteName;

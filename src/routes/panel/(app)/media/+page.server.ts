@@ -1,16 +1,16 @@
 import { fail } from '@sveltejs/kit';
-import { requireActor } from '$lib/server/auth/actor';
-import { readFormFields } from '$lib/server/http/form';
-import { defaultLanguageCode, listEnabledLanguages } from '$lib/server/languages/languages';
-import { readAltTexts, readMediaId, readPageNumber } from '$lib/server/media/media-form';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { readFormFields } from '#lib/server/http/form.ts';
+import { defaultLanguageCode, listEnabledLanguages } from '#lib/server/languages/languages.ts';
+import { readAltTexts, readMediaId, readPageNumber } from '#lib/server/media/media-form.ts';
 import {
 	deleteMedia,
 	listOwnMedia,
 	updateMediaAltTexts,
 	uploadMedia
-} from '$lib/server/media/media-library';
-import { requirePermission } from '$lib/server/permissions/permissions';
-import { getRuntime } from '$lib/server/runtime';
+} from '#lib/server/media/media-library.ts';
+import { requirePermission } from '#lib/server/permissions/permissions.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { Actions, PageServerLoad, RequestEvent } from './$types';
 
 function libraryUser(event: Pick<RequestEvent, 'locals'>) {

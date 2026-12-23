@@ -2,8 +2,8 @@
 	import Eye from '@lucide/svelte/icons/eye';
 	import EyeOff from '@lucide/svelte/icons/eye-off';
 	import { onMount } from 'svelte';
-	import * as InputGroup from '$lib/components/ui/input-group';
-	import { m } from '$lib/paraglide/messages';
+	import * as InputGroup from '#lib/components/ui/input-group/index.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { PasswordInputProps } from './password-input.interfaces';
 
 	let {

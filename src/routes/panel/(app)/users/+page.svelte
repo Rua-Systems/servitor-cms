@@ -1,16 +1,16 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
-	import CopyField from '$lib/components/copy-field.svelte';
-	import NativeSelect from '$lib/components/native-select.svelte';
-	import * as Alert from '$lib/components/ui/alert';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import { reauthenticationMessage } from '$lib/i18n/auth-messages';
-	import { roleLabel, userStatusLabel } from '$lib/i18n/labels';
-	import { m } from '$lib/paraglide/messages';
+	import CopyField from '#lib/components/copy-field.svelte';
+	import NativeSelect from '#lib/components/native-select.svelte';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { reauthenticationMessage } from '#lib/i18n/auth-messages.ts';
+	import { roleLabel, userStatusLabel } from '#lib/i18n/labels.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -74,7 +74,7 @@
 						<tr class="border-t">
 							<td class="py-2 pr-4">
 								<a
-									href={resolve(`/panel/users/${entry.id}`)}
+									href={resolve(`panel/users/${entry.id}`)}
 									class="font-medium underline-offset-4 hover:underline"
 								>
 									{entry.name}

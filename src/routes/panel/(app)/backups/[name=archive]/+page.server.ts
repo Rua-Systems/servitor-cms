@@ -1,15 +1,19 @@
 import { error, fail, redirect } from '@sveltejs/kit';
-import { PANEL_ROUTES } from '$lib/constants/routes';
+import { PANEL_ROUTES } from '#lib/constants/routes.ts';
 import { z } from 'zod';
-import { requireActor } from '$lib/server/auth/actor';
-import { createAuthRequest } from '$lib/server/auth/auth-request';
-import { optionalCodeField, passwordField } from '$lib/server/auth/form-fields';
-import { requireBackupAccess } from '$lib/server/backups/backup-access';
-import { deleteBackupArchive, findArchive, requestPanelRestore } from '$lib/server/backups/backups';
-import { readFormFields } from '$lib/server/http/form';
-import { scheduleRestart } from '$lib/server/operations/restart';
-import { getRuntime } from '$lib/server/runtime';
-import { m } from '$lib/paraglide/messages';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
+import { optionalCodeField, passwordField } from '#lib/server/auth/form-fields.ts';
+import { requireBackupAccess } from '#lib/server/backups/backup-access.ts';
+import {
+	deleteBackupArchive,
+	findArchive,
+	requestPanelRestore
+} from '#lib/server/backups/backups.ts';
+import { readFormFields } from '#lib/server/http/form.ts';
+import { scheduleRestart } from '#lib/server/operations/restart.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
+import { m } from '#lib/paraglide/messages.js';
 import type { Actions, PageServerLoad } from './$types';
 
 const DOWNLOAD_ERRORS = new Set([
@@ -46,7 +50,7 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 	const archive = await findArchive(getRuntime(), user, params.name);
 
 	if (archive === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return { archive, downloadError: knownDownloadError(url.searchParams.get('download_error')) };

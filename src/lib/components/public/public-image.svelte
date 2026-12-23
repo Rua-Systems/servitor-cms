@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { MEDIA_CONTENT_VARIANT } from '$lib/constants/media';
-	import { PUBLIC_IMAGE_SIZES } from '$lib/constants/public';
-	import { mediaSrcset, mediaUrl } from '$lib/content/media-urls';
-	import { cn } from '$lib/utils';
+	import { MEDIA_CONTENT_VARIANT } from '#lib/constants/media.ts';
+	import { PUBLIC_IMAGE_SIZES } from '#lib/constants/public.ts';
+	import { mediaSrcset, mediaUrl } from '#lib/content/media-urls.ts';
+	import { cn } from '#lib/utils.ts';
 	import type { PublicImageProps } from './public-image.interfaces';
 
 	let { image, loading = 'lazy', class: className }: PublicImageProps = $props();

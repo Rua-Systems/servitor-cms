@@ -1,13 +1,13 @@
 import { error } from '@sveltejs/kit';
 import { resolve } from '$app/paths';
-import { requireActor } from '$lib/server/auth/actor';
-import { listContentLanguages } from '$lib/server/languages/languages';
-import { can } from '$lib/server/permissions/permissions';
-import { languageParam, postIdParam } from '$lib/server/posts/post-form';
-import { postSubject } from '$lib/server/posts/posts';
-import { restoreAndReturn, revisionIdParam } from '$lib/server/posts/revision-actions';
-import { loadRevision } from '$lib/server/posts/revisions';
-import { getRuntime } from '$lib/server/runtime';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { listContentLanguages } from '#lib/server/languages/languages.ts';
+import { can } from '#lib/server/permissions/permissions.ts';
+import { languageParam, postIdParam } from '#lib/server/posts/post-form.ts';
+import { postSubject } from '#lib/server/posts/posts.ts';
+import { restoreAndReturn, revisionIdParam } from '#lib/server/posts/revision-actions.ts';
+import { loadRevision } from '#lib/server/posts/revisions.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ locals, params }) => {
@@ -19,7 +19,7 @@ export const load: PageServerLoad = ({ locals, params }) => {
 	const revision = loadRevision(runtime, user, postId, languageCode, revisionId);
 
 	if (revision === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	const { post, translation, ...details } = revision;
@@ -46,7 +46,7 @@ export const actions: Actions = {
 			postId,
 			languageCode,
 			revisionIdParam(params.revisionId),
-			resolve(`/panel/posts/${postId}/${languageCode}`)
+			resolve(`panel/posts/${postId}/${languageCode}`)
 		);
 	}
 };

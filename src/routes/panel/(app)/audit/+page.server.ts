@@ -1,12 +1,12 @@
 import { asc } from 'drizzle-orm';
 import { z } from 'zod';
-import { AUDIT_ACTIONS, AUDIT_ACTOR_TYPES } from '$lib/constants/audit';
-import { queryAuditLog } from '$lib/server/audit/audit-query';
-import type { AuditFilters } from '$lib/server/audit/audit-query.interfaces';
-import { requireActor } from '$lib/server/auth/actor';
-import { user } from '$lib/server/db/schema';
-import { requirePermission } from '$lib/server/permissions/permissions';
-import { getRuntime } from '$lib/server/runtime';
+import { AUDIT_ACTIONS, AUDIT_ACTOR_TYPES } from '#lib/constants/audit.ts';
+import { queryAuditLog } from '#lib/server/audit/audit-query.ts';
+import type { AuditFilters } from '#lib/server/audit/audit-query.interfaces.ts';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { user } from '#lib/server/db/schema.ts';
+import { requirePermission } from '#lib/server/permissions/permissions.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { PageServerLoad } from './$types';
 
 const DAY_MS = 24 * 60 * 60 * 1000;

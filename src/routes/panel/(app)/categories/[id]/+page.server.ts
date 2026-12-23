@@ -1,14 +1,14 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { z } from 'zod';
-import { PANEL_ROUTES } from '$lib/constants/routes';
-import { requireActor } from '$lib/server/auth/actor';
-import { createAuthRequest } from '$lib/server/auth/auth-request';
-import { deleteCategory, findCategory, updateCategory } from '$lib/server/categories/categories';
-import { readCategoryTranslations } from '$lib/server/categories/category-form';
-import { readFormFields } from '$lib/server/http/form';
-import { defaultLanguageCode, listContentLanguages } from '$lib/server/languages/languages';
-import { requirePermission } from '$lib/server/permissions/permissions';
-import { getRuntime } from '$lib/server/runtime';
+import { PANEL_ROUTES } from '#lib/constants/routes.ts';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
+import { deleteCategory, findCategory, updateCategory } from '#lib/server/categories/categories.ts';
+import { readCategoryTranslations } from '#lib/server/categories/category-form.ts';
+import { readFormFields } from '#lib/server/http/form.ts';
+import { defaultLanguageCode, listContentLanguages } from '#lib/server/languages/languages.ts';
+import { requirePermission } from '#lib/server/permissions/permissions.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { Actions, PageServerLoad, RequestEvent } from './$types';
 
 const categoryIdSchema = z.uuid();
@@ -25,7 +25,7 @@ function categoryId(event: Pick<RequestEvent, 'params'>): string {
 	const parsed = categoryIdSchema.safeParse(event.params.id);
 
 	if (!parsed.success) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return parsed.data;
@@ -38,7 +38,7 @@ export const load: PageServerLoad = (event) => {
 	const category = findCategory(db, categoryId(event));
 
 	if (category === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return {
@@ -65,7 +65,7 @@ export const actions: Actions = {
 		const result = updateCategory(runtime, createAuthRequest(event), user, id, translations);
 
 		if (result.status === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result.status === 'saved') {
@@ -88,7 +88,7 @@ export const actions: Actions = {
 		);
 
 		if (result === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result === 'in_use') {

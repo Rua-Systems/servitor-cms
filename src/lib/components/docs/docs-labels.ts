@@ -1,5 +1,5 @@
-import type { DocsSectionId } from '$lib/modules/interfaces/docs.interfaces';
-import { m } from '$lib/paraglide/messages';
+import type { DocsSectionId } from '#lib/modules/interfaces/docs.interfaces.ts';
+import { m } from '#lib/paraglide/messages.js';
 
 export function docsSectionLabel(id: DocsSectionId): string {
 	switch (id) {

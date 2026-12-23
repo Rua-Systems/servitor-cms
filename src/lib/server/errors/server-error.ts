@@ -1,9 +1,14 @@
 import type { Logger } from 'pino';
-import type { ServerErrorContext } from './server-error.interfaces';
+import type { ServerErrorContext, ServerErrorReport } from './server-error.interfaces';
 
-export function reportServerError(context: ServerErrorContext, logger: Logger): App.Error {
-	if (context.status < 500) {
-		return { message: context.message };
+const FIRST_SERVER_ERROR_STATUS = 500;
+
+export function reportServerError(
+	context: ServerErrorContext,
+	logger: Logger
+): ServerErrorReport | undefined {
+	if (context.expected || context.status < FIRST_SERVER_ERROR_STATUS) {
+		return undefined;
 	}
 
 	const correlationId = context.requestId || crypto.randomUUID();
@@ -19,5 +24,5 @@ export function reportServerError(context: ServerErrorContext, logger: Logger): 
 		'Unhandled server error'
 	);
 
-	return { message: context.message, correlationId };
+	return { correlationId };
 }

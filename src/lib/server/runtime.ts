@@ -1,6 +1,6 @@
 import type { Logger } from 'pino';
 import { getRequestEvent } from '$app/server';
-import { env as privateEnv } from '$env/dynamic/private';
+import * as privateEnv from '$app/env/private';
 import { onAuditEntry } from './audit/audit-log';
 import { createAuth } from './auth/auth';
 import type { AuthCookieJar } from './auth/cookie-plugin.interfaces';
@@ -165,7 +165,7 @@ function currentRequestCookies(): AuthCookieJar | undefined {
 
 function loadEnv(): Env {
 	try {
-		return readEnv(privateEnv);
+		return readEnv({ ...privateEnv });
 	} catch (error) {
 		if (error instanceof EnvValidationError) {
 			getLogger().fatal({ err: error }, 'Refusing to start with an invalid environment');

@@ -1,16 +1,16 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { z } from 'zod';
 import { resolve } from '$app/paths';
-import { createAuthRequest } from '$lib/server/auth/auth-request';
-import { requireActor } from '$lib/server/auth/actor';
-import { formCardValues, readRawCardValues } from '$lib/server/cards/card-values';
-import { findCardDetails, updateCardSettings } from '$lib/server/cards/cards';
-import { MAX_CARD_GALLERY_IMAGES } from '$lib/constants/cards';
-import { listCategories } from '$lib/server/categories/categories';
-import { formFields, formList, readFormFields } from '$lib/server/http/form';
-import { defaultLanguageCode, listContentLanguages } from '$lib/server/languages/languages';
-import { findMedia } from '$lib/server/media/media-library';
-import { can, requirePermission } from '$lib/server/permissions/permissions';
+import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { formCardValues, readRawCardValues } from '#lib/server/cards/card-values.ts';
+import { findCardDetails, updateCardSettings } from '#lib/server/cards/cards.ts';
+import { MAX_CARD_GALLERY_IMAGES } from '#lib/constants/cards.ts';
+import { listCategories } from '#lib/server/categories/categories.ts';
+import { formFields, formList, readFormFields } from '#lib/server/http/form.ts';
+import { defaultLanguageCode, listContentLanguages } from '#lib/server/languages/languages.ts';
+import { findMedia } from '#lib/server/media/media-library.ts';
+import { can, requirePermission } from '#lib/server/permissions/permissions.ts';
 import {
 	languageParam,
 	postIdParam,
@@ -18,7 +18,7 @@ import {
 	readLanguageCode,
 	readPostSettings,
 	readScheduledAt
-} from '$lib/server/posts/post-form';
+} from '#lib/server/posts/post-form.ts';
 import {
 	addTranslation,
 	deletePost,
@@ -29,15 +29,18 @@ import {
 	postSubject,
 	summarizeTranslations,
 	updatePostSettings
-} from '$lib/server/posts/posts';
-import type { DraftSaveMode } from '$lib/server/posts/posts.interfaces';
-import { loadTranslationEditor, saveTranslationDraft } from '$lib/server/posts/translation-drafts';
-import { getRuntime } from '$lib/server/runtime';
+} from '#lib/server/posts/posts.ts';
+import type { DraftSaveMode } from '#lib/server/posts/posts.interfaces.ts';
+import {
+	loadTranslationEditor,
+	saveTranslationDraft
+} from '#lib/server/posts/translation-drafts.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import {
 	publishFromEditor,
 	translationWorkflowView,
 	unpublishTranslation
-} from '$lib/server/workflow/workflow';
+} from '#lib/server/workflow/workflow.ts';
 import type { Actions, PageServerLoad, RequestEvent } from './$types';
 
 function editablePost(event: Pick<RequestEvent, 'locals' | 'params'>) {
@@ -47,7 +50,7 @@ function editablePost(event: Pick<RequestEvent, 'locals' | 'params'>) {
 	const post = findPost(getRuntime().db, postId);
 
 	if (post === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return { user, post, postId, languageCode };
@@ -80,7 +83,7 @@ async function saveDraft(event: RequestEvent, mode: DraftSaveMode) {
 	const result = saveTranslationDraft(getRuntime(), user, postId, languageCode, input, mode);
 
 	if (result.status === 'not_found') {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	if (result.status === 'conflict') {
@@ -108,7 +111,7 @@ export const load: PageServerLoad = (event) => {
 	const runtime = getRuntime();
 
 	if (!can(user, 'post.edit', postSubject(post)) && can(user, 'post.view', postSubject(post))) {
-		redirect(303, resolve(`/panel/posts/${postId}`));
+		redirect(303, resolve(`panel/posts/${postId}`));
 	}
 
 	requirePermission(user, 'post.edit', postSubject(post));
@@ -116,7 +119,7 @@ export const load: PageServerLoad = (event) => {
 	const translation = findTranslation(runtime.db, postId, languageCode);
 
 	if (translation === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	const editor = loadTranslationEditor(runtime, user, translation);
@@ -181,7 +184,7 @@ export const actions: Actions = {
 		);
 
 		if (result.status === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result.status === 'conflict') {
@@ -205,7 +208,7 @@ export const actions: Actions = {
 		);
 
 		if (result === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result !== 'unpublished') {
@@ -225,7 +228,7 @@ export const actions: Actions = {
 		const result = updatePostSettings(getRuntime(), user, postId, input);
 
 		if (result === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result !== 'saved') {
@@ -251,7 +254,7 @@ export const actions: Actions = {
 		});
 
 		if (result.status === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result.status === 'invalid_card_value') {
@@ -275,27 +278,27 @@ export const actions: Actions = {
 		const result = addTranslation(getRuntime(), user, postId, languageCode);
 
 		if (result.status === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result.status !== 'added') {
 			return fail(400, { error: result.status });
 		}
 
-		redirect(303, resolve(`/panel/posts/${postId}/${result.languageCode}`));
+		redirect(303, resolve(`panel/posts/${postId}/${result.languageCode}`));
 	},
 	delete: (event) => {
 		const { user, post, postId } = editablePost(event);
 		const result = deletePost(getRuntime(), createAuthRequest(event), user, postId);
 
 		if (result === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (post.cardTypeId !== null) {
-			redirect(303, resolve('/panel/cards'));
+			redirect(303, resolve('panel/cards'));
 		}
 
-		redirect(303, resolve('/panel/posts'));
+		redirect(303, resolve('panel/posts'));
 	}
 };

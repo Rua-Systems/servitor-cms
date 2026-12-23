@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import { WEBHOOK_EVENTS, WEBHOOK_URL_MAX_LENGTH } from '$lib/constants/webhooks';
-	import { webhookEventDescription } from '$lib/i18n/webhook-messages';
-	import { m } from '$lib/paraglide/messages';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { WEBHOOK_EVENTS, WEBHOOK_URL_MAX_LENGTH } from '#lib/constants/webhooks.ts';
+	import { webhookEventDescription } from '#lib/i18n/webhook-messages.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { WebhookFieldsProps } from './webhook-fields.interfaces';
 
 	let {

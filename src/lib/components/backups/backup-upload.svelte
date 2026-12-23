@@ -1,14 +1,14 @@
 <script lang="ts">
 	import Upload from '@lucide/svelte/icons/upload';
 	import { resolve } from '$app/paths';
-	import PasswordInput from '$lib/components/password-input.svelte';
-	import * as Alert from '$lib/components/ui/alert';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import { uploadErrorMessage } from '$lib/i18n/backup-messages';
-	import { m } from '$lib/paraglide/messages';
-	import { getLocale } from '$lib/paraglide/runtime';
+	import PasswordInput from '#lib/components/password-input.svelte';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { uploadErrorMessage } from '#lib/i18n/backup-messages.ts';
+	import { m } from '#lib/paraglide/messages.js';
+	import { getLocale } from '#lib/paraglide/runtime.js';
 	import type {
 		BackupUploadProps,
 		PendingUpload,
@@ -67,7 +67,7 @@
 
 	async function send(file: File): Promise<UploadAnswer> {
 		const started = await readAnswer(
-			await fetch(resolve('/panel/backups/uploads'), {
+			await fetch(resolve('panel/backups/uploads'), {
 				method: 'POST',
 				headers: { 'content-type': 'application/json' },
 				body: JSON.stringify({ size: file.size })
@@ -80,7 +80,7 @@
 
 		for (let offset = 0; offset < file.size; offset += chunkBytes) {
 			const response = await fetch(
-				`${resolve(`/panel/backups/uploads/${started.id}`)}?offset=${offset}`,
+				`${resolve(`panel/backups/uploads/${started.id}`)}?offset=${offset}`,
 				{
 					method: 'PUT',
 					headers: { 'content-type': 'application/octet-stream' },
@@ -103,7 +103,7 @@
 
 		try {
 			return await readAnswer(
-				await fetch(resolve(`/panel/backups/uploads/${id}/complete`), {
+				await fetch(resolve(`panel/backups/uploads/${id}/complete`), {
 					method: 'POST',
 					headers: { 'content-type': 'application/json' },
 					body: JSON.stringify({ passphrase })

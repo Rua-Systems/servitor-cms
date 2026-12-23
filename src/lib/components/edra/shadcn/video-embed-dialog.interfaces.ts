@@ -1,4 +1,4 @@
-import type { VideoEmbedReference } from '$lib/modules/interfaces/content.interfaces';
+import type { VideoEmbedReference } from '#lib/modules/interfaces/content.interfaces.ts';
 
 export interface VideoEmbedDialogProps {
 	open: boolean;

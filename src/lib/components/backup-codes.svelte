@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { m } from '$lib/paraglide/messages';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { BackupCodesProps } from './backup-codes.interfaces';
 
 	let { codes }: BackupCodesProps = $props();

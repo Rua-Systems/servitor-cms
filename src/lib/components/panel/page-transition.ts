@@ -1,4 +1,4 @@
-import type { OnNavigate } from '@sveltejs/kit';
+import type { OnNavigate } from '$app/navigation';
 import { prefersReducedMotion } from 'svelte/motion';
 
 const TRANSITION_TIMEOUT_MS = 600;

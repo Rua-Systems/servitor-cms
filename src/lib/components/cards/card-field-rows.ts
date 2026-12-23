@@ -1,5 +1,5 @@
-import { DEFAULT_CARD_CURRENCY, TRANSLATABLE_CARD_FIELD_KINDS } from '$lib/constants/cards';
-import type { CardFieldDefinition } from '$lib/modules/interfaces/cards.interfaces';
+import { DEFAULT_CARD_CURRENCY, TRANSLATABLE_CARD_FIELD_KINDS } from '#lib/constants/cards.ts';
+import type { CardFieldDefinition } from '#lib/modules/interfaces/cards.interfaces.ts';
 import type { CardFieldRow } from './card-field-builder.interfaces';
 
 const MAX_KEY_LENGTH = 40;

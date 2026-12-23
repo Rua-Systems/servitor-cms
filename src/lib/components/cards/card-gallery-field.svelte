@@ -4,14 +4,14 @@
 	import ImagePlus from '@lucide/svelte/icons/image-plus';
 	import X from '@lucide/svelte/icons/x';
 	import { untrack } from 'svelte';
-	import type { MediaPreview } from '$lib/components/media/media-field.interfaces';
-	import MediaPickerDialog from '$lib/components/media/media-picker-dialog.svelte';
-	import { Button } from '$lib/components/ui/button';
-	import { MAX_CARD_GALLERY_IMAGES } from '$lib/constants/cards';
-	import { MEDIA_THUMBNAIL_VARIANT } from '$lib/constants/media';
-	import { mediaUrl } from '$lib/content/media-urls';
-	import type { MediaPickerItem } from '$lib/modules/interfaces/media.interfaces';
-	import { m } from '$lib/paraglide/messages';
+	import type { MediaPreview } from '#lib/components/media/media-field.interfaces.ts';
+	import MediaPickerDialog from '#lib/components/media/media-picker-dialog.svelte';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { MAX_CARD_GALLERY_IMAGES } from '#lib/constants/cards.ts';
+	import { MEDIA_THUMBNAIL_VARIANT } from '#lib/constants/media.ts';
+	import { mediaUrl } from '#lib/content/media-urls.ts';
+	import type { MediaPickerItem } from '#lib/modules/interfaces/media.interfaces.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { CardGalleryFieldProps } from './card-gallery-field.interfaces';
 
 	let { items, languageCode, name, disabled = false }: CardGalleryFieldProps = $props();

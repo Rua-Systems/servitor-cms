@@ -1,18 +1,18 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { z } from 'zod';
 import { resolve } from '$app/paths';
-import { requireActor } from '$lib/server/auth/actor';
-import { createAuthRequest } from '$lib/server/auth/auth-request';
-import { requirePermission } from '$lib/server/permissions/permissions';
-import { getRuntime } from '$lib/server/runtime';
-import { readConfirmation, readWebhookInput } from '$lib/server/webhooks/webhook-form';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
+import { requirePermission } from '#lib/server/permissions/permissions.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
+import { readConfirmation, readWebhookInput } from '#lib/server/webhooks/webhook-form.ts';
 import {
 	deleteWebhook,
 	findWebhook,
 	listWebhookDeliveries,
 	rotateWebhookSecret,
 	updateWebhook
-} from '$lib/server/webhooks/webhooks';
+} from '#lib/server/webhooks/webhooks.ts';
 import type { Actions, PageServerLoad, RequestEvent } from './$types';
 
 const idSchema = z.uuid();
@@ -21,7 +21,7 @@ function webhookId(value: string): string {
 	const parsed = idSchema.safeParse(value);
 
 	if (!parsed.success) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return parsed.data;
@@ -42,7 +42,7 @@ export const load: PageServerLoad = (event) => {
 	const webhook = findWebhook(db, id);
 
 	if (webhook === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return {
@@ -70,7 +70,7 @@ export const actions: Actions = {
 		);
 
 		if (result === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result !== 'updated') {
@@ -96,7 +96,7 @@ export const actions: Actions = {
 		);
 
 		if (result.status === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
 		if (result.status !== 'rotated') {
@@ -115,9 +115,9 @@ export const actions: Actions = {
 		);
 
 		if (result === 'not_found') {
-			error(404, { message: 'Not found' });
+			error(404, 'Not found');
 		}
 
-		redirect(303, resolve('/panel/webhooks'));
+		redirect(303, resolve('panel/webhooks'));
 	}
 };

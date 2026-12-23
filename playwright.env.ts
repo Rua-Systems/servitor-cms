@@ -1,6 +1,10 @@
-export const E2E_ORIGIN = 'http://127.0.0.1:4173';
+const DEFAULT_E2E_PORT = '4173';
 
-export const E2E_PORT = '4173';
+export const E2E_PORT_VARIABLE = 'SERVITOR_E2E_PORT';
+
+export const E2E_PORT = process.env[E2E_PORT_VARIABLE] ?? DEFAULT_E2E_PORT;
+
+export const E2E_ORIGIN = `http://127.0.0.1:${E2E_PORT}`;
 
 export const E2E_DATA_DIR_VARIABLE = 'SERVITOR_E2E_DATA_DIR';
 

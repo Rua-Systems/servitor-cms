@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
-	import ContentHtml from '$lib/components/content/content-html.svelte';
-	import { m } from '$lib/paraglide/messages';
-	import { getLocale } from '$lib/paraglide/runtime';
-	import { cn } from '$lib/utils';
+	import ContentHtml from '#lib/components/content/content-html.svelte';
+	import { m } from '#lib/paraglide/messages.js';
+	import { getLocale } from '#lib/paraglide/runtime.js';
+	import { cn } from '#lib/utils.ts';
 	import type { DocsArticleProps } from './docs-article.interfaces';
+	import { docsPageHref } from './docs-paths';
 
 	let { view }: DocsArticleProps = $props();
 
@@ -30,7 +30,7 @@
 			>
 				{#if view.previous !== null}
 					<a
-						href={resolve(view.previous.path)}
+						href={docsPageHref(view.previous.slug)}
 						rel="prev"
 						class="grid gap-1 rounded-2xl border p-4 hover:bg-accent"
 					>
@@ -40,7 +40,7 @@
 				{/if}
 				{#if view.next !== null}
 					<a
-						href={resolve(view.next.path)}
+						href={docsPageHref(view.next.slug)}
 						rel="next"
 						class="grid gap-1 rounded-2xl border p-4 text-end hover:bg-accent sm:col-start-2"
 					>

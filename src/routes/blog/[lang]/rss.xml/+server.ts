@@ -1,9 +1,9 @@
-import { m } from '$lib/paraglide/messages';
-import { absoluteUrl, blogFeedPath, blogIndexPath, blogPostPath } from '$lib/public/paths';
-import { buildRssFeed, RSS_CONTENT_TYPE } from '$lib/server/public/feeds';
-import { listFeedItems } from '$lib/server/public/public-posts';
-import { publicLanguageParam, requirePublicSite } from '$lib/server/public/public-site';
-import { getRuntime } from '$lib/server/runtime';
+import { m } from '#lib/paraglide/messages.js';
+import { absoluteUrl, blogFeedPath, blogIndexPath, blogPostPath } from '#lib/public/paths.ts';
+import { buildRssFeed, RSS_CONTENT_TYPE } from '#lib/server/public/feeds.ts';
+import { listFeedItems } from '#lib/server/public/public-posts.ts';
+import { publicLanguageParam, requirePublicSite } from '#lib/server/public/public-site.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = ({ params }) => {

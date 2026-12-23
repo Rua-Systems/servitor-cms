@@ -20,7 +20,8 @@ function memoryCookies() {
 		delete: (name: string) => {
 			values.delete(name);
 		},
-		serialize: () => ''
+		serialize: () => '',
+		parse: (header: string) => ({ name: header, value: '' })
 	} satisfies Cookies;
 
 	return { cookies, values, options };

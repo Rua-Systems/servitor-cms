@@ -1,8 +1,8 @@
 import type { Extensions } from '@tiptap/core';
 import type { Node as ProseMirrorNode } from '@tiptap/pm/model';
 import { Placeholder } from '@tiptap/extensions';
-import { contentExtensions } from '$lib/content/content-extensions';
-import { m } from '$lib/paraglide/messages';
+import { contentExtensions } from '#lib/content/content-extensions.ts';
+import { m } from '#lib/paraglide/messages.js';
 import { slashCommandGroups } from '../commands';
 import type { EdraActions } from '../commands.interfaces';
 import CodeBlockView from '../shadcn/code-block-view.svelte';

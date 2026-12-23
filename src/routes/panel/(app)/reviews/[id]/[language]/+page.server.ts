@@ -1,15 +1,15 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { z } from 'zod';
 import { resolve } from '$app/paths';
-import { createAuthRequest } from '$lib/server/auth/auth-request';
-import { requireActor } from '$lib/server/auth/actor';
-import { readFormFields } from '$lib/server/http/form';
-import { listContentLanguages } from '$lib/server/languages/languages';
-import { languageParam, postIdParam } from '$lib/server/posts/post-form';
-import { getRuntime } from '$lib/server/runtime';
-import { loadReview } from '$lib/server/workflow/reviews';
-import { MAX_REVIEW_NOTE_LENGTH, reviewSubmission } from '$lib/server/workflow/workflow';
-import type { ReviewDecision } from '$lib/server/workflow/workflow.interfaces';
+import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { readFormFields } from '#lib/server/http/form.ts';
+import { listContentLanguages } from '#lib/server/languages/languages.ts';
+import { languageParam, postIdParam } from '#lib/server/posts/post-form.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
+import { loadReview } from '#lib/server/workflow/reviews.ts';
+import { MAX_REVIEW_NOTE_LENGTH, reviewSubmission } from '#lib/server/workflow/workflow.ts';
+import type { ReviewDecision } from '#lib/server/workflow/workflow.interfaces.ts';
 import type { Actions, PageServerLoad, RequestEvent } from './$types';
 
 const decisionSchema = z.object({
@@ -25,7 +25,7 @@ export const load: PageServerLoad = ({ locals, params }) => {
 	const review = loadReview(runtime, user, postId, languageCode);
 
 	if (review === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return { review, languages: listContentLanguages(runtime.db) };
@@ -53,14 +53,14 @@ async function decide(event: RequestEvent, decision: ReviewDecision) {
 	);
 
 	if (result === 'not_found') {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	if (result !== 'approved' && result !== 'rejected') {
 		return fail(400, { error: result });
 	}
 
-	redirect(303, `${resolve('/panel/reviews')}?decided=${result}`);
+	redirect(303, `${resolve('panel/reviews')}?decided=${result}`);
 }
 
 export const actions: Actions = {

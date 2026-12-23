@@ -1,4 +1,4 @@
-import { UI_LOCALES, type UiLocale } from '$lib/constants/preferences';
+import { UI_LOCALES, type UiLocale } from '#lib/constants/preferences.ts';
 import type { LanguageRange } from './locale-negotiation.interfaces';
 
 const SIMPLIFIED_CHINESE_TAGS = new Set(['zh', 'zh-cn', 'zh-sg', 'zh-my', 'zh-hans']);

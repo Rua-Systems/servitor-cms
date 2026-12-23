@@ -13,9 +13,10 @@ import {
 	writeFile
 } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
+import { pipeline } from 'node:stream';
 import { createGunzip } from 'node:zlib';
 import Database from 'better-sqlite3';
-import { create, extract, list, Parser, type ReadEntry } from 'tar';
+import { create, entries, extract, list } from 'tar';
 import { version } from '../../../../package.json';
 import type { Env } from '../config/env';
 import { MIGRATIONS_FOLDER, type AppDatabase } from '../db';
@@ -234,7 +235,7 @@ async function archiveProblem(
 
 	await list({
 		file: archive,
-		onReadEntry: (entry) => {
+		onEntry: (entry) => {
 			const problem = entryProblem(entry.path, entry.type);
 
 			if (problem !== null) {
@@ -348,41 +349,27 @@ function databaseProblem(path: string): string | null {
 }
 
 export async function readArchiveManifest(archive: string): Promise<BackupManifest | null> {
-	return new Promise((resolveManifest) => {
-		const source = createReadStream(archive);
-		const gunzip = createGunzip();
-		const parser = new Parser();
-		let settled = false;
+	const source = createReadStream(archive);
+	const gunzip = createGunzip();
 
-		const finish = (manifest: BackupManifest | null) => {
-			if (settled) {
-				return;
-			}
+	pipeline(source, gunzip, () => undefined);
 
-			settled = true;
-			resolveManifest(manifest);
-			source.destroy();
-			gunzip.destroy();
-		};
-
-		parser.on('entry', (entry: ReadEntry) => {
+	try {
+		for await (const entry of entries(gunzip)) {
 			if (entry.path !== MANIFEST_ENTRY || entry.size > MAX_MANIFEST_BYTES) {
-				finish(null);
-
-				return;
+				return null;
 			}
 
-			const chunks: Buffer[] = [];
+			return parseManifest(Buffer.from(await entry.bytes()).toString('utf8'));
+		}
 
-			entry.on('data', (chunk: Buffer) => chunks.push(chunk));
-			entry.on('end', () => finish(parseManifest(Buffer.concat(chunks).toString('utf8'))));
-		});
-		parser.on('end', () => finish(null));
-		source.on('error', () => finish(null));
-		gunzip.on('error', () => finish(null));
-		parser.on('error', () => finish(null));
-		source.pipe(gunzip).pipe(parser);
-	});
+		return null;
+	} catch {
+		return null;
+	} finally {
+		source.destroy();
+		gunzip.destroy();
+	}
 }
 
 export async function checkArchive(

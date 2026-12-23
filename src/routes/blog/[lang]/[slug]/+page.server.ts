@@ -1,9 +1,13 @@
 import { error } from '@sveltejs/kit';
-import { defaultLanguageCode } from '$lib/server/languages/languages';
-import { findPublicPost } from '$lib/server/public/public-posts';
-import { publicLanguageParam, requirePublicSite, slugParam } from '$lib/server/public/public-site';
-import { postSeo } from '$lib/server/public/seo';
-import { getRuntime } from '$lib/server/runtime';
+import { defaultLanguageCode } from '#lib/server/languages/languages.ts';
+import { findPublicPost } from '#lib/server/public/public-posts.ts';
+import {
+	publicLanguageParam,
+	requirePublicSite,
+	slugParam
+} from '#lib/server/public/public-site.ts';
+import { postSeo } from '#lib/server/public/seo.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ params }) => {
@@ -13,7 +17,7 @@ export const load: PageServerLoad = ({ params }) => {
 	const post = findPublicPost(db, language.code, slugParam(params.slug));
 
 	if (post === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return {

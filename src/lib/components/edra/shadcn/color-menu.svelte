@@ -1,10 +1,10 @@
 <script lang="ts">
 	import Baseline from '@lucide/svelte/icons/baseline';
 	import Check from '@lucide/svelte/icons/check';
-	import { buttonVariants } from '$lib/components/ui/button';
-	import * as DropdownMenu from '$lib/components/ui/dropdown-menu';
-	import { m } from '$lib/paraglide/messages';
-	import { cn } from '$lib/utils';
+	import { buttonVariants } from '#lib/components/ui/button/index.ts';
+	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.ts';
+	import { m } from '#lib/paraglide/messages.js';
+	import { cn } from '#lib/utils.ts';
 	import { highlightColor, quickColors } from '../colors';
 	import type { ColorSelection } from '../colors.interfaces';
 	import { getEditor, useEditorState } from '../tiptap';

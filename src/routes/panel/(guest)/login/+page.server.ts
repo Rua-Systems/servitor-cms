@@ -1,11 +1,11 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { z } from 'zod';
-import { PANEL_ROUTES } from '$lib/constants/routes';
-import { createAuthRequest } from '$lib/server/auth/auth-request';
-import { emailField, passwordField } from '$lib/server/auth/form-fields';
-import { signInWithPassword } from '$lib/server/auth/sign-in';
-import { readFormFields } from '$lib/server/http/form';
-import { getRuntime } from '$lib/server/runtime';
+import { PANEL_ROUTES } from '#lib/constants/routes.ts';
+import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
+import { emailField, passwordField } from '#lib/server/auth/form-fields.ts';
+import { signInWithPassword } from '#lib/server/auth/sign-in.ts';
+import { readFormFields } from '#lib/server/http/form.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const signInSchema = z.object({

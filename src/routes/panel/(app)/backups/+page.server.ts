@@ -1,17 +1,17 @@
 import { fail } from '@sveltejs/kit';
 import { z } from 'zod';
-import { requireActor } from '$lib/server/auth/actor';
-import { createAuthRequest } from '$lib/server/auth/auth-request';
-import { optionalCodeField, passwordField } from '$lib/server/auth/form-fields';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
+import { optionalCodeField, passwordField } from '#lib/server/auth/form-fields.ts';
 import {
 	BACKUP_HOUR_RANGE,
 	BACKUP_RETENTION_RANGE,
 	updateBackupSchedule
-} from '$lib/server/backups/backup-schedule';
-import { UPLOAD_CHUNK_BYTES } from '$lib/server/backups/backup-uploads';
-import { backupsOverview, startManualBackup } from '$lib/server/backups/backups';
-import { readFormFields } from '$lib/server/http/form';
-import { getRuntime } from '$lib/server/runtime';
+} from '#lib/server/backups/backup-schedule.ts';
+import { UPLOAD_CHUNK_BYTES } from '#lib/server/backups/backup-uploads.ts';
+import { backupsOverview, startManualBackup } from '#lib/server/backups/backups.ts';
+import { readFormFields } from '#lib/server/http/form.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const scheduleSchema = z.object({

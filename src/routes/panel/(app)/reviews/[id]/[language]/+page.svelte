@@ -1,15 +1,15 @@
 <script lang="ts">
 	import Eye from '@lucide/svelte/icons/eye';
 	import { resolve } from '$app/paths';
-	import ContentHtml from '$lib/components/content/content-html.svelte';
-	import FormattedDate from '$lib/components/formatted-date.svelte';
-	import * as Alert from '$lib/components/ui/alert';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card';
-	import { Label } from '$lib/components/ui/label';
-	import { Textarea } from '$lib/components/ui/textarea';
-	import { languageLabel, postTitle, reviewErrorMessage } from '$lib/i18n/post-messages';
-	import { m } from '$lib/paraglide/messages';
+	import ContentHtml from '#lib/components/content/content-html.svelte';
+	import FormattedDate from '#lib/components/formatted-date.svelte';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { Textarea } from '#lib/components/ui/textarea/index.ts';
+	import { languageLabel, postTitle, reviewErrorMessage } from '#lib/i18n/post-messages.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { PageProps } from './$types';
 
 	const MAX_NOTE_LENGTH = 1000;
@@ -32,7 +32,7 @@
 <section class="grid gap-6">
 	<div class="grid gap-2">
 		<a
-			href={resolve('/panel/reviews')}
+			href={resolve('panel/reviews')}
 			class="text-sm text-muted-foreground underline-offset-4 hover:underline"
 		>
 			{m.reviews_back()}
@@ -53,7 +53,7 @@
 			<Button
 				variant="outline"
 				href={resolve(
-					`/panel/preview/${review.postId}/${review.languageCode}?revision=${review.pending.id}`
+					`panel/preview/${review.postId}/${review.languageCode}?revision=${review.pending.id}`
 				)}
 			>
 				<Eye />
@@ -83,9 +83,9 @@
 			{#if review.live !== null}
 				<Card.Root>
 					<Card.Header>
-						<Card.Title
-							><h2 class="font-semibold">{m.reviews_live_version()}</h2></Card.Title
-						>
+						<Card.Title>
+							<h2 class="font-semibold">{m.reviews_live_version()}</h2>
+						</Card.Title>
 						<Card.Description>{postTitle(review.live.title)}</Card.Description>
 					</Card.Header>
 					<Card.Content>
@@ -153,8 +153,9 @@
 						/>
 						<p class="text-xs text-muted-foreground">{m.reviews_note_hint()}</p>
 						<div>
-							<Button type="submit" variant="destructive">{m.reviews_reject()}</Button
-							>
+							<Button type="submit" variant="destructive">
+								{m.reviews_reject()}
+							</Button>
 						</div>
 					</form>
 				</Card.Content>

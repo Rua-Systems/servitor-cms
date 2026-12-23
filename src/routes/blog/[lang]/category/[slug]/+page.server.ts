@@ -1,15 +1,15 @@
 import { error } from '@sveltejs/kit';
-import { m } from '$lib/paraglide/messages';
-import { blogCategoryPath } from '$lib/public/paths';
-import { termListing } from '$lib/server/public/listing-page';
-import { findPublicCategory } from '$lib/server/public/public-posts';
+import { m } from '#lib/paraglide/messages.js';
+import { blogCategoryPath } from '#lib/public/paths.ts';
+import { termListing } from '#lib/server/public/listing-page.ts';
+import { findPublicCategory } from '#lib/server/public/public-posts.ts';
 import {
 	pageParam,
 	publicLanguageParam,
 	requirePublicSite,
 	slugParam
-} from '$lib/server/public/public-site';
-import { getRuntime } from '$lib/server/runtime';
+} from '#lib/server/public/public-site.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ params, url }) => {
@@ -19,7 +19,7 @@ export const load: PageServerLoad = ({ params, url }) => {
 	const category = findPublicCategory(runtime.db, language.code, slugParam(params.slug));
 
 	if (category === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	return termListing(

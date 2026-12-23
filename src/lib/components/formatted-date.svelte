@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { getLocale } from '$lib/paraglide/runtime';
+	import { getLocale } from '#lib/paraglide/runtime.js';
 	import type { FormattedDateProps } from './formatted-date.interfaces';
 
 	let { value }: FormattedDateProps = $props();

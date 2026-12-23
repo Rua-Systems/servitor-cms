@@ -4,40 +4,39 @@
 	import History from '@lucide/svelte/icons/history';
 	import Save from '@lucide/svelte/icons/save';
 	import Send from '@lucide/svelte/icons/send';
-	import type { ActionResult, SubmitFunction } from '@sveltejs/kit';
 	import { onMount, tick, untrack } from 'svelte';
-	import { deserialize, enhance } from '$app/forms';
+	import { deserialize, enhance, type ActionResult, type SubmitFunction } from '$app/forms';
 	import { beforeNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import CardGalleryField from '$lib/components/cards/card-gallery-field.svelte';
-	import CardValueInput from '$lib/components/cards/card-value-input.svelte';
-	import EdraEditor from '$lib/components/edra/shadcn/edra-editor.svelte';
-	import FormattedDate from '$lib/components/formatted-date.svelte';
-	import MediaField from '$lib/components/media/media-field.svelte';
-	import type { MediaPreview } from '$lib/components/media/media-field.interfaces';
-	import NativeSelect from '$lib/components/native-select.svelte';
-	import TranslationStatusBadge from '$lib/components/posts/translation-status-badge.svelte';
-	import * as Alert from '$lib/components/ui/alert';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card';
-	import * as Dialog from '$lib/components/ui/dialog';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import { Separator } from '$lib/components/ui/separator';
-	import * as Tabs from '$lib/components/ui/tabs';
-	import { Textarea } from '$lib/components/ui/textarea';
+	import CardGalleryField from '#lib/components/cards/card-gallery-field.svelte';
+	import CardValueInput from '#lib/components/cards/card-value-input.svelte';
+	import EdraEditor from '#lib/components/edra/shadcn/edra-editor.svelte';
+	import FormattedDate from '#lib/components/formatted-date.svelte';
+	import MediaField from '#lib/components/media/media-field.svelte';
+	import type { MediaPreview } from '#lib/components/media/media-field.interfaces.ts';
+	import NativeSelect from '#lib/components/native-select.svelte';
+	import TranslationStatusBadge from '#lib/components/posts/translation-status-badge.svelte';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import * as Dialog from '#lib/components/ui/dialog/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { Separator } from '#lib/components/ui/separator/index.ts';
+	import * as Tabs from '#lib/components/ui/tabs/index.ts';
+	import { Textarea } from '#lib/components/ui/textarea/index.ts';
 	import {
 		META_DESCRIPTION_MAX_LENGTH,
 		META_TITLE_MAX_LENGTH,
 		POST_EXCERPT_MAX_LENGTH,
 		POST_TITLE_MAX_LENGTH,
 		TAG_INPUT_MAX_LENGTH
-	} from '$lib/constants/content';
-	import { hasDocumentContent } from '$lib/content/document-content';
-	import { languageLabel, postErrorMessage, postTitle } from '$lib/i18n/post-messages';
-	import { m } from '$lib/paraglide/messages';
-	import { cn } from '$lib/utils';
+	} from '#lib/constants/content.ts';
+	import { hasDocumentContent } from '#lib/content/document-content.ts';
+	import { languageLabel, postErrorMessage, postTitle } from '#lib/i18n/post-messages.ts';
+	import { m } from '#lib/paraglide/messages.js';
+	import { cn } from '#lib/utils.ts';
 	import { errorCodeOf, publishOutcomeOf, savedDraftOf, workflowNoticeOf } from './draft-results';
 	import { publishIssues, tabHasIssues } from './publish-readiness';
 	import type { PublishIssue, SettingsTab } from './publish-readiness.interfaces';
@@ -153,7 +152,7 @@
 		return { fields: cardFields, shared: data.card.values, translated: cardValues };
 	});
 	const restored = $derived(page.url.searchParams.has('restored'));
-	const editorPath = resolve(`/panel/posts/${postId}/${languageCode}`);
+	const editorPath = resolve(`panel/posts/${postId}/${languageCode}`);
 	const workflow = $derived(data.workflow);
 	const workflowNotice = $derived(
 		workflowMessage(workflowNoticeOf(page.url.searchParams.get('workflow')))
@@ -572,11 +571,13 @@
 
 	const keepSettingsState: SubmitFunction = () => {
 		return async ({ update }) => {
-			await update({ reset: false, invalidateAll: false });
+			await update({ reset: false, refreshAll: false });
 		};
 	};
 
 	beforeNavigate((navigation) => {
+		if (navigation.shallow && navigation.type === 'goto') return;
+
 		if (!hasUnsavedChanges() || conflict) {
 			return;
 		}
@@ -614,14 +615,14 @@
 	<div class="grid gap-3">
 		{#if data.card !== null}
 			<a
-				href={resolve('/panel/cards')}
+				href={resolve('panel/cards')}
 				class="text-sm text-muted-foreground underline-offset-4 hover:underline"
 			>
 				{m.cards_back()}
 			</a>
 		{:else}
 			<a
-				href={resolve('/panel/posts')}
+				href={resolve('panel/posts')}
 				class="text-sm text-muted-foreground underline-offset-4 hover:underline"
 			>
 				{m.posts_back()}
@@ -635,18 +636,17 @@
 				</span>
 				<Button
 					variant="outline"
-					href={resolve(`/panel/posts/${postId}/${languageCode}/revisions`)}
+					href={resolve(`panel/posts/${postId}/${languageCode}/revisions`)}
 				>
 					<History />
 					{m.revisions_title()}
 				</Button>
-				<Button
-					variant="outline"
-					href={resolve(`/panel/preview/${postId}/${languageCode}`)}
-				>
+
+				<Button variant="outline" href={resolve(`panel/preview/${postId}/${languageCode}`)}>
 					<Eye />
 					{m.posts_preview()}
 				</Button>
+
 				<Button onclick={() => persist('save')} disabled={conflict}>
 					<Save />
 					{m.posts_save()}
@@ -656,7 +656,7 @@
 		<nav aria-label={m.posts_translations()} class="flex flex-wrap items-center gap-2">
 			{#each translations as translation (translation.id)}
 				<a
-					href={resolve(`/panel/posts/${postId}/${translation.languageCode}`)}
+					href={resolve(`panel/posts/${postId}/${translation.languageCode}`)}
 					aria-current={translation.languageCode === languageCode}
 					class={cn(
 						'flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm hover:bg-muted',
@@ -681,9 +681,9 @@
 						options={addableLanguages}
 						class="h-8 w-auto"
 					/>
-					<Button type="submit" size="sm" variant="outline"
-						>{m.posts_add_translation()}</Button
-					>
+					<Button type="submit" size="sm" variant="outline">
+						{m.posts_add_translation()}
+					</Button>
 				</form>
 			{/if}
 		</nav>
@@ -693,7 +693,7 @@
 			<Alert.Description>
 				{m.posts_error_conflict()}
 				<a
-					href={resolve(`/panel/posts/${postId}/${languageCode}`)}
+					href={resolve(`panel/posts/${postId}/${languageCode}`)}
 					data-sveltekit-reload
 					class="underline"
 				>
@@ -994,9 +994,9 @@
 								/>
 							</div>
 							<div class="grid gap-2">
-								<Label for="post-meta-description"
-									>{m.posts_field_meta_description()}</Label
-								>
+								<Label for="post-meta-description">
+									{m.posts_field_meta_description()}
+								</Label>
 								<Textarea
 									id="post-meta-description"
 									bind:value={metaDescription}
@@ -1093,6 +1093,7 @@
 				<Button type="button" variant="outline" onclick={() => (deleteOpen = false)}>
 					{m.common_cancel()}
 				</Button>
+
 				<Button type="submit" variant="destructive">{m.posts_delete_confirm()}</Button>
 			</Dialog.Footer>
 		</form>

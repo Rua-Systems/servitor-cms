@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { cn } from '$lib/utils';
-	import type { NavigationLink } from '$lib/modules/interfaces/navigation.interfaces';
-	import { m } from '$lib/paraglide/messages';
+	import { cn } from '#lib/utils.ts';
+	import type { NavigationLink } from '#lib/modules/interfaces/navigation.interfaces.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
@@ -11,24 +11,24 @@
 	const links = $derived.by(() => {
 		const entries: NavigationLink[] = [
 			{
-				href: resolve('/panel/account/profile'),
+				href: resolve('panel/account/profile'),
 				label: m.nav_profile(),
-				activePrefix: resolve('/panel/account/profile')
+				activePrefix: resolve('panel/account/profile')
 			},
 			{
-				href: resolve('/panel/account/password'),
+				href: resolve('panel/account/password'),
 				label: m.nav_password(),
-				activePrefix: resolve('/panel/account/password')
+				activePrefix: resolve('panel/account/password')
 			},
 			{
-				href: resolve('/panel/account/two-factor'),
+				href: resolve('panel/account/two-factor'),
 				label: m.nav_two_factor(),
-				activePrefix: resolve('/panel/account/two-factor')
+				activePrefix: resolve('panel/account/two-factor')
 			},
 			{
-				href: resolve('/panel/account/sessions'),
+				href: resolve('panel/account/sessions'),
 				label: m.nav_sessions(),
-				activePrefix: resolve('/panel/account/sessions')
+				activePrefix: resolve('panel/account/sessions')
 			}
 		];
 

@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import FormattedDate from '$lib/components/formatted-date.svelte';
-	import * as Alert from '$lib/components/ui/alert';
-	import * as Card from '$lib/components/ui/card';
-	import { languageLabel, postTitle } from '$lib/i18n/post-messages';
-	import { m } from '$lib/paraglide/messages';
+	import FormattedDate from '#lib/components/formatted-date.svelte';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import { languageLabel, postTitle } from '#lib/i18n/post-messages.ts';
+	import { m } from '#lib/paraglide/messages.js';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -39,7 +39,7 @@
 					{#each data.queue as item (item.revisionId)}
 						<li class="grid gap-1 rounded-2xl border p-3">
 							<a
-								href={resolve(`/panel/reviews/${item.postId}/${item.languageCode}`)}
+								href={resolve(`panel/reviews/${item.postId}/${item.languageCode}`)}
 								class="font-medium underline-offset-4 hover:underline"
 							>
 								{postTitle(item.title)}

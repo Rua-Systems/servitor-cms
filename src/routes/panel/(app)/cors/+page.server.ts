@@ -1,12 +1,12 @@
 import { fail } from '@sveltejs/kit';
 import { z } from 'zod';
-import { CORS_ORIGIN_MAX_LENGTH } from '$lib/constants/api';
-import { addCorsOrigin, listCorsOrigins, removeCorsOrigin } from '$lib/server/api/cors';
-import { requireActor } from '$lib/server/auth/actor';
-import { createAuthRequest } from '$lib/server/auth/auth-request';
-import { readFormFields } from '$lib/server/http/form';
-import { requirePermission } from '$lib/server/permissions/permissions';
-import { getRuntime } from '$lib/server/runtime';
+import { CORS_ORIGIN_MAX_LENGTH } from '#lib/constants/api.ts';
+import { addCorsOrigin, listCorsOrigins, removeCorsOrigin } from '#lib/server/api/cors.ts';
+import { requireActor } from '#lib/server/auth/actor.ts';
+import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
+import { readFormFields } from '#lib/server/http/form.ts';
+import { requirePermission } from '#lib/server/permissions/permissions.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const addSchema = z.object({ origin: z.string().max(CORS_ORIGIN_MAX_LENGTH) });

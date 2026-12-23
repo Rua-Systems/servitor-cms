@@ -1,10 +1,10 @@
 import { fail } from '@sveltejs/kit';
 import { z } from 'zod';
-import { requireAccountActor } from '$lib/server/auth/actor';
-import { createAuthRequest } from '$lib/server/auth/auth-request';
-import { codeField, optionalCodeField, passwordField } from '$lib/server/auth/form-fields';
-import { qrCodeShape } from '$lib/server/auth/qr-code';
-import { requiresTwoFactorEnrollment } from '$lib/server/auth/two-factor-policy';
+import { requireAccountActor } from '#lib/server/auth/actor.ts';
+import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
+import { codeField, optionalCodeField, passwordField } from '#lib/server/auth/form-fields.ts';
+import { qrCodeShape } from '#lib/server/auth/qr-code.ts';
+import { requiresTwoFactorEnrollment } from '#lib/server/auth/two-factor-policy.ts';
 import {
 	confirmTwoFactorEnrollment,
 	countRemainingBackupCodes,
@@ -12,9 +12,9 @@ import {
 	hasPendingEnrollment,
 	regenerateBackupCodes,
 	startTwoFactorEnrollment
-} from '$lib/server/auth/two-factor-settings';
-import { readFormFields } from '$lib/server/http/form';
-import { getRuntime } from '$lib/server/runtime';
+} from '#lib/server/auth/two-factor-settings.ts';
+import { readFormFields } from '#lib/server/http/form.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const passwordSchema = z.object({ password: passwordField });

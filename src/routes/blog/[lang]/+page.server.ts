@@ -1,11 +1,15 @@
 import { error } from '@sveltejs/kit';
-import { m } from '$lib/paraglide/messages';
-import { blogIndexPath } from '$lib/public/paths';
-import { defaultLanguageCode } from '$lib/server/languages/languages';
-import { listPublicLanguages, listPublicPosts } from '$lib/server/public/public-posts';
-import { pageParam, publicLanguageParam, requirePublicSite } from '$lib/server/public/public-site';
-import { languageIndexPaths, listingSeo } from '$lib/server/public/seo';
-import { getRuntime } from '$lib/server/runtime';
+import { m } from '#lib/paraglide/messages.js';
+import { blogIndexPath } from '#lib/public/paths.ts';
+import { defaultLanguageCode } from '#lib/server/languages/languages.ts';
+import { listPublicLanguages, listPublicPosts } from '#lib/server/public/public-posts.ts';
+import {
+	pageParam,
+	publicLanguageParam,
+	requirePublicSite
+} from '#lib/server/public/public-site.ts';
+import { languageIndexPaths, listingSeo } from '#lib/server/public/seo.ts';
+import { getRuntime } from '#lib/server/runtime.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ params, url }) => {
@@ -16,7 +20,7 @@ export const load: PageServerLoad = ({ params, url }) => {
 	const listing = listPublicPosts(db, language.code, page);
 
 	if (listing === null) {
-		error(404, { message: 'Not found' });
+		error(404, 'Not found');
 	}
 
 	let documentTitle = settings.siteName;

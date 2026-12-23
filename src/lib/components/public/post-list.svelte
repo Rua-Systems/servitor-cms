@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { m } from '$lib/paraglide/messages';
+	import { m } from '#lib/paraglide/messages.js';
 	import PublicDate from './public-date.svelte';
 	import PublicImage from './public-image.svelte';
 	import type { PostListProps } from './post-list.interfaces';
@@ -16,7 +16,7 @@
 			<li>
 				<article class="grid gap-3">
 					{#if post.cover !== null}
-						<a href={resolve(`/blog/${post.languageCode}/${post.slug}`)} tabindex="-1">
+						<a href={resolve(`blog/${post.languageCode}/${post.slug}`)} tabindex="-1">
 							<PublicImage image={post.cover} class="aspect-[2/1]" />
 						</a>
 					{/if}
@@ -25,7 +25,7 @@
 						lang={post.languageCode}
 					>
 						<a
-							href={resolve(`/blog/${post.languageCode}/${post.slug}`)}
+							href={resolve(`blog/${post.languageCode}/${post.slug}`)}
 							class="underline-offset-4 hover:underline"
 						>
 							{post.title}
@@ -36,11 +36,11 @@
 							<PublicDate value={post.publishedAt} />
 						{/if}
 						<span>{m.public_by({ name: post.authorName })}</span>
-						<span
-							>{m.posts_reading_time({
+						<span>
+							{m.posts_reading_time({
 								minutes: String(post.readingTimeMinutes)
-							})}</span
-						>
+							})}
+						</span>
 					</p>
 					{#if post.excerpt !== ''}
 						<p class="leading-relaxed text-pretty" lang={post.languageCode}>
