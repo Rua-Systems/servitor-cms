@@ -8,7 +8,7 @@ import {
 	openSettingsTab,
 	saveExplicitly
 } from './posts-support';
-import { newClient } from './support';
+import { ensureContentLanguage, newClient } from './support';
 
 test('the dashboard starts a post and the list finds it by title and status', async ({
 	browser
@@ -274,15 +274,7 @@ test('staff can view but not edit or restore an author post', async ({ browser }
 test('translations get their own tabs, fields and history', async ({ browser }) => {
 	const founder = await newClient(browser, true);
 
-	await founder.goto('/panel/languages');
-
-	const list = founder.getByTestId('language-list');
-
-	if (!(await list.textContent())?.includes('Deutsch')) {
-		await founder.getByLabel('Language code').fill('de');
-		await founder.getByRole('button', { name: 'Add language' }).click();
-		await expect(list).toContainText('Deutsch');
-	}
+	await ensureContentLanguage(founder, 'de', 'Deutsch');
 
 	const page = await authorPage(browser, 'translation-author');
 	const postId = await newPost(page);
