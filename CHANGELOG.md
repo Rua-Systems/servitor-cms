@@ -25,7 +25,7 @@ All notable changes to Servitor CMS are listed here. Versions follow [Semantic V
 - Take a backup first. A migration runs on start that adds a column to the media table, which links an edited image to its original. Existing images, their addresses and their sizes stay as they are.
 - Links and bookmarks to **Media** keep working; the page is still at `/panel/media`.
 - A second migration adds the table that remembers earlier slugs. Slugs that were changed before this version are not known and still answer with `404`.
-- A third migration adds two columns to the posts table for pages and rebuilds the table of webhook deliveries so that it accepts page events. Deliveries and their attempts are kept.
+- A third migration adds two columns to the posts table for pages and rebuilds the table of webhook deliveries so that it accepts page events. Deliveries and their attempts are kept. Webhooks that exist already are not subscribed to the page events; tick them in the webhook when a site shows pages.
 - API responses gain the field `previous_slugs` in every translation of a post or card. Clients that reject unknown fields need an update.
 
 ## 0.4.1 - 2026-12-22
