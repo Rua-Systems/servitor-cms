@@ -50,8 +50,10 @@ function resolveParameter(parameter: unknown): Parameter {
 type Operation = { parameters: unknown[] };
 
 function readOperation(path: string): Operation {
-	const entry = (document.paths as Record<string, { get?: Operation; put?: Operation }>)[path];
-	const operation = entry.get ?? entry.put;
+	const entry = (
+		document.paths as Record<string, { get?: Operation; put?: Operation; post?: Operation }>
+	)[path];
+	const operation = entry.get ?? entry.put ?? entry.post;
 
 	if (operation === undefined) {
 		throw new Error(`The path ${path} has no operation`);

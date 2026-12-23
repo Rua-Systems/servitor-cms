@@ -203,5 +203,6 @@ export const API_QUERY_SCHEMAS = {
 	'/drafts': DRAFT_LIST_QUERY,
 	'/drafts/{id}': DRAFT_QUERY,
 	'/drafts/{id}/{language}': EMPTY_QUERY,
+	'/mcp': EMPTY_QUERY,
 	'/openapi.json': EMPTY_QUERY
 } as const;

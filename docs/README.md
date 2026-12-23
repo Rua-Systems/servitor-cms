@@ -34,6 +34,7 @@ This documentation is available in two places: in the `docs` folder of the repos
 ## Integrations
 
 - [REST API](api.md): API keys, endpoints, parameters, caching, rate limits and CORS.
+- [MCP server](mcp.md): let an AI assistant read posts and write drafts, without publishing.
 - [Webhooks](webhooks.md): events, payloads, signature verification and retries.
 
 ## Reference

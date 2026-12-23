@@ -164,7 +164,8 @@ describe('CORS headers', () => {
 			['GET', '/api/v1/posts'],
 			['HEAD', '/api/v1/drafts'],
 			['POST', '/api/v1/drafts'],
-			['PUT', `/api/v1/drafts/${id}/en`]
+			['PUT', `/api/v1/drafts/${id}/en`],
+			['POST', '/api/v1/mcp']
 		];
 		const refused: [string, string][] = [
 			['POST', '/api/v1/posts'],
@@ -177,7 +178,10 @@ describe('CORS headers', () => {
 			['PATCH', `/api/v1/drafts/${id}/en`],
 			['DELETE', `/api/v1/drafts/${id}`],
 			['DELETE', `/api/v1/drafts/${id}/en`],
-			['POST', '/api/v1/draftsx']
+			['POST', '/api/v1/draftsx'],
+			['PUT', '/api/v1/mcp'],
+			['DELETE', '/api/v1/mcp'],
+			['POST', '/api/v1/mcp/tools']
 		];
 
 		for (const [method, path] of allowed) {

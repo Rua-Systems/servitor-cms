@@ -655,7 +655,7 @@ const components = {
 			'Retry-After': ref('headers', 'RetryAfter')
 		}),
 		Forbidden: errorResponse(
-			'The key can only read, or the user it writes as is no longer active.'
+			'The key can only read, the user it writes as is no longer active, or the origin may not use the MCP endpoint.'
 		),
 		Conflict: errorResponse('The draft changed since the version that was sent.'),
 		PayloadTooLarge: errorResponse('The request body is too large.'),
@@ -1066,6 +1066,30 @@ const paths = {
 				...draftWriteErrors,
 				'404': ref('responses', 'NotFound'),
 				'409': ref('responses', 'Conflict')
+			}
+		}
+	},
+	'/mcp': {
+		post: {
+			operationId: 'callMcp',
+			summary:
+				'Model Context Protocol endpoint (Streamable HTTP, JSON answers only). Send one JSON-RPC 2.0 message; the tools read published posts and, for a key that writes, read and save drafts.',
+			tags: ['MCP'],
+			parameters: [],
+			requestBody: { required: true, content: jsonContent({ type: 'object' }) },
+			responses: {
+				'200': {
+					description: 'A JSON-RPC result or error.',
+					headers: draftHeaders,
+					content: jsonContent({ type: 'object' })
+				},
+				'202': { description: 'A notification was accepted. No body.' },
+				'400': ref('responses', 'BadRequest'),
+				'401': ref('responses', 'Unauthorized'),
+				'403': ref('responses', 'Forbidden'),
+				'413': ref('responses', 'PayloadTooLarge'),
+				'415': ref('responses', 'UnsupportedMediaType'),
+				'429': ref('responses', 'TooManyRequests')
 			}
 		}
 	},

@@ -52,7 +52,7 @@ curl -H "Authorization: Bearer svt_your_key" "https://cms.example.com/api/v1/lan
 | `GET /api/v1/authors`                     | Public author profiles: ID, name, bio and avatar.   |
 | `GET /api/v1/openapi.json`                | The OpenAPI description. It needs no key.           |
 
-Only `GET`, `HEAD` and `OPTIONS` are accepted, apart from the two paths that [write drafts](#writing-drafts); other methods get `405`. A request with another method that has no `Content-Type` header, or the type of a form, is refused with `403` before it reaches the API. Every response respects the key's language and category limits: a post outside them is answered with `404`, as if it did not exist.
+Only `GET`, `HEAD` and `OPTIONS` are accepted, apart from the two paths that [write drafts](#writing-drafts) and the [MCP server](mcp.md) at `POST /api/v1/mcp`; other methods get `405`. A request with another method that has no `Content-Type` header, or the type of a form, is refused with `403` before it reaches the API. Every response respects the key's language and category limits: a post outside them is answered with `404`, as if it did not exist.
 
 ### Listing posts
 
@@ -230,6 +230,8 @@ A key that writes:
 | `POST /api/v1/drafts`                | Create a post with a first translation. Answers `201` with the draft and its address in `Location`.                            |
 | `GET /api/v1/drafts/{id}`            | The working draft of every translation. `content=html` (default) or `content=json`.                                            |
 | `PUT /api/v1/drafts/{id}/{language}` | Save the working draft of a language, or add the language to the post.                                                         |
+
+AI assistants reach the same functions through the [MCP server](mcp.md).
 
 Send the body as JSON with `Content-Type: application/json`:
 

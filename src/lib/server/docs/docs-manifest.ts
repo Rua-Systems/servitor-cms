@@ -29,7 +29,7 @@ export const DOCS_SECTIONS: readonly { id: DocsSectionId; files: readonly string
 	},
 	{
 		id: 'integrate',
-		files: ['api.md', 'webhooks.md']
+		files: ['api.md', 'mcp.md', 'webhooks.md']
 	},
 	{
 		id: 'reference',

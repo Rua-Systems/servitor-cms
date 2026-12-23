@@ -1,4 +1,5 @@
 import { API_DRAFTS_PATH, API_PREFIX, CORS_MAX_AGE_SECONDS } from '../../constants/api';
+import { MCP_PATH } from '../../constants/mcp';
 import { reportSecurityEvent } from '../security/security-events';
 import { ApiError, apiErrorResponse } from './api-errors';
 
@@ -6,6 +7,7 @@ const ALLOWED_METHODS = 'GET, HEAD, OPTIONS';
 
 const WRITE_ROUTES: readonly { method: string; path: RegExp }[] = [
 	{ method: 'POST', path: new RegExp(`^${API_DRAFTS_PATH}/?$`) },
+	{ method: 'POST', path: new RegExp(`^${MCP_PATH}/?$`) },
 	{ method: 'PUT', path: new RegExp(`^${API_DRAFTS_PATH}/[^/]+/[^/]+/?$`) }
 ];
 

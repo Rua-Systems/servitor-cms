@@ -33,6 +33,7 @@ Servitor CMS is an open-source, self-hostable CMS for blog posts and articles in
 ### Delivery
 
 - Public reading pages under `/blog`, rendered on the server without JavaScript, with canonical and `hreflang` links, Open Graph and JSON-LD data, RSS feeds and sitemaps. Turn them off to run headless.
+- A built-in MCP server: an AI assistant reads your posts and writes drafts for you, and you publish.
 - A REST API with API keys that can be limited to languages and categories and, when you allow it, write drafts as one user without ever publishing; with full-text search, per-key rate limits, conditional requests and an OpenAPI 3.1 description.
 - Webhooks signed with HMAC-SHA256, delivered from a persistent queue with retries and protected against requests into your internal network.
 
@@ -72,7 +73,7 @@ The documentation lives in [docs/](docs/README.md), and every installation serve
 - **Getting started**: [Concepts](docs/getting-started.md), [Installation](docs/installation.md) and [Configuration](docs/configuration.md).
 - **Deployment and operations**: [Deployment](docs/deployment.md) behind Caddy, Nginx or Coolify, [Operations](docs/operations.md) with recovery, secret rotation and logs, [Backups and restores](docs/backups.md), and [Email](docs/email.md).
 - **Using the panel**: [The panel and your account](docs/panel.md), [Users and roles](docs/users.md), [Writing posts](docs/posts.md), [Publishing](docs/publishing.md), [Media](docs/media.md), [Languages and categories](docs/languages-and-categories.md), [Settings and audit log](docs/settings.md) and the [Public site](docs/public-site.md).
-- **Integrations**: the [REST API](docs/api.md) and [Webhooks](docs/webhooks.md).
+- **Integrations**: the [REST API](docs/api.md), the [MCP server](docs/mcp.md) and [Webhooks](docs/webhooks.md).
 - **Reference**: [Security](docs/security.md), the [Security review](docs/SECURITY-REVIEW.md), [Troubleshooting](docs/troubleshooting.md) and [Development](docs/development.md).
 
 ## Built with

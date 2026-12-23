@@ -162,6 +162,35 @@ async function readJsonBody(request: Request): Promise<unknown> {
 	}
 }
 
+export function consumeWriteBudget(runtime: Runtime, context: ApiRequestContext): void {
+	const decision = runtime.rateLimiter.consume(`api-write:${context.key.id}`, {
+		windowMs: API_RATE_LIMIT_WINDOW_MS,
+		max: API_WRITE_RATE_LIMIT_PER_MINUTE
+	});
+
+	if (!decision.allowed) {
+		throw new ApiError(429, 'rate_limited', 'Too many writes. Try again later.', {
+			'Retry-After': String(decision.retryAfterSeconds)
+		});
+	}
+}
+
+export async function handleApiCall(
+	runtime: Runtime,
+	event: ApiEvent,
+	respond: (context: ApiRequestContext, headers: Headers, body: unknown) => Response
+): Promise<Response> {
+	const headers = new Headers();
+
+	try {
+		const context = admit(runtime, event, headers);
+
+		return respond(context, headers, await readJsonBody(event.request));
+	} catch (error) {
+		return refuse(runtime, event, error, headers);
+	}
+}
+
 export async function handleApiWrite(
 	runtime: Runtime,
 	event: ApiEvent,
@@ -171,16 +200,8 @@ export async function handleApiWrite(
 
 	try {
 		const context = writeContext(runtime, admit(runtime, event, headers));
-		const decision = runtime.rateLimiter.consume(`api-write:${context.key.id}`, {
-			windowMs: API_RATE_LIMIT_WINDOW_MS,
-			max: API_WRITE_RATE_LIMIT_PER_MINUTE
-		});
 
-		if (!decision.allowed) {
-			throw new ApiError(429, 'rate_limited', 'Too many writes. Try again later.', {
-				'Retry-After': String(decision.retryAfterSeconds)
-			});
-		}
+		consumeWriteBudget(runtime, context);
 
 		return respond(context, headers, await readJsonBody(event.request));
 	} catch (error) {

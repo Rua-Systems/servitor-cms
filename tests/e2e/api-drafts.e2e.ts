@@ -105,6 +105,47 @@ test('a key that writes creates a draft that only the panel shows', async ({
 		status: 'draft'
 	});
 
+	const initialized = await request.post('/api/v1/mcp', {
+		headers,
+		data: {
+			jsonrpc: '2.0',
+			id: 1,
+			method: 'initialize',
+			params: {
+				protocolVersion: '2025-06-18',
+				capabilities: {},
+				clientInfo: { name: 'e2e', version: '1' }
+			}
+		}
+	});
+	const tools = await request.post('/api/v1/mcp', {
+		headers: { ...headers, 'MCP-Protocol-Version': '2025-06-18' },
+		data: { jsonrpc: '2.0', id: 2, method: 'tools/list' }
+	});
+	const listed = await request.post('/api/v1/mcp', {
+		headers,
+		data: { jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'list_drafts' } }
+	});
+	const outside = await request.post('/api/v1/mcp', {
+		headers: { ...headers, Origin: 'https://other.example' },
+		data: { jsonrpc: '2.0', id: 4, method: 'ping' }
+	});
+
+	expect(initialized.status()).toBe(200);
+	expect(initialized.headers()['set-cookie']).toBeUndefined();
+	expect(await initialized.json()).toMatchObject({
+		result: { protocolVersion: '2025-06-18', serverInfo: { name: 'servitor-cms' } }
+	});
+	expect(JSON.stringify(await tools.json())).toContain('save_draft');
+	expect(JSON.stringify(await listed.json())).toContain(draft.id);
+	expect(outside.status()).toBe(403);
+	expect((await request.get('/api/v1/mcp', { headers })).status()).toBe(405);
+	expect(
+		(
+			await request.post('/api/v1/mcp', { data: { jsonrpc: '2.0', id: 5, method: 'ping' } })
+		).status()
+	).toBe(401);
+
 	await founder.goto('/panel/posts');
 	await expect(founder.getByRole('link', { name: title })).toBeVisible();
 	await founder.goto(new URL(translation.edit_url).pathname);

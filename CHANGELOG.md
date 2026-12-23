@@ -17,6 +17,7 @@ All notable changes to Servitor CMS are listed here. Versions follow [Semantic V
 - **Calendar** in the sidebar shows one month at a time: what is scheduled, what waits for review with a date and what was published, for posts, cards and pages. Days and times follow the time zone of the browser. Drafts and content without a date are listed below the month.
 - **Views**: Servitor counts how often a post or page is read on the public site, without cookies and without storing anything about the reader. The post lists show the number, the dashboard lists the most read posts of the last 30 days, and `sort=views` on `GET /api/v1/posts` returns the most read first.
 - **Writing drafts through the API**: an API key can be given a user to write as, under **Integrations → API keys**. Such a key creates posts and saves working drafts as that user through `/api/v1/drafts`, from HTML, Markdown or the document as JSON. It has the rights of an author, reaches only the posts of that user and publishes nothing; a person publishes in the panel. Existing keys stay read-only.
+- **MCP server**: an AI assistant that speaks the Model Context Protocol connects to `/api/v1/mcp` with an API key. It can search and read published posts and, with a key that writes, read and save drafts. There is no tool that publishes; see [MCP server](docs/mcp.md).
 - **Related posts**: the public page of a post lists up to three posts of the same language that share tags or the category, and `GET /api/v1/posts/{id}/related?lang=` serves them to other sites.
 
 ### Changed
