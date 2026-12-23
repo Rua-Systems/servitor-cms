@@ -32,6 +32,7 @@ import {
 	summarizeTranslations,
 	updatePostSettings
 } from '#lib/server/posts/posts.ts';
+import type { NavigationSection } from '#lib/modules/interfaces/navigation.interfaces.ts';
 import type { DraftSaveMode, PostSettingsResult } from '#lib/server/posts/posts.interfaces.ts';
 import {
 	loadTranslationEditor,
@@ -138,18 +139,18 @@ export const load: PageServerLoad = (event) => {
 		};
 	}
 
-	let navigationPath = resolve('panel/posts');
+	let navigationSection: NavigationSection = 'posts';
 
 	if (post.cardTypeId !== null) {
-		navigationPath = resolve('panel/cards');
+		navigationSection = 'cards';
 	}
 
 	if (post.isPage) {
-		navigationPath = resolve('panel/pages');
+		navigationSection = 'pages';
 	}
 
 	return {
-		navigationPath,
+		navigationSection,
 		post: {
 			id: post.id,
 			categoryId: post.categoryId,

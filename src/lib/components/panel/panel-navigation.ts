@@ -241,11 +241,16 @@ export function panelFooterLinks(): NavigationItem[] {
 }
 
 export function navigationPathOf(data: Record<string, unknown>): string | null {
-	if (typeof data.navigationPath === 'string') {
-		return data.navigationPath;
+	switch (data.navigationSection) {
+		case 'posts':
+			return resolve('panel/posts');
+		case 'cards':
+			return resolve('panel/cards');
+		case 'pages':
+			return resolve('panel/pages');
+		default:
+			return null;
 	}
-
-	return null;
 }
 
 export function hasActiveLink(pathname: string, items: NavigationItem[]): boolean {

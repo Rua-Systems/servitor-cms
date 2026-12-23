@@ -22,6 +22,16 @@ test('staff write a page that joins the menu and stays out of the lists of posts
 		'page'
 	);
 	await expect(founder.getByRole('button', { name: 'Delete page' })).toBeVisible();
+	await founder.reload();
+	await expect(editorContent(founder)).toBeVisible();
+	await expect(founder.getByRole('link', { name: 'Pages', exact: true })).toHaveAttribute(
+		'aria-current',
+		'page'
+	);
+	await expect(founder.getByRole('link', { name: 'Posts', exact: true })).not.toHaveAttribute(
+		'aria-current',
+		'page'
+	);
 
 	await founder.getByPlaceholder('Page title').fill(title);
 	await editorContent(founder).click();

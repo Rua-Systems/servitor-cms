@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import type { PanelNavigationAccess } from '#lib/modules/interfaces/navigation.interfaces.ts';
-import { hasActiveLink, isActiveLink, panelFooterLinks, panelNavigation } from './panel-navigation';
+import {
+	hasActiveLink,
+	isActiveLink,
+	navigationPathOf,
+	panelFooterLinks,
+	panelNavigation
+} from './panel-navigation';
 
 const AUTHOR: PanelNavigationAccess = {
 	pages: false,
@@ -149,6 +155,16 @@ describe('the groups', () => {
 
 		expect(hasActiveLink('/panel/users/1', administration)).toBe(true);
 		expect(hasActiveLink('/panel/posts', administration)).toBe(false);
+	});
+});
+
+describe('navigationPathOf', () => {
+	it('reads the section a page names and nothing else', () => {
+		expect(navigationPathOf({ navigationSection: 'pages' })).toBe('/panel/pages');
+		expect(navigationPathOf({ navigationSection: 'cards' })).toBe('/panel/cards');
+		expect(navigationPathOf({ navigationSection: 'posts' })).toBe('/panel/posts');
+		expect(navigationPathOf({ navigationSection: '/panel/users' })).toBeNull();
+		expect(navigationPathOf({})).toBeNull();
 	});
 });
 
