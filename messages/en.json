@@ -1111,5 +1111,5 @@
 	"api_keys_write_hint": "With a user, the key can create posts and save drafts as that user, with the rights of an author. It cannot publish, delete or reach the content of others. Give such a key only to tools you trust.",
 	"api_keys_writes_as": "Writes drafts as {name}",
 	"api_keys_read_only": "Read-only",
-	"api_keys_error_user": "The selected user no longer exists or is deactivated."
+	"api_keys_error_user": "This user cannot be chosen. They no longer exist, are deactivated, or have a role you may not write as."
 }

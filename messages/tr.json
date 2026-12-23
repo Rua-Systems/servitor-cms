@@ -1111,5 +1111,5 @@
 	"api_keys_write_hint": "Bir kullanıcı seçilirse anahtar, o kullanıcı adına ve yazar yetkileriyle gönderi oluşturup taslak kaydedebilir. Yayınlayamaz, silemez ve başkalarının içeriğine erişemez. Böyle bir anahtarı yalnızca güvendiğiniz araçlara verin.",
 	"api_keys_writes_as": "{name} adına taslak yazar",
 	"api_keys_read_only": "Salt okunur",
-	"api_keys_error_user": "Seçilen kullanıcı artık yok veya devre dışı."
+	"api_keys_error_user": "Bu kullanıcı seçilemez. Artık yok, devre dışı ya da adına yazamayacağınız bir role sahip."
 }

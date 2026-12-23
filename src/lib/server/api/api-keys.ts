@@ -8,6 +8,7 @@ import {
 	API_KEY_PREFIX,
 	API_KEY_VISIBLE_CHARACTERS
 } from '../../constants/api';
+import type { UserRole } from '../../constants/users';
 import { recordAuditEntry } from '../audit/audit-log';
 import type { AuthUser } from '../auth/auth';
 import type { AuthRequest } from '../auth/auth-request.interfaces';
@@ -30,10 +31,13 @@ import type {
 	ApiKeyInput,
 	ApiKeyRevokeResult,
 	ApiKeyStatus,
-	ApiKeyView
+	ApiKeyView,
+	WriteUserCandidate
 } from './api-keys.interfaces';
 
 const writeUser = alias(user, 'write_user');
+
+const ROLE_RANK: Record<UserRole, number> = { author: 0, admin: 1, founder: 2 };
 
 export function generateApiKey(): string {
 	return `${API_KEY_PREFIX}${randomBytes(API_KEY_BYTES).toString('base64url')}`;
@@ -77,7 +81,7 @@ export async function createApiKey(
 		return { status: 'unknown_category' };
 	}
 
-	if (input.writeUserId !== null && !isActiveUser(db, input.writeUserId)) {
+	if (input.writeUserId !== null && !isWritableUser(db, actor, input.writeUserId)) {
 		return { status: 'unknown_user' };
 	}
 
@@ -335,14 +339,18 @@ function scopeList(all: boolean, entries: string[] | undefined): string[] | null
 	return [...(entries ?? [])].sort();
 }
 
-function isActiveUser(db: DatabaseExecutor, userId: string): boolean {
+export function canWriteAs(actor: WriteUserCandidate, target: WriteUserCandidate): boolean {
+	return target.id === actor.id || ROLE_RANK[target.role] < ROLE_RANK[actor.role];
+}
+
+function isWritableUser(db: DatabaseExecutor, actor: AuthUser, userId: string): boolean {
 	const row = db
-		.select({ deactivatedAt: user.deactivatedAt })
+		.select({ id: user.id, role: user.role, deactivatedAt: user.deactivatedAt })
 		.from(user)
 		.where(eq(user.id, userId))
 		.get();
 
-	return row !== undefined && row.deactivatedAt === null;
+	return row !== undefined && row.deactivatedAt === null && canWriteAs(actor, row);
 }
 
 function allExist(

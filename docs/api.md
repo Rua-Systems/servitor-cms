@@ -12,7 +12,7 @@ Every request needs an API key. Staff create keys under **Integrations → API k
    - **Categories**: clear **All categories** and select categories. Posts without a category are only visible to keys with all categories.
    - **Expires after**: a date after which the key stops working.
    - **Requests per minute**: a limit for this key. Empty means the default from the settings, 120 unless changed.
-   - **Writes drafts as**: leave **Nobody** for a key that only reads. With a user, the key can [write drafts](#writing-drafts) as that user.
+   - **Writes drafts as**: leave **Nobody** for a key that only reads. With a user, the key can [write drafts](#writing-drafts) as that user. You can choose yourself or a user with a lower role: an admin chooses an author, the founder anyone.
 3. Choose **Create key** and confirm with your password, and a current code when two-factor authentication is on.
 4. Copy the key. It starts with `svt_` and is shown only once.
 

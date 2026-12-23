@@ -196,6 +196,48 @@ describe('a key that writes', () => {
 		).toMatchObject({ details: { writeUserId: writer } });
 	});
 
+	it('lets staff choose themselves or a lower role, never a peer or the founder', async () => {
+		await harness.createUser({
+			email: 'founder@example.com',
+			password: PASSWORD,
+			role: 'founder'
+		});
+		await harness.createUser({ email: 'peer@example.com', password: PASSWORD, role: 'admin' });
+
+		const founder = await harness.signIn('founder@example.com', PASSWORD);
+		const confirmation = { password: PASSWORD, totpCode: null };
+
+		for (const email of ['founder@example.com', 'peer@example.com']) {
+			expect(
+				await createApiKey(
+					harness.runtime,
+					harness.request(adminJar, `198.51.100.${email.length}`),
+					admin,
+					{ ...INPUT, writeUserId: userId(email) },
+					confirmation
+				)
+			).toEqual({ status: 'unknown_user' });
+		}
+
+		expect(listApiKeys(harness.runtime.db)).toEqual([]);
+
+		for (const [actor, jar, email] of [
+			[admin, adminJar, 'admin@example.com'],
+			[founder.actor, founder.jar, 'founder@example.com'],
+			[founder.actor, founder.jar, 'peer@example.com']
+		] as const) {
+			expect(
+				await createApiKey(
+					harness.runtime,
+					harness.request(jar, `198.51.101.${email.length}`),
+					actor,
+					{ ...INPUT, writeUserId: userId(email) },
+					confirmation
+				)
+			).toMatchObject({ status: 'created' });
+		}
+	});
+
 	it('refuses a user who does not exist or was deactivated', async () => {
 		const writer = userId('author@example.com');
 		const confirmation = { password: PASSWORD, totpCode: null };

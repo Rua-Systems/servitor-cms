@@ -1,4 +1,10 @@
+import type { UserRole } from '../../constants/users';
 import type { ReauthenticationResult } from '../auth/reauthentication.interfaces';
+
+export interface WriteUserCandidate {
+	id: string;
+	role: UserRole;
+}
 
 export interface ApiKeyInput {
 	name: string;

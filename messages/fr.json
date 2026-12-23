@@ -1111,5 +1111,5 @@
 	"api_keys_write_hint": "Avec un utilisateur, la clé peut créer des articles et enregistrer des brouillons au nom de cet utilisateur, avec les droits d'un auteur. Elle ne peut ni publier, ni supprimer, ni accéder au contenu des autres. Ne donnez une telle clé qu'à des outils de confiance.",
 	"api_keys_writes_as": "Écrit des brouillons au nom de {name}",
 	"api_keys_read_only": "Lecture seule",
-	"api_keys_error_user": "L'utilisateur sélectionné n'existe plus ou est désactivé."
+	"api_keys_error_user": "Cet utilisateur ne peut pas être choisi. Il n'existe plus, est désactivé ou a un rôle au nom duquel vous ne pouvez pas écrire."
 }

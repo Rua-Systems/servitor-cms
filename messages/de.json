@@ -1111,5 +1111,5 @@
 	"api_keys_write_hint": "Mit einem Benutzer kann der Schlüssel als dieser Benutzer Beiträge anlegen und Entwürfe speichern, mit den Rechten eines Autors. Er kann nichts veröffentlichen, nichts löschen und nicht auf Inhalte anderer zugreifen. Geben Sie einen solchen Schlüssel nur Werkzeugen, denen Sie vertrauen.",
 	"api_keys_writes_as": "Schreibt Entwürfe als {name}",
 	"api_keys_read_only": "Nur lesend",
-	"api_keys_error_user": "Der ausgewählte Benutzer existiert nicht mehr oder ist deaktiviert."
+	"api_keys_error_user": "Dieser Benutzer kann nicht gewählt werden. Er existiert nicht mehr, ist deaktiviert oder hat eine Rolle, in deren Namen Sie nicht schreiben dürfen."
 }
