@@ -8,6 +8,8 @@ import type { ApiKeyFormResult } from './api-key-form.interfaces';
 
 const MAX_SCOPE_ENTRIES = 200;
 
+const MAX_USER_ID_LENGTH = 64;
+
 const checkbox = z
 	.literal('on')
 	.optional()
@@ -24,6 +26,7 @@ const createSchema = z.object({
 			z.coerce.number().int().min(API_RATE_LIMIT_RANGE.min).max(API_RATE_LIMIT_RANGE.max)
 		])
 		.default(''),
+	writeUserId: z.union([z.literal(''), z.string().min(1).max(MAX_USER_ID_LENGTH)]).default(''),
 	password: passwordField,
 	totpCode: optionalCodeField
 });
@@ -52,6 +55,7 @@ export function readApiKeyForm(data: FormData): ApiKeyFormResult {
 	let categoryScope: string[] | null = null;
 	let expiresAt: Date | null = null;
 	let rateLimitPerMinute: number | null = null;
+	let writeUserId: string | null = null;
 
 	if (!values.allLanguages) {
 		if (languages.data.length === 0) {
@@ -77,6 +81,10 @@ export function readApiKeyForm(data: FormData): ApiKeyFormResult {
 		rateLimitPerMinute = values.rateLimit;
 	}
 
+	if (values.writeUserId !== '') {
+		writeUserId = values.writeUserId;
+	}
+
 	return {
 		status: 'ok',
 		input: {
@@ -84,7 +92,8 @@ export function readApiKeyForm(data: FormData): ApiKeyFormResult {
 			languages: languageScope,
 			categories: categoryScope,
 			expiresAt,
-			rateLimitPerMinute
+			rateLimitPerMinute,
+			writeUserId
 		},
 		confirmation: { password: values.password, totpCode: values.totpCode }
 	};

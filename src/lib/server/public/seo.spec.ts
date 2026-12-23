@@ -12,6 +12,9 @@ function post(overrides: Partial<PublicPostView> = {}): PublicPostView {
 		postId: 'p1',
 		languageCode: 'de',
 		slug: 'hallo-welt',
+		isPage: false,
+		series: null,
+		related: [],
 		title: 'Hallo Welt',
 		excerpt: 'Ein kurzer Text',
 		metaTitle: null,
@@ -93,6 +96,24 @@ describe('post SEO', () => {
 		);
 
 		expect(seo.alternates.map((alternate) => alternate.hreflang)).toEqual(['de']);
+	});
+
+	it('describes a page as a web page and leaves out an empty description', () => {
+		const seo = seoFor(
+			post({ isPage: true, excerpt: '', metaDescription: null, category: null, tags: [] })
+		);
+		const data = JSON.parse(seo.jsonLd ?? '{}');
+
+		expect(seo).toMatchObject({ type: 'website', description: '', publishedTime: null });
+		expect(data).toMatchObject({
+			'@type': 'WebPage',
+			name: 'Hallo Welt',
+			inLanguage: 'de',
+			isPartOf: { '@type': 'WebSite', name: 'Field Notes' }
+		});
+		expect(data).not.toHaveProperty('description');
+		expect(data).not.toHaveProperty('author');
+		expect(data).not.toHaveProperty('datePublished');
 	});
 
 	it('describes the article as JSON-LD', () => {

@@ -1,12 +1,17 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { z } from 'zod';
 import { resolve } from '$app/paths';
+import { aiTranslationOffered, translateIntoNewLanguage } from '#lib/server/ai/translate-draft.ts';
+import { aiFailureView } from '#lib/server/ai/translation-failure.ts';
 import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
 import { requireActor } from '#lib/server/auth/actor.ts';
 import { formCardValues, readRawCardValues } from '#lib/server/cards/card-values.ts';
+import { readPageSettings } from '#lib/server/pages/page-form.ts';
+import { updatePageSettings } from '#lib/server/pages/pages.ts';
 import { findCardDetails, updateCardSettings } from '#lib/server/cards/cards.ts';
 import { MAX_CARD_GALLERY_IMAGES } from '#lib/constants/cards.ts';
 import { listCategories } from '#lib/server/categories/categories.ts';
+import { listSeries } from '#lib/server/series/series.ts';
 import { formFields, formList, readFormFields } from '#lib/server/http/form.ts';
 import { defaultLanguageCode, listContentLanguages } from '#lib/server/languages/languages.ts';
 import { findMedia } from '#lib/server/media/media-library.ts';
@@ -30,7 +35,8 @@ import {
 	summarizeTranslations,
 	updatePostSettings
 } from '#lib/server/posts/posts.ts';
-import type { DraftSaveMode } from '#lib/server/posts/posts.interfaces.ts';
+import type { NavigationSection } from '#lib/modules/interfaces/navigation.interfaces.ts';
+import type { DraftSaveMode, PostSettingsResult } from '#lib/server/posts/posts.interfaces.ts';
 import {
 	loadTranslationEditor,
 	saveTranslationDraft
@@ -136,10 +142,25 @@ export const load: PageServerLoad = (event) => {
 		};
 	}
 
+	let navigationSection: NavigationSection = 'posts';
+
+	if (post.cardTypeId !== null) {
+		navigationSection = 'cards';
+	}
+
+	if (post.isPage) {
+		navigationSection = 'pages';
+	}
+
 	return {
+		navigationSection,
 		post: {
 			id: post.id,
 			categoryId: post.categoryId,
+			isPage: post.isPage,
+			menuOrder: post.menuOrder,
+			seriesId: post.seriesId,
+			seriesPosition: post.seriesPosition,
 			cover: mediaPreview(post.coverMediaId),
 			hiddenByModerator: post.hiddenByModerator,
 			hiddenReason: post.hiddenReason,
@@ -148,11 +169,13 @@ export const load: PageServerLoad = (event) => {
 		editor,
 		card,
 		ogMedia: mediaPreview(editor.draft.ogMediaId),
+		aiTranslation: aiTranslationOffered(runtime, post),
 		workflow: translationWorkflowView(runtime, user, post, translation),
 		translations: summarizeTranslations(runtime.db, listTranslations(runtime.db, [postId])),
 		languages: listContentLanguages(runtime.db),
 		defaultLanguage: defaultLanguageCode(runtime.db),
-		categories: listCategories(runtime.db)
+		categories: listCategories(runtime.db),
+		series: listSeries(runtime.db)
 	};
 };
 
@@ -218,14 +241,23 @@ export const actions: Actions = {
 		return { unpublished: true };
 	},
 	settings: async (event) => {
-		const { user, postId } = editablePost(event);
-		const input = readPostSettings(await readFormFields(event.request));
+		const { user, post, postId } = editablePost(event);
+		const fields = await readFormFields(event.request);
+		let result: PostSettingsResult | 'invalid_input' = 'invalid_input';
 
-		if (input === null) {
-			return fail(400, { error: 'invalid_input' as const });
+		if (post.isPage) {
+			const input = readPageSettings(fields);
+
+			if (input !== null) {
+				result = updatePageSettings(getRuntime(), user, postId, input);
+			}
+		} else {
+			const input = readPostSettings(fields);
+
+			if (input !== null) {
+				result = updatePostSettings(getRuntime(), user, postId, input);
+			}
 		}
-
-		const result = updatePostSettings(getRuntime(), user, postId, input);
 
 		if (result === 'not_found') {
 			error(404, 'Not found');
@@ -287,6 +319,33 @@ export const actions: Actions = {
 
 		redirect(303, resolve(`panel/posts/${postId}/${result.languageCode}`));
 	},
+	translate: async (event) => {
+		const { user, postId, languageCode } = editablePost(event);
+		const target = readLanguageCode((await readFormFields(event.request)).languageCode);
+
+		if (target === null) {
+			return fail(400, { error: 'unknown_language' as const });
+		}
+
+		const result = await translateIntoNewLanguage(
+			getRuntime(),
+			createAuthRequest(event),
+			user,
+			postId,
+			languageCode,
+			target
+		);
+
+		if (result.status === 'translated') {
+			redirect(303, resolve(`panel/posts/${postId}/${result.languageCode}`));
+		}
+
+		if (result.status === 'not_found') {
+			error(404, 'Not found');
+		}
+
+		return fail(400, aiFailureView(result, user.role === 'founder'));
+	},
 	delete: (event) => {
 		const { user, post, postId } = editablePost(event);
 		const result = deletePost(getRuntime(), createAuthRequest(event), user, postId);
@@ -297,6 +356,10 @@ export const actions: Actions = {
 
 		if (post.cardTypeId !== null) {
 			redirect(303, resolve('panel/cards'));
+		}
+
+		if (post.isPage) {
+			redirect(303, resolve('panel/pages'));
 		}
 
 		redirect(303, resolve('panel/posts'));

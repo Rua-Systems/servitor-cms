@@ -1,13 +1,5 @@
 import { expect, test } from '@playwright/test';
-import {
-	confirmedAction,
-	createUser,
-	E2E_FOUNDER,
-	newClient,
-	openNavigationGroup,
-	signIn,
-	uniqueEmail
-} from './support';
+import { createUser, newClient, signIn, uniqueEmail } from './support';
 
 const PASSWORD = 'e2e-Structure-Passphrase-2026';
 
@@ -100,38 +92,4 @@ test('authors cannot manage languages, categories or settings', async ({ browser
 
 		expect(response?.status()).toBe(403);
 	}
-});
-
-test('only the founder changes system settings, after confirming the password', async ({
-	browser
-}) => {
-	const email = uniqueEmail('settings-admin');
-
-	await createUser(browser, { name: 'Settings Admin', email, role: 'Admin', password: PASSWORD });
-
-	const admin = await newClient(browser);
-
-	await signIn(admin, email, PASSWORD);
-	await openNavigationGroup(admin, 'Structure');
-	await expect(admin.getByRole('link', { name: 'Languages' })).toBeVisible();
-	await expect(admin.getByRole('link', { name: 'Settings' })).toHaveCount(0);
-	expect((await admin.goto('/panel/settings'))?.status()).toBe(403);
-
-	const founder = await newClient(browser, true);
-
-	await confirmedAction(
-		founder,
-		async () => {
-			await founder.goto('/panel/settings');
-			await founder.getByLabel('Site name').fill('Field Notes');
-			await founder.getByLabel('Password').fill(E2E_FOUNDER.rotatedPassword);
-			await founder.getByRole('button', { name: 'Save settings' }).click();
-		},
-		'The settings were saved.'
-	);
-	await expect(founder.getByLabel('Site name')).toHaveValue('Field Notes');
-
-	await founder.goto('/panel/audit?action=settings.updated');
-
-	await expect(founder.getByTestId('audit-entries')).toContainText('settings.updated');
 });

@@ -8,7 +8,8 @@ const complete: PublishReadinessInput = {
 	hasContent: true,
 	excerpt: 'Summary',
 	metaDescription: 'Description',
-	card: null
+	card: null,
+	page: false
 };
 
 function field(
@@ -39,7 +40,8 @@ describe('publishIssues', () => {
 			hasContent: false,
 			excerpt: '',
 			metaDescription: '\n',
-			card: null
+			card: null,
+			page: false
 		});
 
 		expect(issues).toEqual([
@@ -50,12 +52,39 @@ describe('publishIssues', () => {
 		]);
 	});
 
+	it('asks a page only for its title and its content', () => {
+		expect(
+			publishIssues({
+				title: '',
+				hasContent: false,
+				excerpt: '',
+				metaDescription: '',
+				card: null,
+				page: true
+			})
+		).toEqual([
+			{ field: 'title', tab: null, key: 'title' },
+			{ field: 'content', tab: null, key: 'content' }
+		]);
+		expect(
+			publishIssues({
+				title: 'About',
+				hasContent: true,
+				excerpt: '',
+				metaDescription: '',
+				card: null,
+				page: true
+			})
+		).toEqual([]);
+	});
+
 	it('asks a card only for its title and its required card fields', () => {
 		const issues = publishIssues({
 			title: '',
 			hasContent: false,
 			excerpt: '',
 			metaDescription: '',
+			page: false,
 			card: {
 				fields: [
 					field('price', 'price'),

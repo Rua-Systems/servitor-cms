@@ -144,6 +144,7 @@ describe('API key form', () => {
 				['allCategories', 'on'],
 				['expiresOn', '2030-05-01'],
 				['rateLimit', '30'],
+				['writeUserId', 'user-1'],
 				['password', 'secret'],
 				['totpCode', '123 456']
 			])
@@ -156,6 +157,7 @@ describe('API key form', () => {
 				languages: ['en', 'de'],
 				categories: null,
 				expiresAt: new Date('2030-05-01T23:59:59.999Z'),
+				writeUserId: 'user-1',
 				rateLimitPerMinute: 30
 			},
 			confirmation: { password: 'secret', totpCode: '123456' }

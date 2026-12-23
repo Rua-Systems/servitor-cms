@@ -22,4 +22,5 @@ export interface PublishReadinessInput {
 	excerpt: string;
 	metaDescription: string;
 	card: CardReadinessInput | null;
+	page: boolean;
 }

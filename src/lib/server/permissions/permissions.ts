@@ -21,6 +21,7 @@ const RULES: PermissionRules = {
 	'user.create_password_reset_link': (actor, target) =>
 		isOther(actor, target) && canManageRole(actor, target.role),
 	'post.create': () => true,
+	'page.create': (actor) => isStaff(actor),
 	'post.list': () => true,
 	'post.list_all': (actor) => isStaff(actor),
 	'post.view': (actor, post) => isOwner(actor, post) || isStaff(actor),
@@ -34,6 +35,7 @@ const RULES: PermissionRules = {
 	'review.list': (actor) => isStaff(actor),
 	'language.manage': (actor) => isStaff(actor),
 	'category.manage': (actor) => isStaff(actor),
+	'series.manage': (actor) => isStaff(actor),
 	'card_type.manage': (actor) => isStaff(actor),
 	'api_key.manage': (actor) => isStaff(actor),
 	'webhook.manage': (actor) => isStaff(actor),

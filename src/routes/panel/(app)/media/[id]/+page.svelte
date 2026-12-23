@@ -57,6 +57,10 @@
 			parts.unshift(m.dashboard_kind_post());
 		}
 
+		if (usage.kind === 'page') {
+			parts.unshift(m.dashboard_kind_page());
+		}
+
 		return parts.join(' · ');
 	}
 </script>

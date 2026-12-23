@@ -45,7 +45,8 @@ export function uniqueEmail(prefix: string): string {
 export async function newClient(
 	browser: Browser,
 	founder = false,
-	javaScriptEnabled = true
+	javaScriptEnabled = true,
+	timezoneId: string | undefined = undefined
 ): Promise<Page> {
 	clientCount += 1;
 
@@ -55,7 +56,8 @@ export async function newClient(
 	const context = await browser.newContext({
 		extraHTTPHeaders: { 'x-forwarded-for': address },
 		storageState: founderState(founder),
-		javaScriptEnabled
+		javaScriptEnabled,
+		timezoneId
 	});
 
 	return context.newPage();
@@ -79,14 +81,46 @@ export async function signIn(page: Page, email: string, password: string): Promi
 	await page.getByRole('button', { name: 'Sign in' }).click();
 }
 
+export async function ensureContentLanguage(page: Page, code: string, name: string): Promise<void> {
+	await expect(async () => {
+		await page.goto('/panel/languages');
+
+		const list = page.getByTestId('language-list');
+
+		if (!(await list.textContent())?.includes(name)) {
+			await page.getByLabel('Language code').fill(code);
+			await page.getByRole('button', { name: 'Add language' }).click();
+		}
+
+		await expect(list).toContainText(name, { timeout: 3_000 });
+	}).toPass({ intervals: [500], timeout: 45_000 });
+}
+
+export async function openPublicPage(page: Page, path: string): Promise<void> {
+	await expect(async () => {
+		expect((await page.goto(path))?.status()).toBe(200);
+	}).toPass({ intervals: [1_000], timeout: 45_000 });
+}
+
 export async function openNavigationGroup(
 	page: Page,
 	name: 'Structure' | 'Integrations' | 'Administration'
 ): Promise<void> {
-	await page
+	const group = page
 		.getByRole('navigation', { name: 'Main navigation' })
-		.locator('summary', { hasText: name })
-		.click();
+		.locator('details')
+		.filter({ has: page.locator('summary', { hasText: name }) });
+	const firstLink = group.getByRole('link').first();
+
+	await expect(async () => {
+		if (!(await group.evaluate((element) => (element as HTMLDetailsElement).open))) {
+			await group.locator('summary').click();
+		}
+
+		await expect(firstLink).toBeVisible({ timeout: 1_000 });
+		await page.waitForLoadState('networkidle');
+		await expect(firstLink).toBeVisible({ timeout: 1_000 });
+	}).toPass({ intervals: [250], timeout: 20_000 });
 }
 
 export async function signOut(page: Page): Promise<void> {

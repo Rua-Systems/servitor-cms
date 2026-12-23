@@ -1,6 +1,7 @@
 import ArchiveRestore from '@lucide/svelte/icons/archive-restore';
 import BookOpen from '@lucide/svelte/icons/book-open';
 import ClipboardCheck from '@lucide/svelte/icons/clipboard-check';
+import CalendarDays from '@lucide/svelte/icons/calendar-days';
 import FileText from '@lucide/svelte/icons/file-text';
 import FolderTree from '@lucide/svelte/icons/folder-tree';
 import LayoutTemplate from '@lucide/svelte/icons/layout-template';
@@ -10,6 +11,8 @@ import KeyRound from '@lucide/svelte/icons/key-round';
 import LayoutGrid from '@lucide/svelte/icons/layout-grid';
 import Languages from '@lucide/svelte/icons/languages';
 import LayoutDashboard from '@lucide/svelte/icons/layout-dashboard';
+import ListOrdered from '@lucide/svelte/icons/list-ordered';
+import PanelsTopLeft from '@lucide/svelte/icons/panels-top-left';
 import ScrollText from '@lucide/svelte/icons/scroll-text';
 import Settings from '@lucide/svelte/icons/settings';
 import UserRoundCog from '@lucide/svelte/icons/user-round-cog';
@@ -61,9 +64,27 @@ export function panelNavigation(access: PanelNavigationAccess): NavigationGroup[
 			icon: Images,
 			activePrefix: resolve('panel/media'),
 			exact: false
+		},
+		{
+			href: resolve('panel/calendar'),
+			label: m.nav_calendar(),
+			icon: CalendarDays,
+			activePrefix: resolve('panel/calendar'),
+			exact: false
 		}
 	];
 	const structure: NavigationItem[] = [];
+
+	if (access.pages) {
+		content.splice(2, 0, {
+			href: resolve('panel/pages'),
+			label: m.nav_pages(),
+			icon: PanelsTopLeft,
+			activePrefix: resolve('panel/pages'),
+			exact: false
+		});
+	}
+
 	const administration: NavigationItem[] = [];
 	const integrations: NavigationItem[] = [];
 
@@ -93,6 +114,16 @@ export function panelNavigation(access: PanelNavigationAccess): NavigationGroup[
 			label: m.nav_categories(),
 			icon: FolderTree,
 			activePrefix: resolve('panel/categories'),
+			exact: false
+		});
+	}
+
+	if (access.series) {
+		structure.push({
+			href: resolve('panel/series'),
+			label: m.nav_series(),
+			icon: ListOrdered,
+			activePrefix: resolve('panel/series'),
 			exact: false
 		});
 	}
@@ -226,6 +257,19 @@ export function panelFooterLinks(): NavigationItem[] {
 			exact: false
 		}
 	];
+}
+
+export function navigationPathOf(data: Record<string, unknown>): string | null {
+	switch (data.navigationSection) {
+		case 'posts':
+			return resolve('panel/posts');
+		case 'cards':
+			return resolve('panel/cards');
+		case 'pages':
+			return resolve('panel/pages');
+		default:
+			return null;
+	}
 }
 
 export function hasActiveLink(pathname: string, items: NavigationItem[]): boolean {

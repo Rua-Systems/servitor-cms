@@ -1,9 +1,11 @@
-import { and, asc, count, desc, eq, inArray, type SQL } from 'drizzle-orm';
+import { and, asc, count, desc, eq, inArray, isNotNull, type SQL } from 'drizzle-orm';
+import { PAGE_MENU_LIMIT } from '../../constants/pages';
 import { PUBLIC_FEED_SIZE, PUBLIC_PAGE_SIZE } from '../../constants/public';
 import type {
 	PublicAlternate,
 	PublicImage,
 	PublicLanguage,
+	PublicMenuItem,
 	PublicPostPage,
 	PublicPostSummary,
 	PublicPostView,
@@ -30,7 +32,8 @@ import type {
 	PublicTermRecord
 } from './public-posts.interfaces';
 import { redirectedFrom } from '../posts/slug-redirects';
-import { publiclyVisible } from './visibility';
+import { findPostSeries, listRelatedPosts } from './public-series';
+import { publiclyReadable, publiclyVisible } from './visibility';
 
 export function listPublicLanguages(db: DatabaseExecutor): PublicLanguage[] {
 	return db
@@ -127,7 +130,7 @@ export function findPublicPost(
 		.from(postTranslations)
 		.where(
 			and(
-				publiclyVisible(db),
+				publiclyReadable(db),
 				eq(postTranslations.languageCode, languageCode),
 				eq(postTranslations.slug, slug)
 			)
@@ -138,7 +141,7 @@ export function findPublicPost(
 		return null;
 	}
 
-	return buildPostView(db, {
+	const view = buildPostView(db, {
 		translationId: row.translationId,
 		postId: row.postId,
 		languageCode: row.languageCode,
@@ -146,6 +149,16 @@ export function findPublicPost(
 		slug,
 		publishedAt: row.publishedAt
 	});
+
+	if (view === null || view.isPage) {
+		return view;
+	}
+
+	return {
+		...view,
+		series: findPostSeries(db, row.postId, row.languageCode),
+		related: listRelatedPosts(db, row.postId, row.languageCode)
+	};
 }
 
 export function findMovedPostSlug(
@@ -158,7 +171,7 @@ export function findMovedPostSlug(
 		.from(postTranslations)
 		.where(
 			and(
-				publiclyVisible(db),
+				publiclyReadable(db),
 				eq(postTranslations.languageCode, languageCode),
 				redirectedFrom(db, languageCode, slug)
 			)
@@ -187,6 +200,7 @@ export function buildPostView(db: DatabaseExecutor, source: PostViewSource): Pub
 		.select({
 			categoryId: posts.categoryId,
 			coverMediaId: posts.coverMediaId,
+			isPage: posts.isPage,
 			authorName: user.name
 		})
 		.from(posts)
@@ -205,6 +219,7 @@ export function buildPostView(db: DatabaseExecutor, source: PostViewSource): Pub
 		postId: source.postId,
 		languageCode: source.languageCode,
 		slug: source.slug,
+		isPage: post.isPage,
 		title: revision.title,
 		excerpt: revision.excerpt,
 		metaTitle: revision.metaTitle,
@@ -218,7 +233,9 @@ export function buildPostView(db: DatabaseExecutor, source: PostViewSource): Pub
 		tags: revisionTags(db, source.revisionId),
 		cover: imageOf(images, post.coverMediaId),
 		ogImage: imageOf(images, revision.ogMediaId),
-		alternates: publicAlternates(db, source.postId)
+		alternates: publicAlternates(db, source.postId),
+		series: null,
+		related: []
 	};
 }
 
@@ -313,13 +330,32 @@ export function listSitemapEntries(
 		.from(postTranslations)
 		.innerJoin(posts, eq(posts.id, postTranslations.postId))
 		.innerJoin(postRevisions, eq(postRevisions.id, postTranslations.liveRevisionId))
-		.where(listingCondition(db, languageCode, {}))
+		.where(and(publiclyReadable(db), eq(postTranslations.languageCode, languageCode)))
 		.orderBy(desc(postTranslations.publishedAt), desc(postTranslations.id))
 		.all()
 		.map((row) => ({
 			slug: row.slug ?? '',
 			modifiedAt: latest(row.publishedAt, row.revisedAt)
 		}));
+}
+
+export function listMenuPages(db: DatabaseExecutor, languageCode: string): PublicMenuItem[] {
+	return db
+		.select({ slug: postTranslations.slug, title: postRevisions.title })
+		.from(postTranslations)
+		.innerJoin(posts, eq(posts.id, postTranslations.postId))
+		.innerJoin(postRevisions, eq(postRevisions.id, postTranslations.liveRevisionId))
+		.where(
+			and(
+				publiclyVisible(db, 'page'),
+				eq(postTranslations.languageCode, languageCode),
+				isNotNull(posts.menuOrder)
+			)
+		)
+		.orderBy(asc(posts.menuOrder), asc(postRevisions.title), asc(postTranslations.id))
+		.limit(PAGE_MENU_LIMIT)
+		.all()
+		.map((row) => ({ slug: row.slug ?? '', title: row.title }));
 }
 
 function listingCondition(
@@ -359,7 +395,7 @@ function publicAlternates(db: DatabaseExecutor, postId: string): PublicAlternate
 		})
 		.from(postTranslations)
 		.innerJoin(contentLanguages, eq(contentLanguages.code, postTranslations.languageCode))
-		.where(and(publiclyVisible(db), eq(postTranslations.postId, postId)))
+		.where(and(publiclyReadable(db), eq(postTranslations.postId, postId)))
 		.orderBy(asc(contentLanguages.sortOrder), asc(contentLanguages.name))
 		.all()
 		.map((row) => ({ ...row, slug: row.slug ?? '' }));

@@ -2,6 +2,7 @@
 	import Eye from '@lucide/svelte/icons/eye';
 	import EyeOff from '@lucide/svelte/icons/eye-off';
 	import History from '@lucide/svelte/icons/history';
+	import Languages from '@lucide/svelte/icons/languages';
 	import Images from '@lucide/svelte/icons/images';
 	import Save from '@lucide/svelte/icons/save';
 	import Send from '@lucide/svelte/icons/send';
@@ -32,10 +33,17 @@
 		META_TITLE_MAX_LENGTH,
 		POST_EXCERPT_MAX_LENGTH,
 		POST_TITLE_MAX_LENGTH,
+		SERIES_POSITION_MAX,
 		TAG_INPUT_MAX_LENGTH
 	} from '#lib/constants/content.ts';
+	import { PAGE_MENU_ORDER_MAX } from '#lib/constants/pages.ts';
 	import { hasDocumentContent } from '#lib/content/document-content.ts';
-	import { languageLabel, postErrorMessage, postTitle } from '#lib/i18n/post-messages.ts';
+	import {
+		languageLabel,
+		aiErrorMessage,
+		postErrorMessage,
+		postTitle
+	} from '#lib/i18n/post-messages.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { cn } from '#lib/utils.ts';
 	import { errorCodeOf, publishOutcomeOf, savedDraftOf, workflowNoticeOf } from './draft-results';
@@ -119,9 +127,31 @@
 			label: categoryName(category.translations)
 		}))
 	]);
+	const seriesOptions = $derived([
+		{ value: '', label: m.posts_no_series() },
+		...data.series.map((entry) => ({
+			value: entry.id,
+			label: categoryName(entry.translations)
+		}))
+	]);
+	const inSeries = $derived(data.card === null && !data.post.isPage);
 	const cardForm = $derived(form !== null && form !== undefined && 'cardForm' in form);
+	const aiError = $derived(aiErrorMessage(errorCodeOf(form)));
+	const aiDetail = $derived.by(() => {
+		if (
+			form !== null &&
+			form !== undefined &&
+			'aiDetail' in form &&
+			typeof form.aiDetail === 'string'
+		) {
+			return m.posts_ai_error_detail({ detail: form.aiDetail });
+		}
+
+		return null;
+	});
+	let translating = $state(false);
 	const formError = $derived.by(() => {
-		if (cardForm) {
+		if (cardForm || aiError !== null) {
 			return null;
 		}
 
@@ -152,6 +182,37 @@
 
 		return { fields: cardFields, shared: data.card.values, translated: cardValues };
 	});
+	const labels = $derived.by(() => {
+		if (data.post.isPage) {
+			return {
+				titlePlaceholder: m.pages_field_title_placeholder(),
+				settingsDescription: m.pages_settings_description(),
+				settingsSaved: m.pages_settings_saved(),
+				settingsLocked: m.pages_settings_locked(),
+				deleteTitle: m.pages_delete(),
+				deleteDescription: m.pages_delete_description(),
+				deleteConfirmTitle: m.pages_delete_confirm_title(),
+				deleteConfirmDescription: m.pages_delete_confirm_description()
+			};
+		}
+
+		let settingsLocked = m.posts_settings_locked();
+
+		if (inSeries) {
+			settingsLocked = m.posts_settings_locked_series();
+		}
+
+		return {
+			titlePlaceholder: m.posts_field_title_placeholder(),
+			settingsDescription: m.posts_settings_description(),
+			settingsSaved: m.posts_settings_saved(),
+			settingsLocked,
+			deleteTitle: m.posts_delete_title(),
+			deleteDescription: m.posts_delete_description(),
+			deleteConfirmTitle: m.posts_delete_confirm_title(),
+			deleteConfirmDescription: m.posts_delete_confirm_description()
+		};
+	});
 	const restored = $derived(page.url.searchParams.has('restored'));
 	const editorPath = resolve(`panel/posts/${postId}/${languageCode}`);
 	const workflow = $derived(data.workflow);
@@ -159,7 +220,14 @@
 		workflowMessage(workflowNoticeOf(page.url.searchParams.get('workflow')))
 	);
 	const issues = $derived(
-		publishIssues({ title, hasContent, excerpt, metaDescription, card: cardReadiness })
+		publishIssues({
+			title,
+			hasContent,
+			excerpt,
+			metaDescription,
+			card: cardReadiness,
+			page: data.post.isPage
+		})
 	);
 	const canSchedule = $derived(workflow.publishedAt === null);
 	const canUnpublish = $derived(
@@ -621,6 +689,13 @@
 			>
 				{m.cards_back()}
 			</a>
+		{:else if data.post.isPage}
+			<a
+				href={resolve('panel/pages')}
+				class="text-sm text-muted-foreground underline-offset-4 hover:underline"
+			>
+				{m.pages_back()}
+			</a>
 		{:else}
 			<a
 				href={resolve('panel/posts')}
@@ -674,7 +749,14 @@
 				</a>
 			{/each}
 			{#if addableLanguages.length > 0}
-				<form method="POST" action="?/addTranslation" class="flex items-center gap-2">
+				<form
+					method="POST"
+					action="?/addTranslation"
+					class="flex flex-wrap items-center gap-2"
+					onsubmit={(event) => {
+						translating = event.submitter?.getAttribute('formaction') === '?/translate';
+					}}
+				>
 					<Label for="add-translation-language" class="sr-only">
 						{m.posts_add_translation_language()}
 					</Label>
@@ -687,10 +769,39 @@
 					<Button type="submit" size="sm" variant="outline">
 						{m.posts_add_translation()}
 					</Button>
+					{#if data.aiTranslation}
+						<Button
+							type="submit"
+							size="sm"
+							variant="outline"
+							formaction="?/translate"
+							title={m.posts_translate_with_ai_hint()}
+							disabled={translating}
+							data-testid="translate-with-ai"
+						>
+							<Languages />
+							{m.posts_translate_with_ai()}
+						</Button>
+					{/if}
 				</form>
 			{/if}
 		</nav>
 	</div>
+	{#if translating}
+		<Alert.Root>
+			<Alert.Description>{m.posts_translate_with_ai_hint()}</Alert.Description>
+		</Alert.Root>
+	{/if}
+	{#if aiError !== null}
+		<Alert.Root variant="destructive" data-testid="ai-error">
+			<Alert.Description>
+				{aiError}
+				{#if aiDetail !== null}
+					<span class="block">{aiDetail}</span>
+				{/if}
+			</Alert.Description>
+		</Alert.Root>
+	{/if}
 	{#if conflict}
 		<Alert.Root variant="destructive">
 			<Alert.Description>
@@ -761,7 +872,7 @@
 					id="post-title"
 					bind:value={title}
 					maxlength={POST_TITLE_MAX_LENGTH}
-					placeholder={m.posts_field_title_placeholder()}
+					placeholder={labels.titlePlaceholder}
 					class="h-auto rounded-2xl py-3 text-2xl font-semibold"
 					oninput={changed}
 					onblur={flush}
@@ -970,20 +1081,22 @@
 									onblur={flush}
 								/>
 							</div>
-							<div class="grid gap-2">
-								<Label for="post-tags">{m.posts_field_tags()}</Label>
-								<Input
-									id="post-tags"
-									bind:value={tags}
-									maxlength={TAG_INPUT_MAX_LENGTH}
-									placeholder={m.posts_field_tags_placeholder()}
-									oninput={changed}
-									onblur={flush}
-								/>
-								<p class="text-xs text-muted-foreground">
-									{m.posts_field_tags_hint()}
-								</p>
-							</div>
+							{#if !data.post.isPage}
+								<div class="grid gap-2">
+									<Label for="post-tags">{m.posts_field_tags()}</Label>
+									<Input
+										id="post-tags"
+										bind:value={tags}
+										maxlength={TAG_INPUT_MAX_LENGTH}
+										placeholder={m.posts_field_tags_placeholder()}
+										oninput={changed}
+										onblur={flush}
+									/>
+									<p class="text-xs text-muted-foreground">
+										{m.posts_field_tags_hint()}
+									</p>
+								</div>
+							{/if}
 						</Tabs.Content>
 						<Tabs.Content value="seo" class="grid gap-4 pt-2">
 							<div class="grid gap-2">
@@ -1019,22 +1132,75 @@
 							/>
 						</Tabs.Content>
 						<Tabs.Content value="settings" class="grid gap-4 pt-2">
-							<p class="text-muted-foreground">{m.posts_settings_description()}</p>
+							<p class="text-muted-foreground">{labels.settingsDescription}</p>
 							<form
 								method="POST"
 								action="?/settings"
 								class="grid gap-4"
 								use:enhance={keepSettingsState}
 							>
-								<div class="grid gap-2">
-									<Label for="post-category">{m.posts_field_category()}</Label>
-									<NativeSelect
-										id="post-category"
-										name="categoryId"
-										options={categoryOptions}
-										value={data.post.categoryId ?? ''}
-									/>
-								</div>
+								{#if data.post.isPage}
+									<div class="grid gap-2">
+										<Label for="page-menu-order">
+											{m.pages_field_menu_order()}
+										</Label>
+										<Input
+											id="page-menu-order"
+											name="menuOrder"
+											type="number"
+											min={0}
+											max={PAGE_MENU_ORDER_MAX}
+											step={1}
+											inputmode="numeric"
+											value={data.post.menuOrder ?? ''}
+											disabled={data.post.settingsLocked}
+										/>
+										<p class="text-xs text-muted-foreground">
+											{m.pages_field_menu_order_hint()}
+										</p>
+									</div>
+								{:else}
+									<div class="grid gap-2">
+										<Label for="post-category">
+											{m.posts_field_category()}
+										</Label>
+										<NativeSelect
+											id="post-category"
+											name="categoryId"
+											options={categoryOptions}
+											value={data.post.categoryId ?? ''}
+										/>
+									</div>
+								{/if}
+								{#if inSeries && data.series.length > 0}
+									<div class="grid gap-2">
+										<Label for="post-series">{m.posts_field_series()}</Label>
+										<NativeSelect
+											id="post-series"
+											name="seriesId"
+											options={seriesOptions}
+											value={data.post.seriesId ?? ''}
+										/>
+									</div>
+									<div class="grid gap-2">
+										<Label for="post-series-position">
+											{m.posts_field_series_position()}
+										</Label>
+										<Input
+											id="post-series-position"
+											name="seriesPosition"
+											type="number"
+											min={1}
+											max={SERIES_POSITION_MAX}
+											step={1}
+											inputmode="numeric"
+											value={data.post.seriesPosition ?? ''}
+										/>
+										<p class="text-xs text-muted-foreground">
+											{m.posts_field_series_position_hint()}
+										</p>
+									</div>
+								{/if}
 								<MediaField
 									id="post-cover"
 									label={m.posts_field_cover()}
@@ -1046,12 +1212,12 @@
 								/>
 								{#if data.post.settingsLocked}
 									<p class="text-xs text-muted-foreground">
-										{m.posts_settings_locked()}
+										{labels.settingsLocked}
 									</p>
 								{/if}
 								{#if settingsSaved}
 									<p class="text-sm text-muted-foreground" role="status">
-										{m.posts_settings_saved()}
+										{labels.settingsSaved}
 									</p>
 								{/if}
 								{#if formError !== null}
@@ -1073,12 +1239,12 @@
 			</Card.Root>
 			<Card.Root>
 				<Card.Header>
-					<Card.Title><h2 class="font-semibold">{m.posts_delete_title()}</h2></Card.Title>
-					<Card.Description>{m.posts_delete_description()}</Card.Description>
+					<Card.Title><h2 class="font-semibold">{labels.deleteTitle}</h2></Card.Title>
+					<Card.Description>{labels.deleteDescription}</Card.Description>
 				</Card.Header>
 				<Card.Content>
 					<Button variant="destructive" onclick={() => (deleteOpen = true)}>
-						{m.posts_delete()}
+						{labels.deleteTitle}
 					</Button>
 				</Card.Content>
 			</Card.Root>
@@ -1088,8 +1254,8 @@
 <Dialog.Root bind:open={deleteOpen}>
 	<Dialog.Content>
 		<Dialog.Header>
-			<Dialog.Title>{m.posts_delete_confirm_title()}</Dialog.Title>
-			<Dialog.Description>{m.posts_delete_confirm_description()}</Dialog.Description>
+			<Dialog.Title>{labels.deleteConfirmTitle}</Dialog.Title>
+			<Dialog.Description>{labels.deleteConfirmDescription}</Dialog.Description>
 		</Dialog.Header>
 		<form method="POST" action="?/delete">
 			<Dialog.Footer>

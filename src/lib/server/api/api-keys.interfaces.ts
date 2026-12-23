@@ -1,4 +1,10 @@
+import type { UserRole } from '../../constants/users';
 import type { ReauthenticationResult } from '../auth/reauthentication.interfaces';
+
+export interface WriteUserCandidate {
+	id: string;
+	role: UserRole;
+}
 
 export interface ApiKeyInput {
 	name: string;
@@ -6,12 +12,13 @@ export interface ApiKeyInput {
 	categories: string[] | null;
 	expiresAt: Date | null;
 	rateLimitPerMinute: number | null;
+	writeUserId: string | null;
 }
 
 export type ApiKeyCreateResult =
 	| { status: 'created'; id: string; key: string }
 	| { status: Exclude<ReauthenticationResult, 'verified'> }
-	| { status: 'unknown_language' | 'unknown_category' | 'invalid_expiry' };
+	| { status: 'unknown_language' | 'unknown_category' | 'invalid_expiry' | 'unknown_user' };
 
 export type ApiKeyRevokeResult =
 	'revoked' | 'not_found' | 'already_revoked' | Exclude<ReauthenticationResult, 'verified'>;
@@ -31,6 +38,7 @@ export interface ApiKeyView {
 	revokedAt: Date | null;
 	createdAt: Date;
 	createdByName: string;
+	writeUserName: string | null;
 }
 
 export interface ApiKeyContext {
@@ -38,4 +46,5 @@ export interface ApiKeyContext {
 	rateLimitPerMinute: number | null;
 	languages: string[] | null;
 	categories: string[] | null;
+	writeUserId: string | null;
 }

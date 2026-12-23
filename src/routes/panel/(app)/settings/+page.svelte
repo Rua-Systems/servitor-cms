@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { resolve } from '$app/paths';
 	import NativeSelect from '#lib/components/native-select.svelte';
 	import PasswordInput from '#lib/components/password-input.svelte';
 	import * as Alert from '#lib/components/ui/alert/index.ts';
@@ -19,6 +20,14 @@
 			label: `${language.name} (${language.code})`
 		}))
 	);
+
+	const aiSummary = $derived.by(() => {
+		if (data.ai.enabled && data.ai.hasKey) {
+			return m.settings_ai_on({ model: data.ai.model });
+		}
+
+		return m.settings_ai_off();
+	});
 
 	const statusMessage = $derived.by(() => {
 		if (!form || !('result' in form)) {
@@ -170,5 +179,18 @@
 				<Button type="submit">{m.settings_submit()}</Button>
 			</div>
 		</form>
+	</Card.Content>
+</Card.Root>
+<Card.Root class="mt-6">
+	<Card.Header>
+		<Card.Title>
+			<h2 class="text-lg font-semibold">{m.settings_ai_title()}</h2>
+		</Card.Title>
+		<Card.Description data-testid="ai-summary">{aiSummary}</Card.Description>
+	</Card.Header>
+	<Card.Content>
+		<Button variant="outline" href={resolve('panel/settings/ai')}>
+			{m.settings_ai_open()}
+		</Button>
 	</Card.Content>
 </Card.Root>

@@ -24,6 +24,10 @@ export const API_SEARCH_MAX_LENGTH = 200;
 
 export const API_SEARCH_MAX_TERMS = 10;
 
+export const API_RELATED_POSTS = 5;
+
+export const API_MAX_RELATED_POSTS = 10;
+
 export const API_MAX_LANGUAGE_FILTERS = 20;
 
 export const API_CONTENT_FORMATS = ['html', 'json', 'both'] as const;
@@ -33,6 +37,12 @@ export type ApiContentFormat = (typeof API_CONTENT_FORMATS)[number];
 export const API_SORT_FIELDS = ['published_at', 'updated_at'] as const;
 
 export type ApiSortField = (typeof API_SORT_FIELDS)[number];
+
+export const API_POST_SORT_FIELDS = [...API_SORT_FIELDS, 'views'] as const;
+
+export type ApiPostSortField = (typeof API_POST_SORT_FIELDS)[number];
+
+export const API_VIEW_SORT_DAYS = 30;
 
 export const API_SORT_ORDERS = ['asc', 'desc'] as const;
 
@@ -55,6 +65,20 @@ export const API_MAX_CARD_FIELD_FILTERS = 20;
 export const API_MAX_CARD_FILTER_VALUES = 50;
 
 export const API_CARD_FILTER_VALUE_MAX_LENGTH = 500;
+
+export const API_DRAFTS_PATH = `${API_PREFIX}/drafts`;
+
+export const API_WRITE_RATE_LIMIT_PER_MINUTE = 30;
+
+export const API_WRITE_BODY_MAX_LENGTH = 1_500_000;
+
+export const API_WRITE_CONTENT_FORMATS = ['html', 'markdown', 'json'] as const;
+
+export type ApiWriteContentFormat = (typeof API_WRITE_CONTENT_FORMATS)[number];
+
+export const API_DRAFT_CONTENT_FORMATS = ['html', 'json'] as const;
+
+export type ApiDraftContentFormat = (typeof API_DRAFT_CONTENT_FORMATS)[number];
 
 export const API_QUERY_KEY_NAMES = ['key', 'api_key', 'apikey', 'access_token', 'token'] as const;
 

@@ -9,10 +9,13 @@ import {
 } from '#lib/server/public/public-site.ts';
 import { postSeo } from '#lib/server/public/seo.ts';
 import { getRuntime } from '#lib/server/runtime.ts';
+import { recordPostView, viewRequest } from '#lib/server/views/views.ts';
 import type { PageServerLoad } from './$types';
 
-export const load: PageServerLoad = ({ params }) => {
-	const { db, env } = getRuntime();
+export const load: PageServerLoad = (event) => {
+	const { params } = event;
+	const runtime = getRuntime();
+	const { db, env } = runtime;
 	const settings = requirePublicSite(db);
 	const language = publicLanguageParam(db, params.lang);
 	const slug = slugParam(params.slug);
@@ -27,6 +30,8 @@ export const load: PageServerLoad = ({ params }) => {
 
 		error(404, 'Not found');
 	}
+
+	recordPostView(runtime, viewRequest(event), post.translationId);
 
 	return {
 		post,

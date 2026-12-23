@@ -20,6 +20,10 @@ export function publishIssues(input: PublishReadinessInput): PublishIssue[] {
 		issues.push({ field: 'content', tab: null, key: 'content' });
 	}
 
+	if (input.page) {
+		return issues;
+	}
+
 	if (input.excerpt.trim() === '') {
 		issues.push({ field: 'excerpt', tab: 'details', key: 'excerpt' });
 	}

@@ -48,6 +48,15 @@ test('staff create an API key, use it and revoke it', async ({ browser, request 
 		405
 	);
 	expect((await request.post('/api/v1/posts', { headers: authorized })).status()).toBe(403);
+
+	const draft = await request.post('/api/v1/drafts', {
+		headers: authorized,
+		data: { language: 'en', title: 'Not allowed' }
+	});
+
+	expect(draft.status()).toBe(403);
+	expect(await draft.json()).toMatchObject({ error: { code: 'read_only_key' } });
+	expect((await request.get('/api/v1/drafts', { headers: authorized })).status()).toBe(403);
 	expect((await request.get('/api/v1/unknown', { headers: authorized })).status()).toBe(404);
 	expect(await (await request.get('/api/v1/openapi.json')).json()).toMatchObject({
 		openapi: '3.1.0'

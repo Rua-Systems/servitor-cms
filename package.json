@@ -1,7 +1,7 @@
 {
 	"name": "servitor-cms",
 	"private": true,
-	"version": "0.4.1",
+	"version": "0.5.0",
 	"description": "Self-hostable, multilingual CMS for blog posts and articles, with a review workflow, a read-only REST API and webhooks.",
 	"license": "Apache-2.0",
 	"homepage": "https://servitor.rua.systems",
@@ -67,6 +67,7 @@
 		"vitest": "^5.1.2"
 	},
 	"dependencies": {
+		"@anthropic-ai/sdk": "^1.25.0",
 		"@floating-ui/dom": "^1.8.1",
 		"@sindresorhus/slugify": "^3.0.1",
 		"@tiptap/core": "^3.35.3",

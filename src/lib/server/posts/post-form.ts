@@ -6,6 +6,7 @@ import {
 	META_TITLE_MAX_LENGTH,
 	POST_EXCERPT_MAX_LENGTH,
 	POST_TITLE_MAX_LENGTH,
+	SERIES_POSITION_MAX,
 	TAG_INPUT_MAX_LENGTH,
 	TRANSLATION_STATUSES
 } from '../../constants/content';
@@ -40,7 +41,18 @@ const draftSchema = z.object({
 
 const settingsSchema = z.object({
 	categoryId: optionalId,
-	coverMediaId: optionalId
+	coverMediaId: optionalId,
+	seriesId: optionalId.optional(),
+	seriesPosition: z
+		.union([
+			z.literal(''),
+			z
+				.string()
+				.regex(/^[0-9]{1,4}$/)
+				.transform(Number)
+				.pipe(z.number().min(1).max(SERIES_POSITION_MAX))
+		])
+		.default('')
 });
 
 const postIdSchema = z.uuid();
@@ -74,10 +86,22 @@ export function readPostSettings(
 		return null;
 	}
 
-	return {
+	const settings: PostSettingsInput = {
 		categoryId: emptyToNull(parsed.data.categoryId),
 		coverMediaId: emptyToNull(parsed.data.coverMediaId)
 	};
+
+	if (parsed.data.seriesId !== undefined) {
+		let position: number | null = null;
+
+		if (parsed.data.seriesPosition !== '') {
+			position = parsed.data.seriesPosition;
+		}
+
+		settings.series = { seriesId: emptyToNull(parsed.data.seriesId), position };
+	}
+
+	return settings;
 }
 
 export function readScheduledAt(

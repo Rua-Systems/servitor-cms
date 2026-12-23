@@ -1,4 +1,4 @@
-import { and, asc, count, desc, eq, inArray, isNotNull, isNull, sql, type SQL } from 'drizzle-orm';
+import { and, asc, count, desc, eq, inArray, isNotNull, sql, type SQL } from 'drizzle-orm';
 import type { TranslationStatus } from '../../constants/content';
 import { recordAuditEntry } from '../audit/audit-log';
 import type { AuthUser } from '../auth/auth';
@@ -13,6 +13,7 @@ import {
 	postRevisions,
 	postTranslations,
 	posts,
+	series,
 	user
 } from '../db/schema';
 import { unusableMediaIds } from '../media/media-library';
@@ -20,6 +21,8 @@ import { can, publishesDirectly, requirePermission } from '../permissions/permis
 import type { PostSubject } from '../permissions/permissions.interfaces';
 import type { Runtime } from '../runtime.interfaces';
 import { enqueuePostEvent } from '../webhooks/outbox';
+import { totalViewsByPost } from '../views/view-totals';
+import { kindOf, ofKind } from './post-kind';
 import type {
 	PostCreateResult,
 	PostDeleteResult,
@@ -28,6 +31,7 @@ import type {
 	PostListItem,
 	PostListPage,
 	PostRecord,
+	PostSeriesInput,
 	PostSettingsInput,
 	PostSettingsResult,
 	TranslationAddResult,
@@ -52,6 +56,10 @@ export function findPost(db: DatabaseExecutor, postId: string): PostRecord | nul
 			categoryId: posts.categoryId,
 			coverMediaId: posts.coverMediaId,
 			cardTypeId: posts.cardTypeId,
+			isPage: posts.isPage,
+			menuOrder: posts.menuOrder,
+			seriesId: posts.seriesId,
+			seriesPosition: posts.seriesPosition,
 			hiddenByModerator: posts.hiddenByModerator,
 			hiddenReason: posts.hiddenReason,
 			createdAt: posts.createdAt,
@@ -183,7 +191,7 @@ export function listPosts(
 ): PostListPage {
 	const filter = and(
 		listFilter(actor, includeOthers),
-		kindFilter(kind),
+		ofKind(kind),
 		titleFilter(filters.search),
 		statusFilter(filters.status)
 	);
@@ -197,6 +205,7 @@ export function listPosts(
 			ownerName: user.name,
 			coverMediaId: posts.coverMediaId,
 			cardTypeName: cardTypes.name,
+			menuOrder: posts.menuOrder,
 			hiddenByModerator: posts.hiddenByModerator,
 			updatedAt: posts.updatedAt
 		})
@@ -222,10 +231,16 @@ export function listPosts(
 		summaries.set(postId, list);
 	});
 
+	const views = totalViewsByPost(
+		db,
+		rows.map((row) => row.id)
+	);
 	const items: PostListItem[] = rows.map((row) => ({
 		...row,
+		kind,
 		own: row.ownerId === actor.id,
-		translations: summaries.get(row.id) ?? []
+		translations: summaries.get(row.id) ?? [],
+		views: views.get(row.id) ?? 0
 	}));
 
 	return { items, page, pageCount, total };
@@ -245,6 +260,10 @@ export function updatePostSettings(
 
 	requirePermission(actor, 'post.edit', postSubject(post));
 
+	if (post.isPage && input.categoryId !== null) {
+		return 'unknown_category';
+	}
+
 	if (input.categoryId !== null && !categoryExists(runtime.db, input.categoryId)) {
 		return 'unknown_category';
 	}
@@ -257,8 +276,17 @@ export function updatePostSettings(
 		return 'invalid_media';
 	}
 
+	const membership = seriesMembership(runtime.db, post, input.series);
+
+	if (membership === null) {
+		return 'unknown_series';
+	}
+
 	const changed =
-		input.categoryId !== post.categoryId || input.coverMediaId !== post.coverMediaId;
+		input.categoryId !== post.categoryId ||
+		input.coverMediaId !== post.coverMediaId ||
+		membership.seriesId !== post.seriesId ||
+		membership.position !== post.seriesPosition;
 
 	if (changed && !publishesDirectly(actor) && hasLiveTranslation(runtime.db, postId)) {
 		return 'locked';
@@ -269,12 +297,44 @@ export function updatePostSettings(
 		.set({
 			categoryId: input.categoryId,
 			coverMediaId: input.coverMediaId,
+			seriesId: membership.seriesId,
+			seriesPosition: membership.position,
 			updatedAt: new Date()
 		})
 		.where(eq(posts.id, postId))
 		.run();
 
 	return 'saved';
+}
+
+function seriesMembership(
+	db: DatabaseExecutor,
+	post: PostRecord,
+	requested: PostSeriesInput | undefined
+): PostSeriesInput | null {
+	if (requested === undefined) {
+		return { seriesId: post.seriesId, position: post.seriesPosition };
+	}
+
+	if (requested.seriesId === null) {
+		return { seriesId: null, position: null };
+	}
+
+	if (kindOf(post) !== 'post') {
+		return null;
+	}
+
+	const row = db
+		.select({ id: series.id })
+		.from(series)
+		.where(eq(series.id, requested.seriesId))
+		.get();
+
+	if (row === undefined) {
+		return null;
+	}
+
+	return requested;
 }
 
 export function postSettingsLocked(db: AppDatabase, actor: AuthUser, postId: string): boolean {
@@ -343,14 +403,6 @@ export function canViewPost(actor: AuthUser, post: PostRecord): boolean {
 	return can(actor, 'post.view', postSubject(post));
 }
 
-function kindFilter(kind: PostKind): SQL {
-	if (kind === 'card') {
-		return isNotNull(posts.cardTypeId);
-	}
-
-	return isNull(posts.cardTypeId);
-}
-
 function titleFilter(search: string): SQL | undefined {
 	const fragment = search.replace(LIKE_WILDCARDS, '').trim();
 
@@ -371,7 +423,7 @@ function statusFilter(status: TranslationStatus | null): SQL | undefined {
 	return sql`exists (select 1 from ${postTranslations} where ${postTranslations.postId} = ${posts.id} and ${postTranslations.status} = ${status})`;
 }
 
-function listFilter(actor: AuthUser, includeOthers: boolean): SQL | undefined {
+export function listFilter(actor: AuthUser, includeOthers: boolean): SQL | undefined {
 	requirePermission(actor, 'post.list', null);
 
 	if (!includeOthers) {
@@ -463,7 +515,7 @@ function categoryExists(db: DatabaseExecutor, categoryId: string): boolean {
 	return row !== undefined;
 }
 
-function hasLiveTranslation(db: DatabaseExecutor, postId: string): boolean {
+export function hasLiveTranslation(db: DatabaseExecutor, postId: string): boolean {
 	const row = db
 		.select({ id: postTranslations.id })
 		.from(postTranslations)

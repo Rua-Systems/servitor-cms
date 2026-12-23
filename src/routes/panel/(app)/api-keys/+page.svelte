@@ -4,6 +4,7 @@
 	import ConfirmFields from '#lib/components/confirm-fields.svelte';
 	import CopyField from '#lib/components/copy-field.svelte';
 	import FormattedDate from '#lib/components/formatted-date.svelte';
+	import NativeSelect from '#lib/components/native-select.svelte';
 	import * as Alert from '#lib/components/ui/alert/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
@@ -37,6 +38,10 @@
 	});
 	const revoked = $derived(form !== null && form !== undefined && 'revoked' in form);
 	const revokeName = $derived(data.keys.find((key) => key.id === revokeTarget)?.name ?? '');
+	const writerOptions = $derived([
+		{ value: '', label: m.api_keys_write_none() },
+		...data.writers
+	]);
 	const categoryNames = $derived(
 		new Map(data.categories.map((category) => [category.id, category.name]))
 	);
@@ -165,6 +170,16 @@
 						</p>
 					</div>
 				</div>
+				<div class="grid gap-2">
+					<Label for="api-key-write-user">{m.api_keys_write_user()}</Label>
+					<NativeSelect
+						id="api-key-write-user"
+						name="writeUserId"
+						options={writerOptions}
+						value=""
+					/>
+					<p class="text-sm text-muted-foreground">{m.api_keys_write_hint()}</p>
+				</div>
 				<ConfirmFields idPrefix="api-key-create" twoFactor={data.actorTwoFactorEnabled} />
 				<div>
 					<Button type="submit">
@@ -258,6 +273,16 @@
 											})}
 										{:else}
 											{m.api_keys_default_rate()}
+										{/if}
+									</dd>
+								</div>
+								<div data-testid="api-key-access">
+									<dt class="sr-only">{m.api_keys_write_user()}</dt>
+									<dd>
+										{#if key.writeUserName !== null}
+											{m.api_keys_writes_as({ name: key.writeUserName })}
+										{:else}
+											{m.api_keys_read_only()}
 										{/if}
 									</dd>
 								</div>

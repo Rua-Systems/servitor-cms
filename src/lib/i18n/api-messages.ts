@@ -12,6 +12,8 @@ export function apiKeyErrorMessage(error: string | undefined): string | null {
 		case 'unknown_language':
 		case 'unknown_category':
 			return m.api_keys_error_unknown();
+		case 'unknown_user':
+			return m.api_keys_error_user();
 		case 'already_revoked':
 			return m.api_keys_error_state();
 		default:

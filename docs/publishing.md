@@ -24,6 +24,8 @@ Before a translation is published for the first time, **Publish at (optional)** 
 
 To cancel a scheduled publication, choose **Unpublish**. The translation stays offline and can be scheduled or published again.
 
+The [calendar](calendar.md) shows everything that is scheduled, day by day.
+
 ## Publishing with review
 
 Authors whose changes need approval see **Submit for review** instead of **Publish**:

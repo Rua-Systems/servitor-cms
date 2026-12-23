@@ -22,6 +22,7 @@ export function insertTestApiKey(
 			rateLimitPerMinute: options.rateLimitPerMinute ?? null,
 			expiresAt: options.expiresAt ?? null,
 			revokedAt: options.revokedAt ?? null,
+			writeUserId: options.writeUserId ?? null,
 			createdBy
 		})
 		.run();
@@ -35,6 +36,32 @@ export function insertTestApiKey(
 	}
 
 	return { id, key };
+}
+
+export function apiWriteRequest(
+	path: string,
+	key: string | null,
+	method: 'POST' | 'PUT',
+	body: unknown,
+	headers: Record<string, string> = {}
+) {
+	const url = new URL(`http://localhost:4173/api/v1${path}`);
+	const requestHeaders = new Headers({ 'content-type': 'application/json', ...headers });
+	let text = JSON.stringify(body);
+
+	if (key !== null) {
+		requestHeaders.set('authorization', `Bearer ${key}`);
+	}
+
+	if (typeof body === 'string') {
+		text = body;
+	}
+
+	return {
+		url,
+		request: new Request(url, { method, headers: requestHeaders, body: text }),
+		locals: { requestId: 'test', user: null, session: null, preferences: null }
+	};
 }
 
 export function apiRequest(path: string, key: string | null, headers: Record<string, string> = {}) {

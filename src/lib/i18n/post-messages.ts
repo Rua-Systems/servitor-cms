@@ -48,6 +48,39 @@ export function postTitle(title: string): string {
 	return title;
 }
 
+export function aiErrorMessage(error: string | undefined): string | null {
+	switch (error) {
+		case 'ai_unavailable':
+			return m.posts_ai_error_unavailable();
+		case 'ai_key_unreadable':
+			return m.posts_ai_error_key_unreadable();
+		case 'ai_not_supported':
+			return m.posts_ai_error_not_supported();
+		case 'ai_source_empty':
+			return m.posts_ai_error_source_empty();
+		case 'ai_too_long':
+			return m.posts_ai_error_too_long();
+		case 'ai_too_many':
+			return m.posts_ai_error_too_many();
+		case 'ai_invalid_key':
+			return m.posts_ai_error_invalid_key();
+		case 'ai_rate_limited':
+			return m.posts_ai_error_rate_limited();
+		case 'ai_unreachable':
+			return m.posts_ai_error_unreachable();
+		case 'ai_timeout':
+			return m.posts_ai_error_timeout();
+		case 'ai_rejected':
+			return m.posts_ai_error_rejected();
+		case 'ai_refused':
+			return m.posts_ai_error_refused();
+		case 'ai_unusable':
+			return m.posts_ai_error_unusable();
+		default:
+			return null;
+	}
+}
+
 export function postErrorMessage(error: string | undefined): string | null {
 	switch (error) {
 		case undefined:
@@ -60,6 +93,8 @@ export function postErrorMessage(error: string | undefined): string | null {
 			return m.posts_error_translation_exists();
 		case 'unknown_category':
 			return m.posts_error_unknown_category();
+		case 'unknown_series':
+			return m.posts_error_unknown_series();
 		case 'invalid_media':
 			return m.posts_error_invalid_media();
 		case 'locked':

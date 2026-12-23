@@ -1,5 +1,6 @@
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { and, desc, eq, inArray, isNull, lt, or } from 'drizzle-orm';
+import { alias } from 'drizzle-orm/sqlite-core';
 import {
 	API_KEY_BYTES,
 	API_KEY_LAST_USED_RESOLUTION_MS,
@@ -7,6 +8,7 @@ import {
 	API_KEY_PREFIX,
 	API_KEY_VISIBLE_CHARACTERS
 } from '../../constants/api';
+import type { UserRole } from '../../constants/users';
 import { recordAuditEntry } from '../audit/audit-log';
 import type { AuthUser } from '../auth/auth';
 import type { AuthRequest } from '../auth/auth-request.interfaces';
@@ -29,8 +31,13 @@ import type {
 	ApiKeyInput,
 	ApiKeyRevokeResult,
 	ApiKeyStatus,
-	ApiKeyView
+	ApiKeyView,
+	WriteUserCandidate
 } from './api-keys.interfaces';
+
+const writeUser = alias(user, 'write_user');
+
+const ROLE_RANK: Record<UserRole, number> = { author: 0, admin: 1, founder: 2 };
 
 export function generateApiKey(): string {
 	return `${API_KEY_PREFIX}${randomBytes(API_KEY_BYTES).toString('base64url')}`;
@@ -74,6 +81,10 @@ export async function createApiKey(
 		return { status: 'unknown_category' };
 	}
 
+	if (input.writeUserId !== null && !isWritableUser(db, actor, input.writeUserId)) {
+		return { status: 'unknown_user' };
+	}
+
 	const key = generateApiKey();
 	const id = crypto.randomUUID();
 	const prefix = apiKeyPrefix(key);
@@ -89,6 +100,7 @@ export async function createApiKey(
 				allCategories: input.categories === null,
 				rateLimitPerMinute: input.rateLimitPerMinute,
 				expiresAt: input.expiresAt,
+				writeUserId: input.writeUserId,
 				createdBy: actor.id,
 				createdAt: now
 			})
@@ -114,7 +126,8 @@ export async function createApiKey(
 				languages: input.languages,
 				categories: input.categories,
 				expiresAt: input.expiresAt?.toISOString() ?? null,
-				rateLimitPerMinute: input.rateLimitPerMinute
+				rateLimitPerMinute: input.rateLimitPerMinute,
+				writeUserId: input.writeUserId
 			},
 			ip: request.ip,
 			userAgent: request.userAgent
@@ -184,10 +197,12 @@ export function listApiKeys(db: DatabaseExecutor, now: Date = new Date()): ApiKe
 			lastUsedAt: apiKeys.lastUsedAt,
 			revokedAt: apiKeys.revokedAt,
 			createdAt: apiKeys.createdAt,
-			createdByName: user.name
+			createdByName: user.name,
+			writeUserName: writeUser.name
 		})
 		.from(apiKeys)
 		.innerJoin(user, eq(user.id, apiKeys.createdBy))
+		.leftJoin(writeUser, eq(writeUser.id, apiKeys.writeUserId))
 		.orderBy(desc(apiKeys.createdAt))
 		.all();
 	const scopes = keyScopes(
@@ -207,7 +222,8 @@ export function listApiKeys(db: DatabaseExecutor, now: Date = new Date()): ApiKe
 		lastUsedAt: row.lastUsedAt,
 		revokedAt: row.revokedAt,
 		createdAt: row.createdAt,
-		createdByName: row.createdByName
+		createdByName: row.createdByName,
+		writeUserName: row.writeUserName
 	}));
 }
 
@@ -250,7 +266,8 @@ export function authenticateApiKey(
 		id: match.id,
 		rateLimitPerMinute: match.rateLimitPerMinute,
 		languages: scopeList(match.allLanguages, scopes.languages.get(match.id)),
-		categories: scopeList(match.allCategories, scopes.categories.get(match.id))
+		categories: scopeList(match.allCategories, scopes.categories.get(match.id)),
+		writeUserId: match.writeUserId
 	};
 }
 
@@ -320,6 +337,20 @@ function scopeList(all: boolean, entries: string[] | undefined): string[] | null
 	}
 
 	return [...(entries ?? [])].sort();
+}
+
+export function canWriteAs(actor: WriteUserCandidate, target: WriteUserCandidate): boolean {
+	return target.id === actor.id || ROLE_RANK[target.role] < ROLE_RANK[actor.role];
+}
+
+function isWritableUser(db: DatabaseExecutor, actor: AuthUser, userId: string): boolean {
+	const row = db
+		.select({ id: user.id, role: user.role, deactivatedAt: user.deactivatedAt })
+		.from(user)
+		.where(eq(user.id, userId))
+		.get();
+
+	return row !== undefined && row.deactivatedAt === null && canWriteAs(actor, row);
 }
 
 function allExist(

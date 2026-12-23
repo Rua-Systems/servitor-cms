@@ -19,12 +19,16 @@ export interface NavigationGroup {
 	items: NavigationItem[];
 }
 
+export type NavigationSection = 'posts' | 'cards' | 'pages';
+
 export interface PanelNavigationAccess {
+	pages: boolean;
 	reviews: boolean;
 	users: boolean;
 	audit: boolean;
 	languages: boolean;
 	categories: boolean;
+	series: boolean;
 	cardTypes: boolean;
 	settings: boolean;
 	backups: boolean;

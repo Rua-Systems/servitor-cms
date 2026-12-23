@@ -28,6 +28,22 @@
 			>
 				{data.siteName}
 			</a>
+			{#if data.menu.length > 0}
+				<nav aria-label={m.public_menu()} class="order-last w-full sm:order-none sm:w-auto">
+					<ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm" lang={languageCode}>
+						{#each data.menu as item (item.slug)}
+							<li>
+								<a
+									href={resolve(`blog/${languageCode}/${item.slug}`)}
+									class="text-muted-foreground hover:text-foreground"
+								>
+									{item.title}
+								</a>
+							</li>
+						{/each}
+					</ul>
+				</nav>
+			{/if}
 			<a
 				href={resolve(`blog/${languageCode}/rss.xml`)}
 				class="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"

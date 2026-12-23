@@ -69,11 +69,24 @@ export function parseQueryValues<TSchema extends z.ZodType>(
 	return parsed.data;
 }
 
-function describeIssues(issues: z.core.$ZodIssue[]): string {
+export function parseBody<TSchema extends z.ZodType>(
+	body: unknown,
+	schema: TSchema
+): z.output<TSchema> {
+	const parsed = schema.safeParse(body);
+
+	if (!parsed.success) {
+		throw new ApiError(400, 'invalid_body', describeIssues(parsed.error.issues, 'field'));
+	}
+
+	return parsed.data;
+}
+
+function describeIssues(issues: z.core.$ZodIssue[], noun = 'query parameter'): string {
 	return issues
 		.map((issue) => {
 			if (issue.code === 'unrecognized_keys') {
-				return issue.keys.map((key) => `Unknown query parameter "${key}".`).join(' ');
+				return issue.keys.map((key) => `Unknown ${noun} "${key}".`).join(' ');
 			}
 
 			return `Invalid value for "${issue.path.map(String).join('.')}": ${issue.message}.`;

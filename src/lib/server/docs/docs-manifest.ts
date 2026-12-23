@@ -18,7 +18,10 @@ export const DOCS_SECTIONS: readonly { id: DocsSectionId; files: readonly string
 			'users.md',
 			'posts.md',
 			'publishing.md',
+			'ai-translation.md',
+			'calendar.md',
 			'cards.md',
+			'pages.md',
 			'media.md',
 			'languages-and-categories.md',
 			'settings.md',
@@ -27,7 +30,7 @@ export const DOCS_SECTIONS: readonly { id: DocsSectionId; files: readonly string
 	},
 	{
 		id: 'integrate',
-		files: ['api.md', 'webhooks.md']
+		files: ['api.md', 'mcp.md', 'webhooks.md']
 	},
 	{
 		id: 'reference',

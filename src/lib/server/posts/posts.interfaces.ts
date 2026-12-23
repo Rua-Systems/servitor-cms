@@ -2,7 +2,12 @@ import type { TranslationStatus } from '../../constants/content';
 import type { UserRole } from '../../constants/users';
 import type { TranslatedCardValues } from '../../modules/interfaces/cards.interfaces';
 
-export type PostKind = 'post' | 'card';
+export type PostKind = 'post' | 'card' | 'page';
+
+export interface PostKindSource {
+	cardTypeId: string | null;
+	isPage: boolean;
+}
 
 export interface PostRecord {
 	id: string;
@@ -12,6 +17,10 @@ export interface PostRecord {
 	categoryId: string | null;
 	coverMediaId: string | null;
 	cardTypeId: string | null;
+	isPage: boolean;
+	menuOrder: number | null;
+	seriesId: string | null;
+	seriesPosition: number | null;
 	hiddenByModerator: boolean;
 	hiddenReason: string | null;
 	createdAt: Date;
@@ -42,13 +51,16 @@ export interface TranslationSummary {
 
 export interface PostListItem {
 	id: string;
+	kind: PostKind;
 	ownerId: string;
 	ownerName: string;
 	own: boolean;
 	coverMediaId: string | null;
 	cardTypeName: string | null;
+	menuOrder: number | null;
 	hiddenByModerator: boolean;
 	translations: TranslationSummary[];
+	views: number;
 	updatedAt: Date;
 }
 
@@ -64,9 +76,15 @@ export interface PostListPage {
 	total: number;
 }
 
+export interface PostSeriesInput {
+	seriesId: string | null;
+	position: number | null;
+}
+
 export interface PostSettingsInput {
 	categoryId: string | null;
 	coverMediaId: string | null;
+	series?: PostSeriesInput;
 }
 
 export interface TranslationDraftInput {
@@ -116,7 +134,7 @@ export type TranslationAddResult =
 	| { status: 'exists' };
 
 export type PostSettingsResult =
-	'saved' | 'not_found' | 'unknown_category' | 'invalid_media' | 'locked';
+	'saved' | 'not_found' | 'unknown_category' | 'unknown_series' | 'invalid_media' | 'locked';
 
 export type PostDeleteResult = 'deleted' | 'not_found';
 

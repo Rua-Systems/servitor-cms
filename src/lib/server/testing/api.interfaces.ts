@@ -5,4 +5,5 @@ export interface TestApiKeyOptions {
 	rateLimitPerMinute?: number;
 	expiresAt?: Date;
 	revokedAt?: Date;
+	writeUserId?: string;
 }

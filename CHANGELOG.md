@@ -2,7 +2,7 @@
 
 All notable changes to Servitor CMS are listed here. Versions follow [Semantic Versioning](https://semver.org/); before 1.0.0, a minor version may change configuration, the API or the data in incompatible ways, and its notes say so.
 
-## Unreleased
+## 0.5.0 - 2026-12-23
 
 ### Added
 
@@ -12,6 +12,14 @@ All notable changes to Servitor CMS are listed here. Versions follow [Semantic V
 - Images can be edited: turned, mirrored, cropped freely or to a fixed shape, adjusted in brightness, contrast and saturation, and made black and white. An edit is saved as a new image; the original and the posts that use it stay as they are.
 - Admins and the founder can look at the files of everyone. Only the owner of a file can describe, edit or delete it.
 - A post that gets another slug keeps its old addresses: `/blog/<language>/<old-slug>` redirects to the new address with `301`. The API lists earlier slugs of every translation in `previous_slugs`, and the `by-slug` endpoints still find a post or card by an earlier slug.
+- **Pages** are new: standalone content such as About or Contact, created by admins and the founder in the post editor. A page has no category and no tags, stays out of the lists and feeds of posts, and can take a place in the menu that the public site shows in its header. Pages have their own API endpoints under `/api/v1/pages` and their own webhook events with the `page.` prefix.
+- **Series** group posts that are read in order. Admins and the founder create series under **Structure → Series**; the owner of a post chooses the series and a part number in the post settings. The public page of a post lists the parts a reader can see and links to the previous and the next part. The API has `GET /api/v1/series`, the field `series` on every post and the filter `series` on the list of posts.
+- **Calendar** in the sidebar shows one month at a time: what is scheduled, what waits for review with a date and what was published, for posts, cards and pages. Days and times follow the time zone of the browser. Drafts and content without a date are listed below the month.
+- **Views**: Servitor counts how often a post or page is read on the public site, without cookies and without storing anything about the reader. The post lists show the number, the dashboard lists the most read posts of the last 30 days, and `sort=views` on `GET /api/v1/posts` returns the most read first.
+- **Writing drafts through the API**: an API key can be given a user to write as, under **Integrations → API keys**. Such a key creates posts and saves working drafts as that user through `/api/v1/drafts`, from HTML, Markdown or the document as JSON. It has the rights of an author, reaches only the posts of that user and publishes nothing; a person publishes in the panel. Existing keys stay read-only.
+- **MCP server**: an AI assistant that speaks the Model Context Protocol connects to `/api/v1/mcp` with an API key. It can search and read published posts and, with a key that writes, read and save drafts. There is no tool that publishes; see [MCP server](docs/mcp.md).
+- **AI translation**: the founder can enter an Anthropic API key under **Settings → Set up AI translation**. The editor of a post or page then offers **Translate with AI**, which drafts the translation into a language the post does not have yet. It is off by default, sends the text of that one draft to Anthropic only when someone presses the button, and publishes nothing. See [AI translation](docs/ai-translation.md).
+- **Related posts**: the public page of a post lists up to three posts of the same language that share tags or the category, and `GET /api/v1/posts/{id}/related?lang=` serves them to other sites.
 
 ### Changed
 
@@ -21,12 +29,22 @@ All notable changes to Servitor CMS are listed here. Versions follow [Semantic V
 
 ### Upgrading
 
-- Take a backup first. A migration runs on start that adds a column to the media table, which links an edited image to its original. Existing images, their addresses and their sizes stay as they are.
+- Set `SERVITOR_VERSION=0.5` in your `.env` and take a backup first. Seven migrations run on start. Existing posts, cards, images and their addresses stay as they are. The migrations add:
+  1. a column to the media table that links an edited image to its original;
+  2. the table that remembers earlier slugs. Slugs that were changed before this version are not known and still answer with `404`;
+  3. two columns to the posts table for pages, and they rebuild the table of webhook deliveries so that it accepts page events. Deliveries and their attempts are kept;
+  4. the tables for series and two columns to the posts table;
+  5. the table of views per translation and day. Counting starts with this version;
+  6. a column to the API keys that names the user a key writes as. It is empty for existing keys, which keep reading only;
+  7. the table of the AI settings. It is empty, and no text leaves the server, until the founder turns AI translation on.
+- A backup written by 0.5.0 cannot be restored on 0.4.x. To go back, restore the backup you took before the update on 0.4.1.
 - Links and bookmarks to **Media** keep working; the page is still at `/panel/media`.
-- A second migration adds the table that remembers earlier slugs. Slugs that were changed before this version are not known and still answer with `404`.
-- API responses gain the field `previous_slugs` in every translation of a post or card. Clients that reject unknown fields need an update.
+- Webhooks that exist already are not subscribed to the page events; tick them in the webhook when a site shows pages.
+- Behind a reverse proxy, counting views needs `ADDRESS_HEADER`, as the rate limits do.
+- In the API, every post gains the field `series`, which is `null` until a post joins a series, and every translation of a post or card gains `previous_slugs`. Clients that reject unknown fields need an update.
+- The API stays read-only for every existing key. `POST` and `PUT` are accepted only on `/api/v1/drafts` and `/api/v1/mcp`.
 
-## 0.4.1 - 2026-12-22
+## 0.4.1 - 2026-12-23
 
 ### Security
 

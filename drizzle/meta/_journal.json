@@ -71,6 +71,41 @@
       "when": 1797966478793,
       "tag": "0009_post_slug_redirects",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1798009395482,
+      "tag": "0010_pages",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1798012508987,
+      "tag": "0011_series",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1798017141315,
+      "tag": "0012_post_views",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1798018619533,
+      "tag": "0013_api_key_write_user",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1798023046463,
+      "tag": "0014_ai_settings",
+      "breakpoints": true
     }
   ]
 }

@@ -8,6 +8,18 @@ const SECURE_AUTH_PREFIX = `${SECURE_COOKIE_PREFIX}${PLAIN_AUTH_PREFIX}`;
 
 const HOST_AUTH_PREFIX = `${HOST_COOKIE_PREFIX}${PLAIN_AUTH_PREFIX}`;
 
+const SESSION_COOKIE_SUFFIX = `${PLAIN_AUTH_PREFIX}session_token`;
+
+export function carriesSessionCookie(cookieHeader: string | null): boolean {
+	if (cookieHeader === null) {
+		return false;
+	}
+
+	return cookieHeader
+		.split(';')
+		.some((chunk) => chunk.trim().split('=')[0].endsWith(SESSION_COOKIE_SUFFIX));
+}
+
 export function isSecureAuthCookie(name: string): boolean {
 	return name.startsWith(SECURE_AUTH_PREFIX);
 }

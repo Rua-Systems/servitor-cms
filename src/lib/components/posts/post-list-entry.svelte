@@ -24,6 +24,11 @@
 	{#if detail !== ''}
 		<p class="text-xs text-muted-foreground">{detail}</p>
 	{/if}
+	{#if item.views > 0}
+		<p class="text-xs text-muted-foreground" data-testid="post-views">
+			{m.posts_views({ count: String(item.views) })}
+		</p>
+	{/if}
 	<ul class="flex flex-wrap gap-2">
 		{#each item.translations as translation (translation.id)}
 			<li class="flex items-center gap-2 rounded-full border px-2 py-1 text-xs">

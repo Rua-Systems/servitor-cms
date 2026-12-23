@@ -37,6 +37,21 @@ Every category has a **Name** and a **Slug** per content language. A name in the
 
 Published posts of a category are listed on the public site at `/blog/<language>/category/<slug>`. A category can be deleted only while no post uses it.
 
+## Series
+
+A series groups posts that belong together and are read in order, such as the parts of a tutorial. **Structure → Series** manages the series; admins and the founder create, rename and delete them. Like a category, a series has a **Name** and a **Slug** per content language, a name in the default language is required, and a series can be deleted only while no post belongs to it.
+
+The owner of a post puts it into a series in its **Post settings** and can give it a **Part number**. A post belongs to at most one series. Pages and cards cannot join a series.
+
+On the public site, a post in a series shows the name of the series, which part it is, the list of parts, and links to the previous and the next part:
+
+- The parts are sorted by their part number. Parts without a number come last, oldest first; parts with the same number are sorted the same way.
+- Only parts that a reader can see in the language of the page are listed and counted. A hidden, unpublished or untranslated part leaves no gap: "Part 2 of 3" counts what is visible.
+- The series is shown once at least two of its parts are visible in that language.
+- When the series has no name in the language of the page, the name in the default language is shown.
+
+The order of the parts is set on each post by its owner. Staff cannot reorder the posts of other people.
+
 ## Tags
 
 Tags are free keywords that authors add to a translation in **Translation details**, separated by commas: up to 20 tags of up to 50 characters. Tags belong to the language of the translation, so the English tag `travel` and the German tag `reisen` are different tags.

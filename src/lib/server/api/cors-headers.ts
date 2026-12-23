@@ -1,8 +1,15 @@
-import { API_PREFIX, CORS_MAX_AGE_SECONDS } from '../../constants/api';
+import { API_DRAFTS_PATH, API_PREFIX, CORS_MAX_AGE_SECONDS } from '../../constants/api';
+import { MCP_PATH } from '../../constants/mcp';
 import { reportSecurityEvent } from '../security/security-events';
 import { ApiError, apiErrorResponse } from './api-errors';
 
 const ALLOWED_METHODS = 'GET, HEAD, OPTIONS';
+
+const WRITE_ROUTES: readonly { method: string; path: RegExp }[] = [
+	{ method: 'POST', path: new RegExp(`^${API_DRAFTS_PATH}/?$`) },
+	{ method: 'POST', path: new RegExp(`^${MCP_PATH}/?$`) },
+	{ method: 'PUT', path: new RegExp(`^${API_DRAFTS_PATH}/[^/]+/[^/]+/?$`) }
+];
 
 const ALLOWED_HEADERS = 'Authorization, If-None-Match, If-Modified-Since';
 
@@ -17,6 +24,14 @@ export function isApiPath(pathname: string): boolean {
 
 export function isReadMethod(method: string): boolean {
 	return method === 'GET' || method === 'HEAD';
+}
+
+function writeMethods(pathname: string): string[] {
+	return WRITE_ROUTES.filter((route) => route.path.test(pathname)).map((route) => route.method);
+}
+
+export function isAllowedMethod(method: string, pathname: string): boolean {
+	return isReadMethod(method) || writeMethods(pathname).includes(method);
 }
 
 export function preflightResponse(
@@ -44,10 +59,10 @@ export function preflightResponse(
 	return new Response(null, { status: 204, headers });
 }
 
-export function methodNotAllowedResponse(): Response {
+export function methodNotAllowedResponse(pathname: string): Response {
 	return apiErrorResponse(
-		new ApiError(405, 'method_not_allowed', 'The API only answers GET requests.', {
-			Allow: ALLOWED_METHODS
+		new ApiError(405, 'method_not_allowed', 'This path does not accept this method.', {
+			Allow: [ALLOWED_METHODS, ...writeMethods(pathname)].join(', ')
 		})
 	);
 }

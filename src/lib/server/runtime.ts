@@ -9,6 +9,7 @@ import { LoginLockout } from './auth/login-lockout';
 import { TotpReplayGuard } from './auth/totp-replay';
 import { EnvValidationError, missingSmtpKeys, readEnv, type Env } from './config/env';
 import { MIGRATIONS_FOLDER, migrateDatabase, openDatabase, type AppDatabase } from './db';
+import { createAnthropicTranslator } from './ai/anthropic-translator';
 import { createMailer } from './email/mailer';
 import { requestMetadata } from './http/client-address';
 import { ensureDefaultContentLanguage } from './languages/languages';
@@ -20,6 +21,7 @@ import type { RestoreOutcome } from './operations/restore-request.interfaces';
 import { recordRestoreOutcome } from './backups/restore-outcome';
 import type { Runtime } from './runtime.interfaces';
 import { RateLimiter } from './security/rate-limiter';
+import { ViewGate } from './views/view-gate';
 import { secretKeys } from './security/secret-keys';
 import { logSecurityEvent, onSecurityEvent } from './security/security-events';
 import type { SecurityEventContext } from './security/security-events.interfaces';
@@ -54,7 +56,9 @@ export function initRuntime(): Runtime {
 		loginLockout: new LoginLockout(),
 		totpReplay: new TotpReplayGuard(),
 		media: prepareMediaStore(env.UPLOADS_DIR, logger),
-		mailer: createMailer(env)
+		mailer: createMailer(env),
+		views: new ViewGate(),
+		translator: createAnthropicTranslator()
 	};
 
 	runtime = initialized;

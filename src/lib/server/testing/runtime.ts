@@ -14,10 +14,11 @@ import { MediaStore } from '../media/media-store';
 import type { EmailMessage } from '../email/mailer.interfaces';
 import type { Runtime } from '../runtime.interfaces';
 import { RateLimiter } from '../security/rate-limiter';
+import { ViewGate } from '../views/view-gate';
 import { secretKeys } from '../security/secret-keys';
 import { TestCookieJar } from './cookie-jar';
 import { createTestDatabase } from './database';
-import type { TestRuntimeOptions, TestUserInput } from './runtime.interfaces';
+import type { FakeTranslations, TestRuntimeOptions, TestUserInput } from './runtime.interfaces';
 
 export const TEST_ORIGIN = 'http://localhost:4173';
 
@@ -27,6 +28,7 @@ export const TEST_USER_AGENT =
 export function createTestRuntime(options: TestRuntimeOptions = {}) {
 	const database = createTestDatabase();
 	const emails: EmailMessage[] = [];
+	const translations: FakeTranslations = { requests: [], next: null };
 	const uploadsDir = join('.tmp', 'tests', `uploads-${crypto.randomUUID()}`);
 	const origin = options.origin ?? TEST_ORIGIN;
 	const env = parseEnv({
@@ -66,6 +68,18 @@ export function createTestRuntime(options: TestRuntimeOptions = {}) {
 				}
 
 				emails.push(message);
+			}
+		},
+		views: new ViewGate(),
+		translator: {
+			translate: (translationRequest) => {
+				translations.requests.push(translationRequest);
+
+				if (translations.next === null) {
+					throw new Error('No translation was prepared for this test');
+				}
+
+				return Promise.resolve(translations.next);
 			}
 		}
 	};
@@ -163,6 +177,7 @@ export function createTestRuntime(options: TestRuntimeOptions = {}) {
 	return {
 		runtime,
 		emails,
+		translations,
 		request,
 		createUser,
 		currentSession,

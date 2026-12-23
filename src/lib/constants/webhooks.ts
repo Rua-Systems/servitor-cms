@@ -18,7 +18,20 @@ export const CARD_WEBHOOK_EVENTS = [
 	'card.deleted'
 ] as const;
 
-export const WEBHOOK_EVENTS = [...POST_WEBHOOK_EVENTS, ...CARD_WEBHOOK_EVENTS] as const;
+export const PAGE_WEBHOOK_EVENTS = [
+	'page.published',
+	'page.updated',
+	'page.unpublished',
+	'page.hidden',
+	'page.unhidden',
+	'page.deleted'
+] as const;
+
+export const WEBHOOK_EVENTS = [
+	...POST_WEBHOOK_EVENTS,
+	...CARD_WEBHOOK_EVENTS,
+	...PAGE_WEBHOOK_EVENTS
+] as const;
 
 export type WebhookEvent = (typeof WEBHOOK_EVENTS)[number];
 

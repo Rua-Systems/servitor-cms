@@ -33,6 +33,7 @@ export interface PermissionResources {
 	'user.set_publish_directly': UserSubject;
 	'user.create_password_reset_link': UserSubject;
 	'post.create': null;
+	'page.create': null;
 	'post.list': null;
 	'post.list_all': null;
 	'post.view': PostSubject;
@@ -45,6 +46,7 @@ export interface PermissionResources {
 	'review.list': null;
 	'language.manage': null;
 	'category.manage': null;
+	'series.manage': null;
 	'card_type.manage': null;
 	'api_key.manage': null;
 	'webhook.manage': null;

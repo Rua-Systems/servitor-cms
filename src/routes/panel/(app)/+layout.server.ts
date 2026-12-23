@@ -17,11 +17,13 @@ export const load: LayoutServerLoad = ({ locals }) => {
 		},
 		restricted,
 		navigation: {
+			pages: can(user, 'page.create', null),
 			reviews: can(user, 'review.list', null),
 			users: can(user, 'user.list', null),
 			audit: can(user, 'audit.view', null),
 			languages: can(user, 'language.manage', null),
 			categories: can(user, 'category.manage', null),
+			series: can(user, 'series.manage', null),
 			cardTypes: can(user, 'card_type.manage', null),
 			settings: can(user, 'settings.manage', null),
 			backups: can(user, 'backup.manage', null),

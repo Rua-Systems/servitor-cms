@@ -12,6 +12,7 @@ export interface PostListEntryItem {
 	id: string;
 	hiddenByModerator: boolean;
 	translations: PostListEntryTranslation[];
+	views: number;
 	updatedAt: Date;
 }
 

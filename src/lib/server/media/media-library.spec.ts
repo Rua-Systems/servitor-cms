@@ -73,7 +73,8 @@ function referenceFromRevision(
 	field: 'content' | 'og' | 'cover',
 	title = 'Post',
 	cardTypeId: string | null = null,
-	postOwnerId = owner.id
+	postOwnerId = owner.id,
+	isPage = false
 ): string {
 	const db = harness.runtime.db;
 	const postId = crypto.randomUUID();
@@ -90,7 +91,9 @@ function referenceFromRevision(
 		ogMediaId = mediaId;
 	}
 
-	db.insert(posts).values({ id: postId, ownerId: postOwnerId, coverMediaId, cardTypeId }).run();
+	db.insert(posts)
+		.values({ id: postId, ownerId: postOwnerId, coverMediaId, cardTypeId, isPage })
+		.run();
 	db.insert(postTranslations).values({ id: translationId, postId, languageCode: 'en' }).run();
 	db.insert(postRevisions)
 		.values({
@@ -333,15 +336,29 @@ describe('where media is used', () => {
 
 		referenceFromRevision(inCard, 'content', 'Canoe', typeId);
 
-		function found(usage: 'any' | 'posts' | 'cards' | 'unused', post: string | null = null) {
+		const inPage = await upload(owner);
+
+		referenceFromRevision(inPage, 'cover', 'Imprint', null, owner.id, true);
+
+		function found(
+			usage: 'any' | 'posts' | 'cards' | 'pages' | 'unused',
+			post: string | null = null
+		) {
 			return listMedia(harness.runtime.db, owner, false, { usage, postId: post }, 1)
 				.items.map((item) => item.id)
 				.sort();
 		}
 
-		expect(found('any')).toEqual([inPost, inCard, unused].sort());
+		expect(found('any')).toEqual([inPost, inCard, inPage, unused].sort());
 		expect(found('posts')).toEqual([inPost]);
 		expect(found('cards')).toEqual([inCard]);
+		expect(found('pages')).toEqual([inPage]);
+		expect(
+			listMediaFolders(harness.runtime.db, owner, false, 'page').map((folder) => [
+				folder.kind,
+				folder.title
+			])
+		).toEqual([['page', 'Imprint']]);
 		expect(found('unused')).toEqual([unused]);
 		expect(found('any', postId)).toEqual([inPost]);
 		expect(found('any', crypto.randomUUID())).toEqual([]);

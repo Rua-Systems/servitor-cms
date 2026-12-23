@@ -1,13 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import type { PanelNavigationAccess } from '#lib/modules/interfaces/navigation.interfaces.ts';
-import { hasActiveLink, isActiveLink, panelFooterLinks, panelNavigation } from './panel-navigation';
+import {
+	hasActiveLink,
+	isActiveLink,
+	navigationPathOf,
+	panelFooterLinks,
+	panelNavigation
+} from './panel-navigation';
 
 const AUTHOR: PanelNavigationAccess = {
+	pages: false,
 	reviews: false,
 	users: false,
 	audit: false,
 	languages: false,
 	categories: false,
+	series: false,
 	cardTypes: false,
 	settings: false,
 	backups: false,
@@ -18,11 +26,13 @@ const AUTHOR: PanelNavigationAccess = {
 
 const ADMIN: PanelNavigationAccess = {
 	...AUTHOR,
+	pages: true,
 	reviews: true,
 	users: true,
 	audit: true,
 	languages: true,
 	categories: true,
+	series: true,
 	cardTypes: true,
 	apiKeys: true,
 	cors: true,
@@ -30,11 +40,13 @@ const ADMIN: PanelNavigationAccess = {
 };
 
 const FOUNDER: PanelNavigationAccess = {
+	pages: true,
 	reviews: true,
 	users: true,
 	audit: true,
 	languages: true,
 	categories: true,
+	series: true,
 	cardTypes: true,
 	settings: true,
 	backups: true,
@@ -55,6 +67,7 @@ describe('panelNavigation', () => {
 			'/docs',
 			'/panel',
 			'/panel/account/profile',
+			'/panel/calendar',
 			'/panel/cards',
 			'/panel/media',
 			'/panel/posts'
@@ -68,14 +81,17 @@ describe('panelNavigation', () => {
 			'/panel/account/profile',
 			'/panel/api-keys',
 			'/panel/audit',
+			'/panel/calendar',
 			'/panel/card-types',
 			'/panel/cards',
 			'/panel/categories',
 			'/panel/cors',
 			'/panel/languages',
 			'/panel/media',
+			'/panel/pages',
 			'/panel/posts',
 			'/panel/reviews',
+			'/panel/series',
 			'/panel/users',
 			'/panel/webhooks'
 		]);
@@ -89,14 +105,17 @@ describe('panelNavigation', () => {
 			'/panel/api-keys',
 			'/panel/audit',
 			'/panel/backups',
+			'/panel/calendar',
 			'/panel/card-types',
 			'/panel/cards',
 			'/panel/categories',
 			'/panel/cors',
 			'/panel/languages',
 			'/panel/media',
+			'/panel/pages',
 			'/panel/posts',
 			'/panel/reviews',
+			'/panel/series',
 			'/panel/settings',
 			'/panel/users',
 			'/panel/webhooks'
@@ -120,8 +139,23 @@ describe('the groups', () => {
 
 		expect(groups).toEqual([
 			['dashboard', false, ['/panel']],
-			['content', false, ['/panel/posts', '/panel/cards', '/panel/media', '/panel/reviews']],
-			['structure', true, ['/panel/languages', '/panel/categories', '/panel/card-types']],
+			[
+				'content',
+				false,
+				[
+					'/panel/posts',
+					'/panel/cards',
+					'/panel/pages',
+					'/panel/media',
+					'/panel/calendar',
+					'/panel/reviews'
+				]
+			],
+			[
+				'structure',
+				true,
+				['/panel/languages', '/panel/categories', '/panel/series', '/panel/card-types']
+			],
 			['integrations', true, ['/panel/api-keys', '/panel/webhooks', '/panel/cors']],
 			[
 				'administration',
@@ -140,6 +174,16 @@ describe('the groups', () => {
 
 		expect(hasActiveLink('/panel/users/1', administration)).toBe(true);
 		expect(hasActiveLink('/panel/posts', administration)).toBe(false);
+	});
+});
+
+describe('navigationPathOf', () => {
+	it('reads the section a page names and nothing else', () => {
+		expect(navigationPathOf({ navigationSection: 'pages' })).toBe('/panel/pages');
+		expect(navigationPathOf({ navigationSection: 'cards' })).toBe('/panel/cards');
+		expect(navigationPathOf({ navigationSection: 'posts' })).toBe('/panel/posts');
+		expect(navigationPathOf({ navigationSection: '/panel/users' })).toBeNull();
+		expect(navigationPathOf({})).toBeNull();
 	});
 });
 

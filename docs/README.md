@@ -24,14 +24,18 @@ This documentation is available in two places: in the `docs` folder of the repos
 - [Writing posts](posts.md): the editor, translations, revisions, previews and search fields.
 - [Publishing](publishing.md): publishing, scheduling, reviews, unpublishing and moderation.
 - [Cards](cards.md): card types and their fields.
+- [Pages](pages.md): standalone pages such as About or Contact, and the menu of the public site.
 - [Files](media.md): images of posts and cards, where they are used, editing, alternative texts and upload limits.
-- [Languages and categories](languages-and-categories.md): content languages, categories and tags.
+- [Calendar](calendar.md): what is scheduled and what was published, day by day.
+- [AI translation](ai-translation.md): draft the translation of a post with Claude and your own Anthropic API key.
+- [Languages and categories](languages-and-categories.md): content languages, categories, series and tags.
 - [Settings and audit log](settings.md): system settings and the audit log.
 - [Public site](public-site.md): the reading pages, feeds, sitemaps and headless mode.
 
 ## Integrations
 
 - [REST API](api.md): API keys, endpoints, parameters, caching, rate limits and CORS.
+- [MCP server](mcp.md): let an AI assistant read posts and write drafts, without publishing.
 - [Webhooks](webhooks.md): events, payloads, signature verification and retries.
 
 ## Reference

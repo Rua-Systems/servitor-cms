@@ -1,5 +1,10 @@
 import { and, asc, eq, gte, inArray, lte, type SQL } from 'drizzle-orm';
-import type { ApiContentFormat, ApiSortField, ApiSortOrder } from '../../constants/api';
+import {
+	API_VIEW_SORT_DAYS,
+	type ApiContentFormat,
+	type ApiSortField,
+	type ApiSortOrder
+} from '../../constants/api';
 import { absoluteUrl, blogPostPath } from '../../public/paths';
 import {
 	categoryTranslations,
@@ -15,11 +20,13 @@ import type { PostKind } from '../posts/posts.interfaces';
 import { previousSlugs, redirectedFrom } from '../posts/slug-redirects';
 import { taggedWith } from '../public/public-posts';
 import { publiclyVisible } from '../public/visibility';
+import { recentViewsByTranslation } from '../views/views';
 import { apiMediaMap, mediaFrom } from './api-media';
 import { latestDate } from './api-response';
 import { searchCondition } from './api-search';
 import type {
 	ApiCategory,
+	ApiSeriesMembership,
 	ApiItem,
 	ApiList,
 	ApiPost,
@@ -80,10 +87,15 @@ export function listApiPosts(
 		groupByPost(selectCandidates(context, filterConditions(context, filters))),
 		filters
 	);
-	const ordered = sortPosts([...groups], filters.sort, filters.order);
+	const ordered = orderPosts(context, [...groups], filters);
 	const start = (filters.page - 1) * filters.perPage;
 	const pageEntries = ordered.slice(start, start + filters.perPage);
 	const data = buildPosts(context, pageEntries, filters.contentFormat);
+	let lastModified = latestDate(pageEntries.flatMap(([, rows]) => rows.map(modifiedAt)));
+
+	if (filters.sort === 'views') {
+		lastModified = null;
+	}
 
 	return {
 		body: {
@@ -95,8 +107,39 @@ export function listApiPosts(
 				total_pages: Math.ceil(ordered.length / filters.perPage)
 			}
 		},
-		lastModified: latestDate(pageEntries.flatMap(([, rows]) => rows.map(modifiedAt)))
+		lastModified
 	};
+}
+
+function orderPosts(
+	context: ApiRequestContext,
+	entries: [string, TranslationCandidate[]][],
+	filters: ApiPostFilters
+): [string, TranslationCandidate[]][] {
+	if (filters.sort !== 'views') {
+		return sortPosts(entries, filters.sort, filters.order);
+	}
+
+	const views = recentViewsByTranslation(context.db, API_VIEW_SORT_DAYS);
+	let direction = 1;
+
+	if (filters.order === 'desc') {
+		direction = -1;
+	}
+
+	return entries
+		.map((entry) => ({
+			entry,
+			published: sortValue(entry[1], 'published_at'),
+			views: entry[1].reduce((total, row) => total + (views.get(row.translationId) ?? 0), 0)
+		}))
+		.sort(
+			(first, second) =>
+				(first.views - second.views) * direction ||
+				second.published - first.published ||
+				first.entry[0].localeCompare(second.entry[0])
+		)
+		.map(({ entry }) => entry);
 }
 
 export function findApiPost(
@@ -162,6 +205,10 @@ function filterConditions(context: ApiRequestContext, filters: ApiPostFilters): 
 
 	if (filters.categoryId !== null) {
 		conditions.push(eq(posts.categoryId, filters.categoryId));
+	}
+
+	if (filters.seriesId !== null) {
+		conditions.push(eq(posts.seriesId, filters.seriesId));
 	}
 
 	if (filters.authorId !== null) {
@@ -307,6 +354,8 @@ export function buildPosts(
 			.select({
 				id: posts.id,
 				categoryId: posts.categoryId,
+				seriesId: posts.seriesId,
+				seriesPosition: posts.seriesPosition,
 				coverMediaId: posts.coverMediaId,
 				authorId: user.id,
 				authorName: user.name,
@@ -391,6 +440,7 @@ export function buildPosts(
 					avatar: mediaFrom(mediaMap, post.avatarMediaId)
 				},
 				category: categoryOf(categoriesById, post.categoryId),
+				series: seriesOf(post.seriesId, post.seriesPosition),
 				cover: mediaFrom(mediaMap, post.coverMediaId),
 				published_at: published[0]?.toISOString() ?? null,
 				updated_at: updated.toISOString(),
@@ -515,6 +565,14 @@ export function apiCategories(
 	}
 
 	return result;
+}
+
+function seriesOf(id: string | null, position: number | null): ApiSeriesMembership | null {
+	if (id === null) {
+		return null;
+	}
+
+	return { id, position };
 }
 
 function categoryOf(categories: Map<string, ApiCategory>, id: string | null): ApiCategory | null {

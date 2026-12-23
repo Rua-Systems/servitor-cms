@@ -1,7 +1,7 @@
 import { error, fail } from '@sveltejs/kit';
 import { API_KEY_NAME_MAX_LENGTH } from '#lib/constants/api.ts';
 import { readApiKeyConfirmation, readApiKeyForm } from '#lib/server/api/api-key-form.ts';
-import { createApiKey, listApiKeys, revokeApiKey } from '#lib/server/api/api-keys.ts';
+import { canWriteAs, createApiKey, listApiKeys, revokeApiKey } from '#lib/server/api/api-keys.ts';
 import { requireActor } from '#lib/server/auth/actor.ts';
 import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
 import { listCategories } from '#lib/server/categories/categories.ts';
@@ -9,6 +9,7 @@ import { defaultLanguageCode, listContentLanguages } from '#lib/server/languages
 import { requirePermission } from '#lib/server/permissions/permissions.ts';
 import { getRuntime } from '#lib/server/runtime.ts';
 import { API_RATE_LIMIT_RANGE, loadSystemSettings } from '#lib/server/settings/system-settings.ts';
+import { listManagedUsers } from '#lib/server/users/user-management.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ locals }) => {
@@ -33,6 +34,9 @@ export const load: PageServerLoad = ({ locals }) => {
 				category.translations[0]?.name ??
 				category.id
 		})),
+		writers: listManagedUsers(db)
+			.filter((entry) => entry.status === 'active' && canWriteAs(user, entry))
+			.map((entry) => ({ value: entry.id, label: `${entry.name} (${entry.email})` })),
 		defaultRateLimit: loadSystemSettings(db).defaultApiRateLimit,
 		actorTwoFactorEnabled: user.twoFactorEnabled === true,
 		limits: { name: API_KEY_NAME_MAX_LENGTH, rateLimit: API_RATE_LIMIT_RANGE }

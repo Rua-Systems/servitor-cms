@@ -10,7 +10,7 @@ export const MEDIA_USAGE_ROLES = ['content', 'cover', 'social', 'gallery'] as co
 
 export type MediaUsageRole = (typeof MEDIA_USAGE_ROLES)[number];
 
-export const MEDIA_USAGE_FILTERS = ['any', 'posts', 'cards', 'unused'] as const;
+export const MEDIA_USAGE_FILTERS = ['any', 'posts', 'cards', 'pages', 'unused'] as const;
 
 export type MediaUsageFilter = (typeof MEDIA_USAGE_FILTERS)[number];
 

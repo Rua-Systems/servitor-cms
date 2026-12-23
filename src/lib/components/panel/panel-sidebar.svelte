@@ -11,19 +11,21 @@
 	} from '#lib/modules/interfaces/navigation.interfaces.ts';
 	import { cn } from '#lib/utils.ts';
 	import { m } from '#lib/paraglide/messages.js';
-	import { hasActiveLink, isActiveLink } from './panel-navigation';
+	import { hasActiveLink, isActiveLink, navigationPathOf } from './panel-navigation';
 	import type { PanelSidebarProps } from './panel-sidebar.interfaces';
 
 	let { groups, footerLinks, viewerName, viewerRole, onNavigate }: PanelSidebarProps = $props();
 
 	let chosen = $state<Record<string, boolean>>({});
 
+	const currentPath = $derived(navigationPathOf(page.data) ?? page.url.pathname);
+
 	function isCurrent(item: NavigationItem): boolean {
-		return isActiveLink(page.url.pathname, item.activePrefix, item.exact);
+		return isActiveLink(currentPath, item.activePrefix, item.exact);
 	}
 
 	function isOpen(group: NavigationGroup): boolean {
-		return chosen[group.id] ?? hasActiveLink(page.url.pathname, group.items);
+		return chosen[group.id] ?? hasActiveLink(currentPath, group.items);
 	}
 
 	function rememberChoice(group: NavigationGroup, open: boolean): void {

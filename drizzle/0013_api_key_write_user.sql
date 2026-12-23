@@ -1,0 +1,1 @@
+ALTER TABLE `api_keys` ADD `write_user_id` text REFERENCES user(id);

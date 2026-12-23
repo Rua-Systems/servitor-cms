@@ -47,6 +47,21 @@ function resolveParameter(parameter: unknown): Parameter {
 	return parameters[name];
 }
 
+type Operation = { parameters: unknown[] };
+
+function readOperation(path: string): Operation {
+	const entry = (
+		document.paths as Record<string, { get?: Operation; put?: Operation; post?: Operation }>
+	)[path];
+	const operation = entry.get ?? entry.put ?? entry.post;
+
+	if (operation === undefined) {
+		throw new Error(`The path ${path} has no operation`);
+	}
+
+	return operation;
+}
+
 describe('OpenAPI document', () => {
 	it('documents exactly the implemented routes', () => {
 		expect(Object.keys(document.paths).sort()).toEqual(routePaths(ROUTES_ROOT).sort());
@@ -55,7 +70,7 @@ describe('OpenAPI document', () => {
 
 	it('documents exactly the query parameters each route accepts', () => {
 		for (const [path, schema] of Object.entries(API_QUERY_SCHEMAS)) {
-			const operation = document.paths[path as keyof typeof document.paths].get;
+			const operation = readOperation(path);
 			const documented = operation.parameters
 				.map(resolveParameter)
 				.filter((parameter) => parameter.in === 'query')
@@ -68,7 +83,7 @@ describe('OpenAPI document', () => {
 
 	it('documents every path parameter of a route', () => {
 		for (const path of Object.keys(document.paths)) {
-			const operation = document.paths[path as keyof typeof document.paths].get;
+			const operation = readOperation(path);
 			const documented = operation.parameters
 				.map(resolveParameter)
 				.filter((parameter) => parameter.in === 'path')

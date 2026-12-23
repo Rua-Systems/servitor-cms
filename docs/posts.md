@@ -15,7 +15,7 @@ The list shows your posts with the status of every translation:
 | Unpublished            | Was live and has been taken offline.                  |
 | Changes pending review | Live, with newer changes waiting for review.          |
 
-A post hidden by a moderator is marked **Hidden by a moderator** with the reason. Staff can switch **Show posts** between **My posts** and **All posts**; they can open other people's posts and their history, but not edit them.
+A post that was read on the public site shows its [views](public-site.md#views). A post hidden by a moderator is marked **Hidden by a moderator** with the reason. Staff can switch **Show posts** between **My posts** and **All posts**; they can open other people's posts and their history, but not edit them.
 
 To find a post, type a part of its title into **Search by title**, choose a **Status** or both, and select **Filter**. A post is found when one of its translations matches: the search looks at the title you are working on, in any language, and ignores upper and lower case for unaccented letters. **Clear filters** shows the whole list again.
 
@@ -79,9 +79,10 @@ The reading time is calculated automatically from the content.
 **Post settings** are shared by every translation of the post:
 
 - **Category**: at most one category per post.
+- **Series** and **Part number**: the [series](languages-and-categories.md#series) the post belongs to and its place in it. The fields appear once a series exists.
 - **Cover image**: one of your images, shown at the top of the post and in lists.
 
-While a translation is live and your changes need approval, the category and the cover are locked, because they would change the live post without review. **Save settings** stores them.
+While a translation is live and your changes need approval, the category, the series and the cover are locked, because they would change the live post without review. **Save settings** stores them.
 
 ## Previewing
 
