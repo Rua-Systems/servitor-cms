@@ -112,6 +112,7 @@ describe('panelNavigation', () => {
 			'/panel/pages',
 			'/panel/posts',
 			'/panel/reviews',
+			'/panel/series',
 			'/panel/settings',
 			'/panel/users',
 			'/panel/webhooks'

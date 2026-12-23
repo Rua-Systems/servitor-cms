@@ -7,8 +7,11 @@ import {
 	seriesEndpoint
 } from '../api/api-endpoints';
 import type { AuthUser } from '../auth/auth';
+import { presetCardFields } from '../cards/card-type-presets';
+import { createCardType } from '../cards/card-types';
+import { createCard, updateCardSettings } from '../cards/cards';
 import { createCategory } from '../categories/categories';
-import { contentLanguages, posts, user } from '../db/schema';
+import { contentLanguages, postTranslations, posts, user } from '../db/schema';
 import { ensureDefaultContentLanguage } from '../languages/languages';
 import { createLogger } from '../logging/logger';
 import { createPage } from '../pages/pages';
@@ -120,10 +123,70 @@ function join(
 	});
 }
 
-function categorize(postId: string, categoryId: string): void {
+function categorize(postId: string, categoryId: string, owner: AuthUser = author): void {
 	expect(
-		updatePostSettings(harness.runtime, author, postId, { categoryId, coverMediaId: null })
+		updatePostSettings(harness.runtime, owner, postId, { categoryId, coverMediaId: null })
 	).toBe('saved');
+}
+
+function publishedCard(title: string, tags: string): string {
+	const type = createCardType(harness.runtime, request(), founder, {
+		key: `type-${crypto.randomUUID().slice(0, 8)}`,
+		name: 'Product',
+		fields: presetCardFields('product')
+	});
+
+	if (type.status !== 'saved') {
+		throw new Error('Expected the card type to be created');
+	}
+
+	const card = createCard(harness.runtime, founder, type.id, 'en');
+
+	if (card.status !== 'created') {
+		throw new Error('Expected the card to be created');
+	}
+
+	expect(
+		updateCardSettings(harness.runtime, founder, card.postId, {
+			values: { price: '10', availability: 'in_stock' },
+			galleryMediaIds: []
+		})
+	).toEqual({ status: 'saved' });
+	expect(
+		publishTestDraft(harness.runtime, request(), founder, card.postId, {
+			title,
+			content: paragraphs(`${title} body`),
+			tags,
+			cardValues: { tagline: title }
+		})
+	).toMatchObject({ status: 'done' });
+
+	return card.postId;
+}
+
+function publishedPage(title: string): string {
+	const page = createPage(harness.runtime, founder, 'en');
+
+	if (page.status !== 'created') {
+		throw new Error('Expected the page to be created');
+	}
+
+	expect(
+		publishTestDraft(harness.runtime, request(), founder, page.postId, {
+			title,
+			content: paragraphs(`${title} body`)
+		})
+	).toMatchObject({ status: 'done' });
+
+	return page.postId;
+}
+
+function publishedOn(postId: string, day: number): void {
+	harness.runtime.db
+		.update(postTranslations)
+		.set({ publishedAt: new Date(Date.UTC(2026, 0, day)) })
+		.where(eq(postTranslations.postId, postId))
+		.run();
 }
 
 async function call(
@@ -171,6 +234,7 @@ describe('series membership', () => {
 		const seriesId = newSeries('Sailing');
 		const postId = published('Knots');
 		const page = createPage(harness.runtime, founder, 'en');
+		const cardId = publishedCard('Lamp', 'light');
 		const { db } = harness.runtime;
 
 		if (page.status !== 'created') {
@@ -179,6 +243,10 @@ describe('series membership', () => {
 
 		expect(join(postId, crypto.randomUUID(), 1)).toBe('unknown_series');
 		expect(join(page.postId, seriesId, 1, founder)).toBe('unknown_series');
+		expect(join(cardId, seriesId, 1, founder)).toBe('unknown_series');
+		expect(() => db.update(posts).set({ seriesId }).where(eq(posts.id, cardId)).run()).toThrow(
+			/only a post belongs to a series/
+		);
 		expect(() => join(postId, seriesId, 1, founder)).toThrow(
 			expect.objectContaining({ status: 403 })
 		);
@@ -332,15 +400,35 @@ describe('related posts', () => {
 
 	it('shows at most three and prefers the newest among equals', () => {
 		published('Main', { tags: 'wind' });
+		publishedOn(published('Oldest', { tags: 'wind' }), 1);
+		publishedOn(published('Newest', { tags: 'wind' }), 9);
+		publishedOn(published('Middle', { tags: 'wind' }), 5);
+		publishedOn(published('Second', { tags: 'wind' }), 7);
 
-		for (const title of ['One', 'Two', 'Three', 'Four']) {
-			published(title, { tags: 'wind' });
-		}
+		expect(
+			findPublicPost(harness.runtime.db, 'en', 'main')?.related.map((post) => post.title)
+		).toEqual(['Newest', 'Second', 'Middle']);
+	});
 
-		const related = findPublicPost(harness.runtime.db, 'en', 'main')?.related ?? [];
+	it('relates posts to posts only', async () => {
+		const boats = newCategory('Boats');
+		const main = published('Main', { tags: 'wind' });
+		const cardId = publishedCard('Sail', 'wind');
+		const pageId = publishedPage('About sailing');
 
-		expect(related).toHaveLength(3);
-		expect(related.map((post) => post.title)).not.toContain('Main');
+		categorize(main, boats);
+		categorize(cardId, boats, founder);
+
+		expect(findPublicPost(harness.runtime.db, 'en', 'main')?.related).toEqual([]);
+		expect(findPublicPost(harness.runtime.db, 'en', 'about-sailing')).toMatchObject({
+			series: null,
+			related: []
+		});
+		expect((await call(related(main), `/posts/${main}/related?lang=en`)).body).toMatchObject({
+			data: []
+		});
+		expect((await call(related(cardId), `/posts/${cardId}/related?lang=en`)).status).toBe(404);
+		expect((await call(related(pageId), `/posts/${pageId}/related?lang=en`)).status).toBe(404);
 	});
 });
 

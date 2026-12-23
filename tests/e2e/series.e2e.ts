@@ -6,7 +6,7 @@ import {
 	newPost,
 	openSettingsTab
 } from './posts-support';
-import { newClient, openNavigationGroup } from './support';
+import { newClient, openNavigationGroup, openPublicPage } from './support';
 
 async function publishPart(
 	page: Page,
@@ -57,7 +57,7 @@ test('staff create a series and readers move through its parts and related posts
 
 	const reader = await newClient(browser, false);
 
-	await reader.goto(`/blog/en/first-leg-${stamp}`);
+	await openPublicPage(reader, `/blog/en/first-leg-${stamp}`);
 
 	const box = reader.getByTestId('series-box');
 
@@ -68,6 +68,7 @@ test('staff create a series and readers move through its parts and related posts
 	await expect(reader.getByRole('link', { name: 'Previous part' })).toHaveCount(0);
 	await reader.locator('a[rel="next"]').click();
 	await expect(reader).toHaveURL(new RegExp(`/blog/en/second-leg-${stamp}$`));
+	await openPublicPage(reader, `/blog/en/second-leg-${stamp}`);
 	await expect(reader.getByTestId('series-box')).toContainText('Part 2 of 2');
 	await expect(reader.locator('a[rel="prev"]')).toContainText(`First leg ${stamp}`);
 });

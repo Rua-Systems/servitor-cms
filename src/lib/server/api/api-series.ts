@@ -1,16 +1,9 @@
-import { and, eq, inArray, isNotNull, max } from 'drizzle-orm';
+import { and, eq, inArray, isNotNull } from 'drizzle-orm';
 import type { ApiContentFormat } from '../../constants/api';
-import { postTranslations, posts, series, seriesTranslations } from '../db/schema';
+import { postTranslations, posts, seriesTranslations } from '../db/schema';
 import { relatedTranslationIds } from '../posts/related-posts';
-import {
-	buildPosts,
-	groupByPost,
-	modifiedAt,
-	scopeConditions,
-	selectCandidates
-} from './api-posts';
+import { buildPosts, groupByPost, scopeConditions, selectCandidates } from './api-posts';
 import { paginate } from './api-resources';
-import { latestDate } from './api-response';
 import type { ApiList, ApiPost, ApiRequestContext, ApiResult, ApiSeries } from './api.interfaces';
 
 export function listApiSeries(
@@ -61,21 +54,8 @@ export function listApiSeries(
 				first.translations[0].name.localeCompare(second.translations[0].name) ||
 				first.id.localeCompare(second.id)
 		);
-	const updated = db
-		.select({ updatedAt: max(series.updatedAt) })
-		.from(series)
-		.where(inArray(series.id, used))
-		.get();
-	const translated = db
-		.select({ updatedAt: max(seriesTranslations.updatedAt) })
-		.from(seriesTranslations)
-		.where(inArray(seriesTranslations.seriesId, used))
-		.get();
 
-	return {
-		body: paginate(items, page, perPage),
-		lastModified: latestDate([updated?.updatedAt ?? null, translated?.updatedAt ?? null])
-	};
+	return { body: paginate(items, page, perPage), lastModified: null };
 }
 
 export function listApiRelatedPosts(
@@ -114,6 +94,6 @@ export function listApiRelatedPosts(
 			data,
 			meta: { page: 1, per_page: limit, total: data.length, total_pages: 1 }
 		},
-		lastModified: latestDate([...own, ...rows].map(modifiedAt))
+		lastModified: null
 	};
 }

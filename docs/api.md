@@ -78,6 +78,8 @@ Every post has `series`: `null`, or the `id` of its series and its `position`, t
 
 `GET /api/v1/posts/{id}/related?lang=<code>` returns the posts that share tags or the category with a post in that language, most related first. `lang` is required because tags belong to a language. `limit` sets how many are returned: 5 by default, at most 10. The answer has the shape of the list of posts, and only contains posts the key may read. It is `404` when the post has no published translation in that language.
 
+The list of series and the related posts change when other posts change, so they carry an `ETag` but no `Last-Modified`: revalidate them with `If-None-Match`.
+
 ### Listing cards
 
 [Cards](cards.md) are never returned by the post endpoints. `GET /api/v1/cards` accepts the parameters of the post list except `author`, and these:

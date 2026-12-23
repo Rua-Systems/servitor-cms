@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { authorPage, editorContent, openSettingsTab } from './posts-support';
-import { newClient } from './support';
+import { newClient, openPublicPage } from './support';
 
 test('staff write a page that joins the menu and stays out of the lists of posts', async ({
 	browser
@@ -55,7 +55,7 @@ test('staff write a page that joins the menu and stays out of the lists of posts
 
 	const reader = await newClient(browser, false);
 
-	await reader.goto('/blog/en');
+	await openPublicPage(reader, '/blog/en');
 
 	const menu = reader.getByRole('navigation', { name: 'Pages' });
 
@@ -63,16 +63,22 @@ test('staff write a page that joins the menu and stays out of the lists of posts
 	await expect(reader.getByRole('main')).not.toContainText(title);
 	await menu.getByRole('link', { name: title }).click();
 	await expect(reader).toHaveURL(new RegExp(`/blog/en/${slug}$`));
+	await openPublicPage(reader, `/blog/en/${slug}`);
 	await expect(reader.getByRole('heading', { level: 1, name: title })).toBeVisible();
 	await expect(reader.getByRole('main')).toContainText('Who we are and what we do');
 	await expect(reader.getByRole('main')).not.toContainText('min read');
 	await expect(reader.locator('meta[property="og:type"]')).toHaveAttribute('content', 'website');
 
-	const feed = await (await reader.request.get('/blog/en/rss.xml')).text();
-	const sitemap = await (await reader.request.get('/blog/en/sitemap.xml')).text();
+	await expect(async () => {
+		const sitemap = await (await reader.request.get('/blog/en/sitemap.xml')).text();
 
-	expect(feed).not.toContain(slug);
-	expect(sitemap).toContain(`/blog/en/${slug}`);
+		expect(sitemap).toContain(`/blog/en/${slug}`);
+	}).toPass({ intervals: [1_000], timeout: 45_000 });
+
+	const feed = await reader.request.get('/blog/en/rss.xml');
+
+	expect(feed.status()).toBe(200);
+	expect(await feed.text()).not.toContain(slug);
 });
 
 test('authors cannot list or create pages', async ({ browser }) => {

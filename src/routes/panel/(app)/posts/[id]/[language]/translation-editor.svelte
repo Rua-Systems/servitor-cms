@@ -1139,7 +1139,6 @@
 											step={1}
 											inputmode="numeric"
 											value={data.post.seriesPosition ?? ''}
-											disabled={data.post.settingsLocked}
 										/>
 										<p class="text-xs text-muted-foreground">
 											{m.posts_field_series_position_hint()}
