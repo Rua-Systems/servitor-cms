@@ -79,6 +79,12 @@ export async function signIn(page: Page, email: string, password: string): Promi
 	await page.getByRole('button', { name: 'Sign in' }).click();
 }
 
+export async function openPublicPage(page: Page, path: string): Promise<void> {
+	await expect(async () => {
+		expect((await page.goto(path))?.status()).toBe(200);
+	}).toPass({ intervals: [1_000], timeout: 45_000 });
+}
+
 export async function openNavigationGroup(
 	page: Page,
 	name: 'Structure' | 'Integrations' | 'Administration'
