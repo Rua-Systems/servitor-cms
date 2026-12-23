@@ -13,6 +13,7 @@ import { REVISION_REVIEW_STATES, TRANSLATION_STATUSES } from '../../../constants
 import { user } from '../auth.schema';
 import { cardTypes } from './cards';
 import { categories } from './categories';
+import { series } from './series';
 import { createdAt, flag, timestamp, updatedAt, uuidPrimaryKey } from './columns';
 import { contentLanguages } from './languages';
 import { media } from './media';
@@ -28,6 +29,8 @@ export const posts = sqliteTable(
 		coverMediaId: text('cover_media_id').references(() => media.id),
 		cardTypeId: text('card_type_id').references(() => cardTypes.id),
 		cardValuesJson: text('card_values_json').notNull().default('{}'),
+		seriesId: text('series_id').references(() => series.id),
+		seriesPosition: integer('series_position'),
 		isPage: flag('is_page').notNull().default(false),
 		menuOrder: integer('menu_order'),
 		hiddenByModerator: flag('hidden_by_moderator').notNull().default(false),
@@ -42,6 +45,7 @@ export const posts = sqliteTable(
 		index('posts_category').on(table.categoryId),
 		index('posts_cover_media').on(table.coverMediaId),
 		index('posts_card_type').on(table.cardTypeId),
+		index('posts_series').on(table.seriesId, table.seriesPosition),
 		index('posts_menu')
 			.on(table.menuOrder)
 			.where(sql`is_page = 1 and menu_order is not null`),

@@ -6,6 +6,7 @@ import { cardQueryValues } from './api-card-fields';
 import { findApiCard, findApiCardBySlug, listApiCardTypes, listApiCards } from './api-cards';
 import { handleApiRequest, languageInScope } from './api-handler';
 import { findApiPage, findApiPageBySlug, listApiPages } from './api-pages';
+import { listApiRelatedPosts, listApiSeries } from './api-series';
 import { findApiPost, findApiPostBySlug, listApiPosts } from './api-posts';
 import { parseQuery, parseQueryValues, rejectKeyInQuery } from './api-query';
 import { listApiAuthors, listApiCategories, listApiLanguages, listApiTags } from './api-resources';
@@ -18,6 +19,7 @@ import {
 	PAGE_LIST_QUERY,
 	PAGE_LIST_REPEATABLE,
 	POST_ID_PARAM,
+	RELATED_QUERY,
 	POST_LIST_QUERY,
 	POST_LIST_REPEATABLE,
 	POST_QUERY,
@@ -62,6 +64,7 @@ export function postsEndpoint(runtime: Runtime, event: ApiEvent): Response {
 			languages: requestedLanguages(context, query.lang),
 			fallback: query.fallback === 'default',
 			categoryId: query.category ?? null,
+			seriesId: query.series ?? null,
 			tagId: query.tag ?? null,
 			authorId: query.author ?? null,
 			search: query.q ?? null,
@@ -272,6 +275,45 @@ export function categoriesEndpoint(runtime: Runtime, event: ApiEvent): Response 
 	return handleApiRequest(runtime, event, (context, headers) => {
 		const query = parseQuery(event.url, LIST_QUERY);
 		const result = listApiCategories(context, query.page, query.per_page);
+
+		return apiJson(event.request, result.body, result.lastModified, headers);
+	});
+}
+
+export function seriesEndpoint(runtime: Runtime, event: ApiEvent): Response {
+	return handleApiRequest(runtime, event, (context, headers) => {
+		const query = parseQuery(event.url, LIST_QUERY);
+		const result = listApiSeries(context, query.page, query.per_page);
+
+		return apiJson(event.request, result.body, result.lastModified, headers);
+	});
+}
+
+export function relatedPostsEndpoint(runtime: Runtime, event: ApiEvent, id: string): Response {
+	return handleApiRequest(runtime, event, (context, headers) => {
+		const query = parseQuery(event.url, RELATED_QUERY);
+		const postId = POST_ID_PARAM.safeParse(id);
+		const languageCode = languageInScope(context, query.lang);
+
+		if (!postId.success) {
+			throw notFoundError();
+		}
+
+		if (languageCode === null) {
+			throw unavailableLanguage(query.lang);
+		}
+
+		const result = listApiRelatedPosts(
+			context,
+			postId.data,
+			languageCode,
+			query.limit,
+			query.content_format
+		);
+
+		if (result === null) {
+			throw notFoundError();
+		}
 
 		return apiJson(event.request, result.body, result.lastModified, headers);
 	});

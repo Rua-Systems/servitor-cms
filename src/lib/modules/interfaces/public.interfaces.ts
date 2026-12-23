@@ -42,6 +42,28 @@ export interface PublicPostPage {
 	total: number;
 }
 
+export interface PublicSeriesPart {
+	slug: string;
+	title: string;
+	current: boolean;
+}
+
+export interface PublicSeriesView {
+	name: string;
+	position: number;
+	total: number;
+	parts: PublicSeriesPart[];
+	previous: PublicSeriesPart | null;
+	next: PublicSeriesPart | null;
+}
+
+export interface PublicRelatedPost {
+	slug: string;
+	title: string;
+	excerpt: string;
+	publishedAt: Date | null;
+}
+
 export interface PublicMenuItem {
 	slug: string;
 	title: string;
@@ -67,6 +89,8 @@ export interface PublicPostView {
 	cover: PublicImage | null;
 	ogImage: PublicImage | null;
 	alternates: PublicAlternate[];
+	series: PublicSeriesView | null;
+	related: PublicRelatedPost[];
 }
 
 export interface SeoAlternate {

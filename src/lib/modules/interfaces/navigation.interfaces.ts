@@ -28,6 +28,7 @@ export interface PanelNavigationAccess {
 	audit: boolean;
 	languages: boolean;
 	categories: boolean;
+	series: boolean;
 	cardTypes: boolean;
 	settings: boolean;
 	backups: boolean;

@@ -10,6 +10,7 @@ import KeyRound from '@lucide/svelte/icons/key-round';
 import LayoutGrid from '@lucide/svelte/icons/layout-grid';
 import Languages from '@lucide/svelte/icons/languages';
 import LayoutDashboard from '@lucide/svelte/icons/layout-dashboard';
+import ListOrdered from '@lucide/svelte/icons/list-ordered';
 import PanelsTopLeft from '@lucide/svelte/icons/panels-top-left';
 import ScrollText from '@lucide/svelte/icons/scroll-text';
 import Settings from '@lucide/svelte/icons/settings';
@@ -105,6 +106,16 @@ export function panelNavigation(access: PanelNavigationAccess): NavigationGroup[
 			label: m.nav_categories(),
 			icon: FolderTree,
 			activePrefix: resolve('panel/categories'),
+			exact: false
+		});
+	}
+
+	if (access.series) {
+		structure.push({
+			href: resolve('panel/series'),
+			label: m.nav_series(),
+			icon: ListOrdered,
+			activePrefix: resolve('panel/series'),
 			exact: false
 		});
 	}

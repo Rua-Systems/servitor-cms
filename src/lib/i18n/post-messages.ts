@@ -60,6 +60,8 @@ export function postErrorMessage(error: string | undefined): string | null {
 			return m.posts_error_translation_exists();
 		case 'unknown_category':
 			return m.posts_error_unknown_category();
+		case 'unknown_series':
+			return m.posts_error_unknown_series();
 		case 'invalid_media':
 			return m.posts_error_invalid_media();
 		case 'locked':

@@ -24,6 +24,10 @@ export const API_SEARCH_MAX_LENGTH = 200;
 
 export const API_SEARCH_MAX_TERMS = 10;
 
+export const API_RELATED_POSTS = 5;
+
+export const API_MAX_RELATED_POSTS = 10;
+
 export const API_MAX_LANGUAGE_FILTERS = 20;
 
 export const API_CONTENT_FORMATS = ['html', 'json', 'both'] as const;

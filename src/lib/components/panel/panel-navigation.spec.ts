@@ -15,6 +15,7 @@ const AUTHOR: PanelNavigationAccess = {
 	audit: false,
 	languages: false,
 	categories: false,
+	series: false,
 	cardTypes: false,
 	settings: false,
 	backups: false,
@@ -31,6 +32,7 @@ const ADMIN: PanelNavigationAccess = {
 	audit: true,
 	languages: true,
 	categories: true,
+	series: true,
 	cardTypes: true,
 	apiKeys: true,
 	cors: true,
@@ -44,6 +46,7 @@ const FOUNDER: PanelNavigationAccess = {
 	audit: true,
 	languages: true,
 	categories: true,
+	series: true,
 	cardTypes: true,
 	settings: true,
 	backups: true,
@@ -86,6 +89,7 @@ describe('panelNavigation', () => {
 			'/panel/pages',
 			'/panel/posts',
 			'/panel/reviews',
+			'/panel/series',
 			'/panel/users',
 			'/panel/webhooks'
 		]);
@@ -136,7 +140,11 @@ describe('the groups', () => {
 				false,
 				['/panel/posts', '/panel/cards', '/panel/pages', '/panel/media', '/panel/reviews']
 			],
-			['structure', true, ['/panel/languages', '/panel/categories', '/panel/card-types']],
+			[
+				'structure',
+				true,
+				['/panel/languages', '/panel/categories', '/panel/series', '/panel/card-types']
+			],
 			['integrations', true, ['/panel/api-keys', '/panel/webhooks', '/panel/cors']],
 			[
 				'administration',

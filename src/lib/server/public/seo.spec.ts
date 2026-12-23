@@ -13,6 +13,8 @@ function post(overrides: Partial<PublicPostView> = {}): PublicPostView {
 		languageCode: 'de',
 		slug: 'hallo-welt',
 		isPage: false,
+		series: null,
+		related: [],
 		title: 'Hallo Welt',
 		excerpt: 'Ein kurzer Text',
 		metaTitle: null,

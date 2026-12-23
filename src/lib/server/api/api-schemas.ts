@@ -7,6 +7,8 @@ import {
 	API_FALLBACK_MODES,
 	API_MAX_CARD_FILTER_VALUES,
 	API_MAX_LANGUAGE_FILTERS,
+	API_MAX_RELATED_POSTS,
+	API_RELATED_POSTS,
 	API_MAX_PAGE,
 	API_MAX_PER_PAGE,
 	API_SEARCH_MAX_LENGTH,
@@ -46,6 +48,7 @@ function dateBoundary(time: string) {
 export const POST_LIST_QUERY = z.strictObject({
 	lang: z.array(languageTag).min(1).max(API_MAX_LANGUAGE_FILTERS).optional(),
 	category: z.uuid().optional(),
+	series: z.uuid().optional(),
 	tag: z.uuid().optional(),
 	author: z.uuid().optional(),
 	q: z.string().trim().min(1).max(API_SEARCH_MAX_LENGTH).optional(),
@@ -118,6 +121,12 @@ export const PAGE_LIST_QUERY = z.strictObject({
 
 export const PAGE_LIST_REPEATABLE = ['lang'] as const;
 
+export const RELATED_QUERY = z.strictObject({
+	lang: languageTag,
+	limit: z.coerce.number().int().min(1).max(API_MAX_RELATED_POSTS).default(API_RELATED_POSTS),
+	content_format: contentFormat
+});
+
 export const LIST_QUERY = z.strictObject({ page, per_page: perPage });
 
 export const TAG_LIST_QUERY = z.strictObject({ lang: languageTag, page, per_page: perPage });
@@ -130,6 +139,7 @@ export const API_QUERY_SCHEMAS = {
 	'/posts': POST_LIST_QUERY,
 	'/posts/{id}': POST_QUERY,
 	'/posts/by-slug/{lang}/{slug}': POST_QUERY,
+	'/posts/{id}/related': RELATED_QUERY,
 	'/cards': CARD_LIST_QUERY,
 	'/cards/{id}': POST_QUERY,
 	'/cards/by-slug/{lang}/{slug}': POST_QUERY,
@@ -139,6 +149,7 @@ export const API_QUERY_SCHEMAS = {
 	'/card-types': LIST_QUERY,
 	'/languages': LIST_QUERY,
 	'/categories': LIST_QUERY,
+	'/series': LIST_QUERY,
 	'/tags': TAG_LIST_QUERY,
 	'/authors': LIST_QUERY,
 	'/openapi.json': EMPTY_QUERY

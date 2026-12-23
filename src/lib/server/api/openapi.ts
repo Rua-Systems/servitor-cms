@@ -6,6 +6,8 @@ import {
 	API_FALLBACK_MODES,
 	API_MAX_CARD_FIELD_FILTERS,
 	API_MAX_LANGUAGE_FILTERS,
+	API_MAX_RELATED_POSTS,
+	API_RELATED_POSTS,
 	API_MAX_PAGE,
 	API_MAX_PER_PAGE,
 	API_PREFIX,
@@ -227,6 +229,27 @@ const schemas = {
 			translations: { type: 'array', items: ref('schemas', 'CategoryTranslation') }
 		}
 	},
+	Series: {
+		type: 'object',
+		required: ['id', 'translations'],
+		properties: {
+			id: { type: 'string', format: 'uuid' },
+			translations: { type: 'array', items: ref('schemas', 'CategoryTranslation') }
+		}
+	},
+	SeriesMembership: {
+		type: 'object',
+		required: ['id', 'position'],
+		properties: {
+			id: { type: 'string', format: 'uuid' },
+			position: {
+				type: ['integer', 'null'],
+				minimum: 1,
+				description:
+					'Part number of the post in the series; null when it has none. Parts without a number come last, oldest first.'
+			}
+		}
+	},
 	Author: {
 		type: 'object',
 		required: ['id', 'name', 'bio', 'avatar'],
@@ -266,6 +289,7 @@ const schemas = {
 			'id',
 			'author',
 			'category',
+			'series',
 			'cover',
 			'published_at',
 			'updated_at',
@@ -275,6 +299,7 @@ const schemas = {
 			id: { type: 'string', format: 'uuid' },
 			author: ref('schemas', 'Author'),
 			category: { oneOf: [ref('schemas', 'Category'), { type: 'null' }] },
+			series: { oneOf: [ref('schemas', 'SeriesMembership'), { type: 'null' }] },
 			cover: { oneOf: [ref('schemas', 'Media'), { type: 'null' }] },
 			published_at: { type: ['string', 'null'], format: 'date-time' },
 			updated_at: dateTime,
@@ -497,6 +522,7 @@ const paths = {
 				}
 			),
 			queryParameter('category', 'Category ID.', { type: 'string', format: 'uuid' }),
+			queryParameter('series', 'Series ID.', { type: 'string', format: 'uuid' }),
 			queryParameter('tag', 'Tag ID.', { type: 'string', format: 'uuid' }),
 			queryParameter('author', 'Author ID.', { type: 'string', format: 'uuid' }),
 			queryParameter('q', 'Full-text search over title, excerpt and content.', {
@@ -549,6 +575,29 @@ const paths = {
 			ref('parameters', 'content_format')
 		],
 		itemOf('Post'),
+		true
+	),
+	'/posts/{id}/related': operation(
+		'listRelatedPosts',
+		'List posts related to a post in one language, most related first',
+		[
+			pathParameter('id', 'Post ID.', { type: 'string', format: 'uuid' }),
+			queryParameter(
+				'lang',
+				'Language code. Related posts share tags or the category in this language.',
+				{
+					type: 'string'
+				}
+			),
+			queryParameter('limit', 'Number of posts to return.', {
+				type: 'integer',
+				minimum: 1,
+				maximum: API_MAX_RELATED_POSTS,
+				default: API_RELATED_POSTS
+			}),
+			ref('parameters', 'content_format')
+		],
+		listOf('Post'),
 		true
 	),
 	'/cards': operation(
@@ -724,6 +773,13 @@ const paths = {
 		'List categories with their names and slugs per language',
 		pageParameters,
 		listOf('Category'),
+		false
+	),
+	'/series': operation(
+		'listSeries',
+		'List the series that have published posts, with their names and slugs per language',
+		pageParameters,
+		listOf('Series'),
 		false
 	),
 	'/tags': operation(

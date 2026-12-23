@@ -13,6 +13,7 @@ import {
 	postRevisions,
 	postTranslations,
 	posts,
+	series,
 	user
 } from '../db/schema';
 import { unusableMediaIds } from '../media/media-library';
@@ -20,7 +21,7 @@ import { can, publishesDirectly, requirePermission } from '../permissions/permis
 import type { PostSubject } from '../permissions/permissions.interfaces';
 import type { Runtime } from '../runtime.interfaces';
 import { enqueuePostEvent } from '../webhooks/outbox';
-import { ofKind } from './post-kind';
+import { kindOf, ofKind } from './post-kind';
 import type {
 	PostCreateResult,
 	PostDeleteResult,
@@ -29,6 +30,7 @@ import type {
 	PostListItem,
 	PostListPage,
 	PostRecord,
+	PostSeriesInput,
 	PostSettingsInput,
 	PostSettingsResult,
 	TranslationAddResult,
@@ -55,6 +57,8 @@ export function findPost(db: DatabaseExecutor, postId: string): PostRecord | nul
 			cardTypeId: posts.cardTypeId,
 			isPage: posts.isPage,
 			menuOrder: posts.menuOrder,
+			seriesId: posts.seriesId,
+			seriesPosition: posts.seriesPosition,
 			hiddenByModerator: posts.hiddenByModerator,
 			hiddenReason: posts.hiddenReason,
 			createdAt: posts.createdAt,
@@ -266,8 +270,17 @@ export function updatePostSettings(
 		return 'invalid_media';
 	}
 
+	const membership = seriesMembership(runtime.db, post, input.series);
+
+	if (membership === null) {
+		return 'unknown_series';
+	}
+
 	const changed =
-		input.categoryId !== post.categoryId || input.coverMediaId !== post.coverMediaId;
+		input.categoryId !== post.categoryId ||
+		input.coverMediaId !== post.coverMediaId ||
+		membership.seriesId !== post.seriesId ||
+		membership.position !== post.seriesPosition;
 
 	if (changed && !publishesDirectly(actor) && hasLiveTranslation(runtime.db, postId)) {
 		return 'locked';
@@ -278,12 +291,44 @@ export function updatePostSettings(
 		.set({
 			categoryId: input.categoryId,
 			coverMediaId: input.coverMediaId,
+			seriesId: membership.seriesId,
+			seriesPosition: membership.position,
 			updatedAt: new Date()
 		})
 		.where(eq(posts.id, postId))
 		.run();
 
 	return 'saved';
+}
+
+function seriesMembership(
+	db: DatabaseExecutor,
+	post: PostRecord,
+	requested: PostSeriesInput | undefined
+): PostSeriesInput | null {
+	if (requested === undefined) {
+		return { seriesId: post.seriesId, position: post.seriesPosition };
+	}
+
+	if (requested.seriesId === null) {
+		return { seriesId: null, position: null };
+	}
+
+	if (kindOf(post) !== 'post') {
+		return null;
+	}
+
+	const row = db
+		.select({ id: series.id })
+		.from(series)
+		.where(eq(series.id, requested.seriesId))
+		.get();
+
+	if (row === undefined) {
+		return null;
+	}
+
+	return requested;
 }
 
 export function postSettingsLocked(db: AppDatabase, actor: AuthUser, postId: string): boolean {

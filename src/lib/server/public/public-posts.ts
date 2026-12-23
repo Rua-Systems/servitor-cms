@@ -32,6 +32,7 @@ import type {
 	PublicTermRecord
 } from './public-posts.interfaces';
 import { redirectedFrom } from '../posts/slug-redirects';
+import { findPostSeries, listRelatedPosts } from './public-series';
 import { publiclyReadable, publiclyVisible } from './visibility';
 
 export function listPublicLanguages(db: DatabaseExecutor): PublicLanguage[] {
@@ -140,7 +141,7 @@ export function findPublicPost(
 		return null;
 	}
 
-	return buildPostView(db, {
+	const view = buildPostView(db, {
 		translationId: row.translationId,
 		postId: row.postId,
 		languageCode: row.languageCode,
@@ -148,6 +149,16 @@ export function findPublicPost(
 		slug,
 		publishedAt: row.publishedAt
 	});
+
+	if (view === null || view.isPage) {
+		return view;
+	}
+
+	return {
+		...view,
+		series: findPostSeries(db, row.postId, row.languageCode),
+		related: listRelatedPosts(db, row.postId, row.languageCode)
+	};
 }
 
 export function findMovedPostSlug(
@@ -222,7 +233,9 @@ export function buildPostView(db: DatabaseExecutor, source: PostViewSource): Pub
 		tags: revisionTags(db, source.revisionId),
 		cover: imageOf(images, post.coverMediaId),
 		ogImage: imageOf(images, revision.ogMediaId),
-		alternates: publicAlternates(db, source.postId)
+		alternates: publicAlternates(db, source.postId),
+		series: null,
+		related: []
 	};
 }
 

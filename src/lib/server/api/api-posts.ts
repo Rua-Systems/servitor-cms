@@ -20,6 +20,7 @@ import { latestDate } from './api-response';
 import { searchCondition } from './api-search';
 import type {
 	ApiCategory,
+	ApiSeriesMembership,
 	ApiItem,
 	ApiList,
 	ApiPost,
@@ -162,6 +163,10 @@ function filterConditions(context: ApiRequestContext, filters: ApiPostFilters): 
 
 	if (filters.categoryId !== null) {
 		conditions.push(eq(posts.categoryId, filters.categoryId));
+	}
+
+	if (filters.seriesId !== null) {
+		conditions.push(eq(posts.seriesId, filters.seriesId));
 	}
 
 	if (filters.authorId !== null) {
@@ -307,6 +312,8 @@ export function buildPosts(
 			.select({
 				id: posts.id,
 				categoryId: posts.categoryId,
+				seriesId: posts.seriesId,
+				seriesPosition: posts.seriesPosition,
 				coverMediaId: posts.coverMediaId,
 				authorId: user.id,
 				authorName: user.name,
@@ -391,6 +398,7 @@ export function buildPosts(
 					avatar: mediaFrom(mediaMap, post.avatarMediaId)
 				},
 				category: categoryOf(categoriesById, post.categoryId),
+				series: seriesOf(post.seriesId, post.seriesPosition),
 				cover: mediaFrom(mediaMap, post.coverMediaId),
 				published_at: published[0]?.toISOString() ?? null,
 				updated_at: updated.toISOString(),
@@ -515,6 +523,14 @@ export function apiCategories(
 	}
 
 	return result;
+}
+
+function seriesOf(id: string | null, position: number | null): ApiSeriesMembership | null {
+	if (id === null) {
+		return null;
+	}
+
+	return { id, position };
 }
 
 function categoryOf(categories: Map<string, ApiCategory>, id: string | null): ApiCategory | null {

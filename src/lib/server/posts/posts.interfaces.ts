@@ -19,6 +19,8 @@ export interface PostRecord {
 	cardTypeId: string | null;
 	isPage: boolean;
 	menuOrder: number | null;
+	seriesId: string | null;
+	seriesPosition: number | null;
 	hiddenByModerator: boolean;
 	hiddenReason: string | null;
 	createdAt: Date;
@@ -73,9 +75,15 @@ export interface PostListPage {
 	total: number;
 }
 
+export interface PostSeriesInput {
+	seriesId: string | null;
+	position: number | null;
+}
+
 export interface PostSettingsInput {
 	categoryId: string | null;
 	coverMediaId: string | null;
+	series?: PostSeriesInput;
 }
 
 export interface TranslationDraftInput {
@@ -125,7 +133,7 @@ export type TranslationAddResult =
 	| { status: 'exists' };
 
 export type PostSettingsResult =
-	'saved' | 'not_found' | 'unknown_category' | 'invalid_media' | 'locked';
+	'saved' | 'not_found' | 'unknown_category' | 'unknown_series' | 'invalid_media' | 'locked';
 
 export type PostDeleteResult = 'deleted' | 'not_found';
 

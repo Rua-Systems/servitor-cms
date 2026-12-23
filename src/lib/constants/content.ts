@@ -1,3 +1,5 @@
+export const SERIES_POSITION_MAX = 999;
+
 export const TRANSLATION_STATUSES = [
 	'draft',
 	'pending_review',

@@ -303,6 +303,12 @@ const matrix: PermissionCase[] = [
 		author: false,
 		trustedAuthor: false
 	}),
+	...row('manage series', 'series.manage', null, {
+		founder: true,
+		admin: true,
+		author: false,
+		trustedAuthor: false
+	}),
 	...row('manage card types', 'card_type.manage', null, {
 		founder: true,
 		admin: true,

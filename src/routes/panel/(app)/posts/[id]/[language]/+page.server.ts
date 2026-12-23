@@ -9,6 +9,7 @@ import { updatePageSettings } from '#lib/server/pages/pages.ts';
 import { findCardDetails, updateCardSettings } from '#lib/server/cards/cards.ts';
 import { MAX_CARD_GALLERY_IMAGES } from '#lib/constants/cards.ts';
 import { listCategories } from '#lib/server/categories/categories.ts';
+import { listSeries } from '#lib/server/series/series.ts';
 import { formFields, formList, readFormFields } from '#lib/server/http/form.ts';
 import { defaultLanguageCode, listContentLanguages } from '#lib/server/languages/languages.ts';
 import { findMedia } from '#lib/server/media/media-library.ts';
@@ -156,6 +157,8 @@ export const load: PageServerLoad = (event) => {
 			categoryId: post.categoryId,
 			isPage: post.isPage,
 			menuOrder: post.menuOrder,
+			seriesId: post.seriesId,
+			seriesPosition: post.seriesPosition,
 			cover: mediaPreview(post.coverMediaId),
 			hiddenByModerator: post.hiddenByModerator,
 			hiddenReason: post.hiddenReason,
@@ -168,7 +171,8 @@ export const load: PageServerLoad = (event) => {
 		translations: summarizeTranslations(runtime.db, listTranslations(runtime.db, [postId])),
 		languages: listContentLanguages(runtime.db),
 		defaultLanguage: defaultLanguageCode(runtime.db),
-		categories: listCategories(runtime.db)
+		categories: listCategories(runtime.db),
+		series: listSeries(runtime.db)
 	};
 };
 

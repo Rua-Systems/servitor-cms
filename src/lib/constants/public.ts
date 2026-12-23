@@ -6,6 +6,8 @@ export const ROBOTS_PATH = '/robots.txt';
 
 export const PUBLIC_PAGE_SIZE = 10;
 
+export const PUBLIC_RELATED_SIZE = 3;
+
 export const PUBLIC_FEED_SIZE = 20;
 
 export const MAX_PUBLIC_PAGE = 100_000;

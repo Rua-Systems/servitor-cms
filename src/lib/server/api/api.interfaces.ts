@@ -46,6 +46,16 @@ export interface ApiCategory {
 	translations: ApiCategoryTranslation[];
 }
 
+export interface ApiSeries {
+	id: string;
+	translations: ApiCategoryTranslation[];
+}
+
+export interface ApiSeriesMembership {
+	id: string;
+	position: number | null;
+}
+
 export interface ApiAuthor {
 	id: string;
 	name: string;
@@ -76,6 +86,7 @@ export interface ApiPost {
 	id: string;
 	author: ApiAuthor;
 	category: ApiCategory | null;
+	series: ApiSeriesMembership | null;
 	cover: ApiMedia | null;
 	published_at: string | null;
 	updated_at: string;
@@ -127,6 +138,7 @@ export interface ApiPostFilters {
 	languages: string[] | null;
 	fallback: boolean;
 	categoryId: string | null;
+	seriesId: string | null;
 	tagId: string | null;
 	authorId: string | null;
 	search: string | null;

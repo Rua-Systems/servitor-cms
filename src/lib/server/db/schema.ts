@@ -3,6 +3,7 @@ export * from './tables/api';
 export * from './tables/audit';
 export * from './tables/cards';
 export * from './tables/categories';
+export * from './tables/series';
 export * from './tables/languages';
 export * from './tables/media';
 export * from './tables/posts';

@@ -32,6 +32,7 @@
 		META_TITLE_MAX_LENGTH,
 		POST_EXCERPT_MAX_LENGTH,
 		POST_TITLE_MAX_LENGTH,
+		SERIES_POSITION_MAX,
 		TAG_INPUT_MAX_LENGTH
 	} from '#lib/constants/content.ts';
 	import { PAGE_MENU_ORDER_MAX } from '#lib/constants/pages.ts';
@@ -120,6 +121,14 @@
 			label: categoryName(category.translations)
 		}))
 	]);
+	const seriesOptions = $derived([
+		{ value: '', label: m.posts_no_series() },
+		...data.series.map((entry) => ({
+			value: entry.id,
+			label: categoryName(entry.translations)
+		}))
+	]);
+	const inSeries = $derived(data.card === null && !data.post.isPage);
 	const cardForm = $derived(form !== null && form !== undefined && 'cardForm' in form);
 	const formError = $derived.by(() => {
 		if (cardForm) {
@@ -167,11 +176,17 @@
 			};
 		}
 
+		let settingsLocked = m.posts_settings_locked();
+
+		if (inSeries) {
+			settingsLocked = m.posts_settings_locked_series();
+		}
+
 		return {
 			titlePlaceholder: m.posts_field_title_placeholder(),
 			settingsDescription: m.posts_settings_description(),
 			settingsSaved: m.posts_settings_saved(),
-			settingsLocked: m.posts_settings_locked(),
+			settingsLocked,
 			deleteTitle: m.posts_delete_title(),
 			deleteDescription: m.posts_delete_description(),
 			deleteConfirmTitle: m.posts_delete_confirm_title(),
@@ -1099,6 +1114,36 @@
 											options={categoryOptions}
 											value={data.post.categoryId ?? ''}
 										/>
+									</div>
+								{/if}
+								{#if inSeries && data.series.length > 0}
+									<div class="grid gap-2">
+										<Label for="post-series">{m.posts_field_series()}</Label>
+										<NativeSelect
+											id="post-series"
+											name="seriesId"
+											options={seriesOptions}
+											value={data.post.seriesId ?? ''}
+										/>
+									</div>
+									<div class="grid gap-2">
+										<Label for="post-series-position">
+											{m.posts_field_series_position()}
+										</Label>
+										<Input
+											id="post-series-position"
+											name="seriesPosition"
+											type="number"
+											min={1}
+											max={SERIES_POSITION_MAX}
+											step={1}
+											inputmode="numeric"
+											value={data.post.seriesPosition ?? ''}
+											disabled={data.post.settingsLocked}
+										/>
+										<p class="text-xs text-muted-foreground">
+											{m.posts_field_series_position_hint()}
+										</p>
 									</div>
 								{/if}
 								<MediaField
