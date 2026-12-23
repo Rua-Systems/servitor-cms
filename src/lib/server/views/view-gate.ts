@@ -1,5 +1,4 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { viewDay } from './view-day';
 
 const DEFAULT_MAX_ENTRIES = 200_000;
 
@@ -8,22 +7,17 @@ const SALT_BYTES = 32;
 export class ViewGate {
 	readonly #seen = new Set<string>();
 
-	readonly #now: () => number;
-
 	readonly #maxEntries: number;
 
 	#day = '';
 
 	#salt = '';
 
-	constructor(now: () => number = Date.now, maxEntries: number = DEFAULT_MAX_ENTRIES) {
-		this.#now = now;
+	constructor(maxEntries: number = DEFAULT_MAX_ENTRIES) {
 		this.#maxEntries = maxEntries;
 	}
 
-	firstToday(visitor: string, subject: string): boolean {
-		const day = viewDay(new Date(this.#now()));
-
+	firstOnDay(day: string, visitor: string, subject: string): boolean {
 		if (day !== this.#day) {
 			this.#day = day;
 			this.#salt = randomBytes(SALT_BYTES).toString('base64');

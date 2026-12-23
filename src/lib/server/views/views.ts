@@ -1,12 +1,14 @@
 import type { RequestEvent } from '@sveltejs/kit';
 import { and, desc, eq, gte, sql, sum } from 'drizzle-orm';
 import type { AuthUser } from '../auth/auth';
+import { carriesSessionCookie } from '../auth/auth-cookies';
 import type { DatabaseExecutor } from '../db';
 import { postTranslations, postViewDays, posts } from '../db/schema';
 import { requestMetadata } from '../http/client-address';
 import { listFilter, summarizeTranslations } from '../posts/posts';
 import type { Runtime } from '../runtime.interfaces';
 import { firstViewDay, viewDay } from './view-day';
+import { visitorAddress } from './visitor-address';
 import type { MostViewedEntry, ViewRequest } from './views.interfaces';
 
 const AUTOMATED_AGENT =
@@ -23,7 +25,7 @@ export function viewRequest(event: RequestEvent): ViewRequest {
 		ip: metadata.ip,
 		userAgent: metadata.userAgent,
 		purpose: headers.get('sec-purpose') ?? headers.get('purpose') ?? headers.get('x-moz'),
-		signedIn: event.locals.user !== null
+		signedIn: event.locals.user !== null || carriesSessionCookie(headers.get('cookie'))
 	};
 }
 
@@ -47,20 +49,20 @@ export function recordPostView(
 	translationId: string,
 	now: Date = new Date()
 ): boolean {
-	if (!countsAsView(request)) {
+	if (!countsAsView(request) || request.ip === null) {
 		return false;
 	}
 
-	if (
-		!runtime.views.firstToday(`${request.ip ?? ''}\n${request.userAgent ?? ''}`, translationId)
-	) {
+	const day = viewDay(now);
+
+	if (!runtime.views.firstOnDay(day, visitorAddress(request.ip), translationId)) {
 		return false;
 	}
 
 	try {
 		runtime.db
 			.insert(postViewDays)
-			.values({ translationId, day: viewDay(now), views: 1 })
+			.values({ translationId, day, views: 1 })
 			.onConflictDoUpdate({
 				target: [postViewDays.translationId, postViewDays.day],
 				set: { views: sql`${postViewDays.views} + 1` }

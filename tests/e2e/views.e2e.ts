@@ -48,6 +48,25 @@ test('views are counted once per visitor and day, without bots and signed-in use
 
 	await openPublicPage(crawler, path);
 	await openPublicPage(founder, path);
+
+	const otherBrowser = await visitor(
+		browser,
+		`10.222.${block}.1`,
+		`${BROWSER_AGENT} Edg/140.0.0.0`
+	);
+
+	await openPublicPage(otherBrowser, path);
+
+	const signedIn = await browser.newContext({
+		userAgent: BROWSER_AGENT,
+		extraHTTPHeaders: { 'x-forwarded-for': `10.222.${block}.4` },
+		storageState: await founder.context().storageState()
+	});
+	const signedInPage = await signedIn.newPage();
+
+	await openPublicPage(signedInPage, path);
+	await signedInPage.goto('/panel');
+	await expect(signedInPage).toHaveURL(/\/panel$/);
 	expect((await second.request.head(path)).status()).toBe(200);
 	expect((await second.request.get(`${path}-missing`)).status()).toBe(404);
 

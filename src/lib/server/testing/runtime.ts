@@ -69,7 +69,7 @@ export function createTestRuntime(options: TestRuntimeOptions = {}) {
 				emails.push(message);
 			}
 		},
-		views: new ViewGate(now)
+		views: new ViewGate()
 	};
 
 	media.prepare();

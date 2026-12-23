@@ -63,15 +63,15 @@ Authors and staff can open an unpublished version at `/panel/preview/<post>/<lan
 Servitor counts how often a post or a page is read on the public site, without cookies and without scripts on the page.
 
 - A request for the page of a published post or page adds one view for that translation and day. Days are UTC days.
-- A visitor counts once a day for each post. To tell visitors apart, Servitor hashes the client address and the browser's user agent together with a random value that it replaces every midnight UTC. The hashes stay in memory until then and are never written to disk, so restarting Servitor forgets them and a visitor may count twice on that day.
+- An address counts once a day for each post, whatever browser it uses. To remember which addresses it has counted, Servitor hashes the client address together with a random value that it replaces every midnight UTC. The hashes stay in memory until then and are never written to disk, so restarting Servitor forgets them and a visitor may count twice on that day. An IPv6 address stands for its /64 network.
 - Stored is only a number per translation and day. No address, no user agent and no reader identifier is kept, and readers get no cookie.
-- Not counted: visits by people who are signed in to the panel, requests by bots, link previews and monitoring tools as far as their user agent tells, browsers that load a page ahead of time, `HEAD` requests, and requests whose client address is unknown.
+- Not counted: browsers that carry a session cookie of the panel, requests by bots, link previews and monitoring tools as far as their user agent tells, browsers that load a page ahead of time, `HEAD` requests, and requests whose client address is unknown.
 
 The panel shows **Views** next to a post in the lists, and the dashboard lists the **Most read** posts of the last 30 days: your own for authors, everybody's for staff. The numbers are not shown on the public site. The API can sort posts by them, see [Listing posts](api.md#listing-posts).
 
-Behind a reverse proxy, set `ADDRESS_HEADER` as described in [Configuration](configuration.md). Without it every reader has the address of the proxy and counts as one visitor per browser.
+Behind a reverse proxy, set `ADDRESS_HEADER` as described in [Configuration](configuration.md). Without it every reader has the address of the proxy, and a post gets at most one view a day. A proxy or CDN that answers from its own cache hides those views from Servitor.
 
-The counts are an estimate. A bot that presents itself as a browser is counted, and several people behind one address with the same browser count as one.
+The counts are an estimate. A bot that presents itself as a browser is counted, and people who share an address, in an office or on a mobile network, count as one.
 
 ## Headless mode
 

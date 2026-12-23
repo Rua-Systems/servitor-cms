@@ -106,10 +106,21 @@ export async function openNavigationGroup(
 	page: Page,
 	name: 'Structure' | 'Integrations' | 'Administration'
 ): Promise<void> {
-	await page
+	const group = page
 		.getByRole('navigation', { name: 'Main navigation' })
-		.locator('summary', { hasText: name })
-		.click();
+		.locator('details')
+		.filter({ has: page.locator('summary', { hasText: name }) });
+	const firstLink = group.getByRole('link').first();
+
+	await expect(async () => {
+		if (!(await group.evaluate((element) => (element as HTMLDetailsElement).open))) {
+			await group.locator('summary').click();
+		}
+
+		await expect(firstLink).toBeVisible({ timeout: 1_000 });
+		await page.waitForLoadState('networkidle');
+		await expect(firstLink).toBeVisible({ timeout: 1_000 });
+	}).toPass({ intervals: [250], timeout: 20_000 });
 }
 
 export async function signOut(page: Page): Promise<void> {

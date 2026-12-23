@@ -12,9 +12,11 @@ import { TestCookieJar } from '../testing/cookie-jar';
 import { createTestPost, paragraphs, publishTestDraft } from '../testing/posts';
 import { createTestRuntime } from '../testing/runtime';
 import { hidePost } from '../workflow/moderation';
+import { carriesSessionCookie } from '../auth/auth-cookies';
 import { ViewGate } from './view-gate';
 import { countsAsView, listMostViewed, recordPostView } from './views';
 import type { ViewRequest } from './views.interfaces';
+import { visitorAddress } from './visitor-address';
 
 const PASSWORD = 'Kx7-quiet-harbor-19';
 
@@ -93,7 +95,7 @@ function view(postId: string, visitors: number, day = '2026-12-23', languageCode
 	for (let index = 0; index < visitors; index += 1) {
 		recordPostView(
 			harness.runtime,
-			{ ...READER, ip: `198.51.100.${String(index)}`, userAgent: `${BROWSER} ${day}` },
+			{ ...READER, ip: `198.51.100.${String(index)}` },
 			translationOf(postId, languageCode),
 			new Date(`${day}T12:00:00Z`)
 		);
@@ -145,30 +147,47 @@ describe('countsAsView', () => {
 	});
 });
 
+describe('visitorAddress and carriesSessionCookie', () => {
+	it('keeps an IPv4 address and cuts an IPv6 address to its network', () => {
+		expect(visitorAddress(' 203.0.113.7 ')).toBe('203.0.113.7');
+		expect(visitorAddress('::ffff:203.0.113.7')).toBe('203.0.113.7');
+		expect(visitorAddress('2001:DB8:00aa:0001:1:2:3:4')).toBe('2001:db8:aa:1');
+		expect(visitorAddress('2001:db8::1')).toBe('2001:db8:0:0');
+		expect(visitorAddress('::1')).toBe('0:0:0:0');
+		expect(visitorAddress('fe80::1%eth0')).toBe('fe80:0:0:0');
+	});
+
+	it('recognises the session cookie of the panel under each of its names', () => {
+		expect(carriesSessionCookie(null)).toBe(false);
+		expect(carriesSessionCookie('theme=dark; locale=tr')).toBe(false);
+		expect(carriesSessionCookie('theme=dark; servitor.session_token=abc.def')).toBe(true);
+		expect(carriesSessionCookie('__Host-servitor.session_token=abc')).toBe(true);
+		expect(carriesSessionCookie('__Secure-servitor.session_token=abc')).toBe(true);
+		expect(carriesSessionCookie('other=servitor.session_token')).toBe(false);
+	});
+});
+
 describe('ViewGate', () => {
-	it('lets a visitor through once a day for each subject and forgets at midnight UTC', () => {
-		let now = Date.parse('2026-12-23T23:59:00Z');
-		const gate = new ViewGate(() => now);
+	it('lets a visitor through once a day for each subject and forgets on the next day', () => {
+		const gate = new ViewGate();
 
-		expect(gate.firstToday('a', 'post-1')).toBe(true);
-		expect(gate.firstToday('a', 'post-1')).toBe(false);
-		expect(gate.firstToday('a', 'post-2')).toBe(true);
-		expect(gate.firstToday('b', 'post-1')).toBe(true);
-
-		now = Date.parse('2026-12-24T00:00:01Z');
-
-		expect(gate.firstToday('a', 'post-1')).toBe(true);
-		expect(gate.firstToday('a', 'post-1')).toBe(false);
+		expect(gate.firstOnDay('2026-12-23', 'a', 'post-1')).toBe(true);
+		expect(gate.firstOnDay('2026-12-23', 'a', 'post-1')).toBe(false);
+		expect(gate.firstOnDay('2026-12-23', 'a', 'post-2')).toBe(true);
+		expect(gate.firstOnDay('2026-12-23', 'b', 'post-1')).toBe(true);
+		expect(gate.firstOnDay('2026-12-24', 'a', 'post-1')).toBe(true);
+		expect(gate.firstOnDay('2026-12-24', 'a', 'post-1')).toBe(false);
 	});
 
 	it('starts over when it is full instead of growing', () => {
-		const gate = new ViewGate(() => Date.parse('2026-12-23T10:00:00Z'), 2);
+		const gate = new ViewGate(2);
+		const day = '2026-12-23';
 
-		expect(gate.firstToday('a', 'post')).toBe(true);
-		expect(gate.firstToday('b', 'post')).toBe(true);
-		expect(gate.firstToday('c', 'post')).toBe(true);
-		expect(gate.firstToday('c', 'post')).toBe(false);
-		expect(gate.firstToday('a', 'post')).toBe(true);
+		expect(gate.firstOnDay(day, 'a', 'post')).toBe(true);
+		expect(gate.firstOnDay(day, 'b', 'post')).toBe(true);
+		expect(gate.firstOnDay(day, 'c', 'post')).toBe(true);
+		expect(gate.firstOnDay(day, 'c', 'post')).toBe(false);
+		expect(gate.firstOnDay(day, 'a', 'post')).toBe(true);
 	});
 });
 
@@ -194,6 +213,35 @@ describe('recordPostView', () => {
 			.map((row) => (row as { name: string }).name);
 
 		expect(columns).toEqual(['translation_id', 'day', 'views']);
+	});
+
+	it('counts an address once a day for a post, whatever browser it names', () => {
+		const translationId = translationOf(published('One address'));
+		const noon = new Date('2026-12-23T12:00:00Z');
+		const counted = Array.from({ length: 20 }, (_unused, index) =>
+			recordPostView(
+				harness.runtime,
+				{ ...READER, userAgent: `${BROWSER} Variant/${String(index)}` },
+				translationId,
+				noon
+			)
+		);
+
+		expect(counted.filter(Boolean)).toHaveLength(1);
+		expect(stored()).toEqual([{ day: '2026-12-23', views: 1 }]);
+	});
+
+	it('treats the addresses of one IPv6 network as one visitor', () => {
+		const translationId = translationOf(published('Six'));
+		const noon = new Date('2026-12-23T12:00:00Z');
+		const from = (ip: string) =>
+			recordPostView(harness.runtime, { ...READER, ip }, translationId, noon);
+
+		expect(from('2001:db8:aa:1::1')).toBe(true);
+		expect(from('2001:0db8:00aa:0001:ffff:ffff:ffff:ffff')).toBe(false);
+		expect(from('2001:db8:aa:2::1')).toBe(true);
+		expect(from('::ffff:203.0.113.7')).toBe(true);
+		expect(from('203.0.113.7')).toBe(false);
 	});
 
 	it('starts a new row on the next UTC day', () => {
