@@ -52,6 +52,11 @@ export interface PostListItem {
 	updatedAt: Date;
 }
 
+export interface PostListFilters {
+	search: string;
+	status: TranslationStatus | null;
+}
+
 export interface PostListPage {
 	items: PostListItem[];
 	page: number;

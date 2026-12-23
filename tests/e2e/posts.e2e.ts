@@ -10,6 +10,41 @@ import {
 } from './posts-support';
 import { newClient } from './support';
 
+test('the dashboard starts a post and the list finds it by title and status', async ({
+	browser
+}) => {
+	const page = await authorPage(browser, 'posts-finder');
+	const title = `Findable ${Date.now()}`;
+
+	await expect(page.getByText('You have not written anything yet.')).toBeVisible();
+	await page.getByRole('button', { name: 'New post' }).click();
+	await expect(page).toHaveURL(/\/panel\/posts\/[0-9a-f-]{36}\/en$/);
+	await page.getByPlaceholder('Post title').fill(title);
+	await saveExplicitly(page);
+	await newPost(page);
+
+	await page.goto('/panel');
+	await expect(page.getByTestId('recent-list').getByRole('link', { name: title })).toBeVisible();
+	await expect(page.getByRole('link', { name: 'All my posts (2)' })).toBeVisible();
+
+	await page.goto('/panel/posts');
+
+	const list = page.getByTestId('post-list').locator(':scope > li');
+
+	await expect(list).toHaveCount(2);
+	await page.getByLabel('Search by title').fill('findable');
+	await page.getByRole('button', { name: 'Filter', exact: true }).click();
+	await expect(list).toHaveCount(1);
+	await expect(list.getByRole('link', { name: title })).toBeVisible();
+
+	await page.getByLabel('Status').selectOption('Published');
+	await page.getByRole('button', { name: 'Filter', exact: true }).click();
+	await expect(page.getByText('Nothing matches these filters.')).toBeVisible();
+
+	await page.getByRole('button', { name: 'Clear filters' }).click();
+	await expect(list).toHaveCount(2);
+});
+
 test('authors write, autosave, save, restore and delete a post', async ({ browser }) => {
 	const page = await authorPage(browser, 'posts-author');
 

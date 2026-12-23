@@ -26,8 +26,9 @@ import { m } from '#lib/paraglide/messages.js';
 export function panelNavigation(access: PanelNavigationAccess): NavigationGroup[] {
 	const groups: NavigationGroup[] = [
 		{
-			id: 'overview',
-			label: m.nav_overview(),
+			id: 'dashboard',
+			label: null,
+			collapsible: false,
 			items: [
 				{
 					href: resolve('panel'),
@@ -35,13 +36,6 @@ export function panelNavigation(access: PanelNavigationAccess): NavigationGroup[
 					icon: LayoutDashboard,
 					activePrefix: resolve('panel'),
 					exact: true
-				},
-				{
-					href: resolve('panel/account/profile'),
-					label: m.nav_my_account(),
-					icon: UserRoundCog,
-					activePrefix: `${resolve('panel')}/account`,
-					exact: false
 				}
 			]
 		}
@@ -69,6 +63,7 @@ export function panelNavigation(access: PanelNavigationAccess): NavigationGroup[
 			exact: false
 		}
 	];
+	const structure: NavigationItem[] = [];
 	const administration: NavigationItem[] = [];
 	const integrations: NavigationItem[] = [];
 
@@ -83,7 +78,7 @@ export function panelNavigation(access: PanelNavigationAccess): NavigationGroup[
 	}
 
 	if (access.languages) {
-		content.push({
+		structure.push({
 			href: resolve('panel/languages'),
 			label: m.nav_languages(),
 			icon: Languages,
@@ -93,7 +88,7 @@ export function panelNavigation(access: PanelNavigationAccess): NavigationGroup[
 	}
 
 	if (access.categories) {
-		content.push({
+		structure.push({
 			href: resolve('panel/categories'),
 			label: m.nav_categories(),
 			icon: FolderTree,
@@ -103,7 +98,7 @@ export function panelNavigation(access: PanelNavigationAccess): NavigationGroup[
 	}
 
 	if (access.cardTypes) {
-		content.push({
+		structure.push({
 			href: resolve('panel/card-types'),
 			label: m.nav_card_types(),
 			icon: LayoutTemplate,
@@ -182,33 +177,59 @@ export function panelNavigation(access: PanelNavigationAccess): NavigationGroup[
 		});
 	}
 
-	if (content.length > 0) {
-		groups.push({ id: 'content', label: m.nav_content(), items: content });
+	groups.push({ id: 'content', label: m.nav_content(), collapsible: false, items: content });
+
+	if (structure.length > 0) {
+		groups.push({
+			id: 'structure',
+			label: m.nav_structure(),
+			collapsible: true,
+			items: structure
+		});
 	}
 
 	if (integrations.length > 0) {
-		groups.push({ id: 'integrations', label: m.nav_integrations(), items: integrations });
+		groups.push({
+			id: 'integrations',
+			label: m.nav_integrations(),
+			collapsible: true,
+			items: integrations
+		});
 	}
 
 	if (administration.length > 0) {
-		groups.push({ id: 'administration', label: m.nav_administration(), items: administration });
+		groups.push({
+			id: 'administration',
+			label: m.nav_administration(),
+			collapsible: true,
+			items: administration
+		});
 	}
 
-	groups.push({
-		id: 'help',
-		label: m.nav_help(),
-		items: [
-			{
-				href: resolve('docs'),
-				label: m.nav_documentation(),
-				icon: BookOpen,
-				activePrefix: resolve('docs'),
-				exact: false
-			}
-		]
-	});
-
 	return groups;
+}
+
+export function panelFooterLinks(): NavigationItem[] {
+	return [
+		{
+			href: resolve('panel/account/profile'),
+			label: m.nav_my_account(),
+			icon: UserRoundCog,
+			activePrefix: `${resolve('panel')}/account`,
+			exact: false
+		},
+		{
+			href: resolve('docs'),
+			label: m.nav_documentation(),
+			icon: BookOpen,
+			activePrefix: resolve('docs'),
+			exact: false
+		}
+	];
+}
+
+export function hasActiveLink(pathname: string, items: NavigationItem[]): boolean {
+	return items.some((item) => isActiveLink(pathname, item.activePrefix, item.exact));
 }
 
 export function isActiveLink(pathname: string, prefix: string, exact: boolean): boolean {

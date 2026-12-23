@@ -17,9 +17,6 @@ test('the panel links to the documentation', async ({ browser }) => {
 
 	await founder.getByRole('link', { name: 'Back to the panel' }).click();
 	await expect(founder).toHaveURL(/\/panel$/);
-
-	await founder.getByRole('link', { name: 'Read the documentation' }).click();
-	await expect(founder).toHaveURL(/\/docs$/);
 });
 
 test('documentation pages are rendered on the server without scripts', async ({ browser }) => {

@@ -1,4 +1,5 @@
-import { and, asc, count, desc, eq, inArray, isNotNull, isNull, type SQL } from 'drizzle-orm';
+import { and, asc, count, desc, eq, inArray, isNotNull, isNull, sql, type SQL } from 'drizzle-orm';
+import type { TranslationStatus } from '../../constants/content';
 import { recordAuditEntry } from '../audit/audit-log';
 import type { AuthUser } from '../auth/auth';
 import type { AuthRequest } from '../auth/auth-request.interfaces';
@@ -23,6 +24,7 @@ import type {
 	PostCreateResult,
 	PostDeleteResult,
 	PostKind,
+	PostListFilters,
 	PostListItem,
 	PostListPage,
 	PostRecord,
@@ -35,6 +37,10 @@ import type {
 import { insertRevision } from './revision-store';
 
 export const POST_PAGE_SIZE = 25;
+
+export const NO_POST_FILTERS: PostListFilters = { search: '', status: null };
+
+const LIKE_WILDCARDS = /[%_\\]/g;
 
 export function findPost(db: DatabaseExecutor, postId: string): PostRecord | null {
 	const row = db
@@ -172,9 +178,15 @@ export function listPosts(
 	actor: AuthUser,
 	includeOthers: boolean,
 	requestedPage: number,
-	kind: PostKind = 'post'
+	kind: PostKind = 'post',
+	filters: PostListFilters = NO_POST_FILTERS
 ): PostListPage {
-	const filter = and(listFilter(actor, includeOthers), kindFilter(kind));
+	const filter = and(
+		listFilter(actor, includeOthers),
+		kindFilter(kind),
+		titleFilter(filters.search),
+		statusFilter(filters.status)
+	);
 	const total = db.select({ total: count() }).from(posts).where(filter).get()?.total ?? 0;
 	const pageCount = Math.max(1, Math.ceil(total / POST_PAGE_SIZE));
 	const page = Math.min(Math.max(1, requestedPage), pageCount);
@@ -337,6 +349,26 @@ function kindFilter(kind: PostKind): SQL {
 	}
 
 	return isNull(posts.cardTypeId);
+}
+
+function titleFilter(search: string): SQL | undefined {
+	const fragment = search.replace(LIKE_WILDCARDS, '').trim();
+
+	if (fragment === '') {
+		return undefined;
+	}
+
+	const pattern = `%${fragment}%`;
+
+	return sql`exists (select 1 from ${postTranslations} inner join ${postRevisions} on ${postRevisions.id} = coalesce(${postTranslations.workingRevisionId}, ${postTranslations.liveRevisionId}) where ${postTranslations.postId} = ${posts.id} and ${postRevisions.title} like ${pattern})`;
+}
+
+function statusFilter(status: TranslationStatus | null): SQL | undefined {
+	if (status === null) {
+		return undefined;
+	}
+
+	return sql`exists (select 1 from ${postTranslations} where ${postTranslations.postId} = ${posts.id} and ${postTranslations.status} = ${status})`;
 }
 
 function listFilter(actor: AuthUser, includeOthers: boolean): SQL | undefined {

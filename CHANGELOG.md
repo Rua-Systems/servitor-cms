@@ -2,6 +2,18 @@
 
 All notable changes to Servitor CMS are listed here. Versions follow [Semantic Versioning](https://semver.org/); before 1.0.0, a minor version may change configuration, the API or the data in incompatible ways, and its notes say so.
 
+## Unreleased
+
+### Added
+
+- The dashboard starts a post, a card or an upload and lists the posts and cards you changed last. Staff see how many submissions are waiting for review.
+- The post list and the card list can be searched by title and filtered by the status of a translation.
+
+### Changed
+
+- The sidebar shows daily work first: **Posts**, **Cards**, **Media** and **Reviews**. **Languages**, **Categories** and **Card types** moved to a group named **Structure**; this group, **Integrations** and **Administration** are closed until they are needed. **My account** and **Documentation** moved to the bottom of the sidebar. No address changed.
+- **New post** and **New card** are buttons above the lists. The language of the first translation is asked for only when more than one content language is enabled.
+
 ## 0.4.1 - 2026-12-22
 
 ### Security

@@ -4,6 +4,7 @@ import {
 	createUser,
 	E2E_FOUNDER,
 	newClient,
+	openNavigationGroup,
 	signIn,
 	uniqueEmail
 } from './support';
@@ -111,6 +112,7 @@ test('only the founder changes system settings, after confirming the password', 
 	const admin = await newClient(browser);
 
 	await signIn(admin, email, PASSWORD);
+	await openNavigationGroup(admin, 'Structure');
 	await expect(admin.getByRole('link', { name: 'Languages' })).toBeVisible();
 	await expect(admin.getByRole('link', { name: 'Settings' })).toHaveCount(0);
 	expect((await admin.goto('/panel/settings'))?.status()).toBe(403);

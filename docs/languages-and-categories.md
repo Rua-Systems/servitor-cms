@@ -4,7 +4,7 @@ Staff shape the structure of the content: which languages posts are written in, 
 
 ## Content languages
 
-**Content → Languages** lists the languages posts can be written in. They are independent of the six panel languages; see [Concepts](getting-started.md#panel-languages-and-content-languages).
+**Structure → Languages** lists the languages posts can be written in. They are independent of the six panel languages; see [Concepts](getting-started.md#panel-languages-and-content-languages).
 
 ### Adding a language
 
@@ -31,7 +31,7 @@ The default content language is the first language of the installation and is cr
 
 ## Categories
 
-**Content → Categories** manages the categories. A post belongs to at most one category, chosen in its **Post settings**.
+**Structure → Categories** manages the categories. A post belongs to at most one category, chosen in its **Post settings**.
 
 Every category has a **Name** and a **Slug** per content language. A name in the default language is required; names in other languages are optional. Leave a slug empty to create it from the name. Slugs use lowercase letters, digits and dashes, and each slug is unique per language.
 

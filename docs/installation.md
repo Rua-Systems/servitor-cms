@@ -125,7 +125,7 @@ Good first steps:
 
 1. Turn on two-factor authentication under **My account → Two-factor authentication**.
 2. Check the site name and the other options under **Administration → Settings**.
-3. Add the languages you write in under **Content → Languages**.
+3. Add the languages you write in under **Structure → Languages**.
 4. Invite your team under **Administration → Users**.
 
 ## Managing the container

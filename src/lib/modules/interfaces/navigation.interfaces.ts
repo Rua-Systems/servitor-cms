@@ -14,7 +14,8 @@ export interface NavigationItem extends NavigationLink {
 
 export interface NavigationGroup {
 	id: string;
-	label: string;
+	label: string | null;
+	collapsible: boolean;
 	items: NavigationItem[];
 }
 

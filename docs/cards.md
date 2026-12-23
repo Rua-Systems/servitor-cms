@@ -4,7 +4,7 @@ Cards are structured items such as products, events or listings that an external
 
 ## Card types
 
-Staff manage the types under **Content → Card types**.
+Staff manage the types under **Structure → Card types**.
 
 ### Creating a type
 
@@ -46,7 +46,7 @@ A type has at most 40 fields, and a choice field at most 50 options. **Save card
 
 ## Cards
 
-Cards are listed under **Content → Cards**. Choose a **Card type** and a language and select **New card** to open the editor. The list shows your own cards; staff can switch to **All cards**.
+Cards are listed under **Content → Cards**. Choose a **Card type** and select **New card** to open the editor; with more than one content language you also pick the language of the first translation. The list shows your own cards; staff can switch to **All cards**. Search and the status filter work as in the [post list](posts.md#the-post-list).
 
 Cards follow the same workflow as posts: each language is a translation with its own draft, revisions, submission for review, scheduling and publishing, and moderators can hide a card. Cards never appear in the post list, on the blog or in the post API.
 

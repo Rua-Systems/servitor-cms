@@ -5,7 +5,11 @@ import { readFormFields } from '#lib/server/http/form.ts';
 import { defaultLanguageCode, listContentLanguages } from '#lib/server/languages/languages.ts';
 import { readPageNumber } from '#lib/server/media/media-form.ts';
 import { can, requirePermission } from '#lib/server/permissions/permissions.ts';
-import { readLanguageCode } from '#lib/server/posts/post-form.ts';
+import {
+	postListParams,
+	readLanguageCode,
+	readPostListFilters
+} from '#lib/server/posts/post-form.ts';
 import { createPost, listPosts } from '#lib/server/posts/posts.ts';
 import { getRuntime } from '#lib/server/runtime.ts';
 import type { Actions, PageServerLoad } from './$types';
@@ -18,9 +22,19 @@ export const load: PageServerLoad = ({ locals, url }) => {
 	const { db } = getRuntime();
 	const canListAll = can(user, 'post.list_all', null);
 	const showAll = canListAll && url.searchParams.get('scope') === 'all';
+	const filters = readPostListFilters(url.searchParams);
 
 	return {
-		posts: listPosts(db, user, showAll, readPageNumber(url.searchParams.get('page'))),
+		posts: listPosts(
+			db,
+			user,
+			showAll,
+			readPageNumber(url.searchParams.get('page')),
+			'post',
+			filters
+		),
+		filters,
+		listParams: postListParams(filters, showAll),
 		showAll,
 		canListAll,
 		languages: listContentLanguages(db),
