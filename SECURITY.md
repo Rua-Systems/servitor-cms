@@ -16,7 +16,7 @@ In scope are the application in this repository, its container image and the doc
 
 ## Dependencies
 
-Dependencies come only from the npm registry and are pinned by `package-lock.json` with integrity hashes. Dependabot proposes updates for npm packages, GitHub Actions and the base image every week, continuous integration fails on any known vulnerability of high or critical severity, and every image contains a CycloneDX software bill of materials at `/app/sbom.cdx.json` (`npm run --silent sbom` prints it for a checkout).
+Dependencies come only from the npm registry and are pinned by `package-lock.json` with integrity hashes. Dependabot opens a pull request when a dependency has a known vulnerability, continuous integration fails on any known vulnerability of high or critical severity, and every image contains a CycloneDX software bill of materials at `/app/sbom.cdx.json` (`npm run --silent sbom` prints it for a checkout).
 
 Known vulnerabilities in dependencies are fixed within these time frames after a fix or a workaround is available:
 
