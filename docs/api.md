@@ -63,7 +63,7 @@ Only `GET`, `HEAD` and `OPTIONS` are accepted; other methods get `405`. A reques
 | `category`, `series`, `tag`, `author` | IDs to filter by.                                                                                                     |
 | `q`                                   | Full-text search over title, excerpt and content, up to 200 characters and 10 terms. Accents are ignored.             |
 | `published_from`, `published_to`      | A date such as `2026-09-01`, covering the whole day in UTC, or a date-time with an offset.                            |
-| `sort`                                | `published_at` (default) or `updated_at`.                                                                             |
+| `sort`                                | `published_at` (default), `updated_at` or `views`.                                                                    |
 | `order`                               | `desc` (default) or `asc`.                                                                                            |
 | `page`                                | The page, from 1.                                                                                                     |
 | `per_page`                            | Items per page, 20 by default and at most 100.                                                                        |
@@ -71,6 +71,8 @@ Only `GET`, `HEAD` and `OPTIONS` are accepted; other methods get `405`. A reques
 | `content_format`                      | `html` (default), `json` for the editor document, or `both`.                                                          |
 
 Unknown parameters and invalid values are answered with `400 invalid_query`, so typos do not go unnoticed. The single-post and single-card endpoints accept `content_format`; the other lists accept `page` and `per_page`, and `tags` requires `lang`.
+
+`sort=views` orders the posts by their [views](public-site.md#views) on the public site in the last 30 days, most read first; posts with the same number are ordered newest first. Only the translations in the answer are added up, so `lang=de&sort=views` is the most read in German. The numbers themselves are not part of the answer: a body that changed with every view could never be answered with `304`. For the same reason this order sends an `ETag` but no `Last-Modified`.
 
 ### Series and related posts
 

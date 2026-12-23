@@ -30,6 +30,7 @@ Servitor CMS is built to be safe to run on the public internet with little confi
 - Uploaded images are recognised by their content and re-encoded to WebP; SVG is refused and metadata removed. The original upload is never served.
 - Image addresses are unguessable but public, see [Privacy of image addresses](media.md#privacy-of-image-addresses).
 - Structured data on the public pages is escaped so that it cannot break out of its script element.
+- Views are counted without cookies and without storing anything about the reader, see [Views](public-site.md#views).
 
 ## Browser protection
 

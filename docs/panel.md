@@ -21,7 +21,7 @@ When two-factor authentication is on, a second step asks for the 6-digit code fr
 
 ## Finding your way
 
-The panel opens on the **Dashboard**. It greets you with **New post**, **New card** and **Upload image**, lists the posts and cards you changed last under **Recent work** and, for staff, says how many submissions are waiting for review.
+The panel opens on the **Dashboard**. It greets you with **New post**, **New card** and **Upload image**, lists the posts and cards you changed last under **Recent work** and, for staff, says how many submissions are waiting for review. **Most read** lists the posts with the most [views](public-site.md#views) in the last 30 days.
 
 The sidebar groups everything you may use. What you see depends on your role:
 
