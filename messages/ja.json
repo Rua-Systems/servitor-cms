@@ -672,7 +672,7 @@
 	"nav_api_keys": "API キー",
 	"nav_cors": "CORS",
 	"api_keys_title": "API キー",
-	"api_keys_description": "キーを使うと、他のアプリケーションが REST API を通じて公開済みコンテンツを読み取り専用で利用できます。",
+	"api_keys_description": "キーは、他のアプリケーションに REST API 経由で公開済みコンテンツへの読み取り専用アクセスを与えます。キーには、1 人のユーザーとして下書きを書く許可を与えることもできます。",
 	"api_keys_create_title": "キーを作成",
 	"api_keys_name": "名前",
 	"api_keys_name_hint": "キーの利用先を記入してください。例: ウェブサイトの名前。",
@@ -1105,5 +1105,11 @@
 	"calendar_undated_more": "ほかに {count} 件が投稿、カード、ページの一覧にあります。",
 	"posts_views": "閲覧数: {count}",
 	"dashboard_most_viewed_title": "よく読まれている記事",
-	"dashboard_most_viewed_description": "公開サイトでの直近 {days} 日間の閲覧数です。Cookie を使わずに数えます。サインイン中のユーザーとボットの訪問は含まれません。"
+	"dashboard_most_viewed_description": "公開サイトでの直近 {days} 日間の閲覧数です。Cookie を使わずに数えます。サインイン中のユーザーとボットの訪問は含まれません。",
+	"api_keys_write_user": "下書きを書くユーザー",
+	"api_keys_write_none": "なし: このキーは読み取り専用",
+	"api_keys_write_hint": "ユーザーを選ぶと、このキーはそのユーザーとして、著者の権限で投稿を作成し下書きを保存できます。公開や削除はできず、他のユーザーのコンテンツにもアクセスできません。信頼できるツールにだけ渡してください。",
+	"api_keys_writes_as": "{name} として下書きを書きます",
+	"api_keys_read_only": "読み取り専用",
+	"api_keys_error_user": "選択したユーザーは存在しないか、無効化されています。"
 }

@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { AuthUser } from '../auth/auth';
-import { apiKeys, auditLog } from '../db/schema';
+import { apiKeys, auditLog, user } from '../db/schema';
 import { ensureDefaultContentLanguage } from '../languages/languages';
 import { createLogger } from '../logging/logger';
 import type { TestCookieJar } from '../testing/cookie-jar';
@@ -156,6 +156,69 @@ describe('creating keys', () => {
 				totpCode: null
 			})
 		).rejects.toMatchObject({ status: 403 });
+	});
+});
+
+describe('a key that writes', () => {
+	function userId(email: string): string {
+		const row = harness.runtime.db
+			.select({ id: user.id })
+			.from(user)
+			.where(eq(user.email, email))
+			.get();
+
+		if (row === undefined) {
+			throw new Error(`No user ${email}`);
+		}
+
+		return row.id;
+	}
+
+	it('is read-only unless a user is chosen', async () => {
+		const result = await created();
+
+		expect(authenticateApiKey(harness.runtime.db, result.key)?.writeUserId).toBeNull();
+		expect(listApiKeys(harness.runtime.db)[0].writeUserName).toBeNull();
+	});
+
+	it('remembers the user it writes as and records it', async () => {
+		const writer = userId('author@example.com');
+		const result = await created({ ...INPUT, writeUserId: writer });
+
+		expect(authenticateApiKey(harness.runtime.db, result.key)?.writeUserId).toBe(writer);
+		expect(listApiKeys(harness.runtime.db)[0].writeUserName).not.toBeNull();
+		expect(
+			harness.runtime.db
+				.select({ details: auditLog.details })
+				.from(auditLog)
+				.where(eq(auditLog.action, 'api_key.created'))
+				.get()
+		).toMatchObject({ details: { writeUserId: writer } });
+	});
+
+	it('refuses a user who does not exist or was deactivated', async () => {
+		const writer = userId('author@example.com');
+		const confirmation = { password: PASSWORD, totpCode: null };
+
+		harness.runtime.db
+			.update(user)
+			.set({ deactivatedAt: new Date() })
+			.where(eq(user.id, writer))
+			.run();
+
+		for (const writeUserId of [writer, 'nobody']) {
+			expect(
+				await createApiKey(
+					harness.runtime,
+					request(),
+					admin,
+					{ ...INPUT, writeUserId },
+					confirmation
+				)
+			).toEqual({ status: 'unknown_user' });
+		}
+
+		expect(listApiKeys(harness.runtime.db)).toEqual([]);
 	});
 });
 

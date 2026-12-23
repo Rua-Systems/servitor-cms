@@ -41,7 +41,7 @@ Servitor CMS is built to be safe to run on the public internet with little confi
 ## Integrations
 
 - API keys and one-time links are stored only as hashes. API keys in the query string are refused, because addresses end up in logs.
-- The API is read-only and exposes only published content. Browsers can use it only from origins on the exact-match allowlist, without credentials.
+- The API exposes only published content and changes nothing, unless a key was given a user to write as. Such a key writes drafts as that user with the rights of an author: it publishes nothing, reaches nothing of other users, and cannot be used by a script on another site. Browsers can use it only from origins on the exact-match allowlist, without credentials.
 - Webhooks are signed with HMAC-SHA256, sent only to addresses that pass the SSRF checks, never follow redirects and have a short timeout.
 - Two-factor secrets and webhook secrets are encrypted at rest under keys derived from `BETTER_AUTH_SECRET`, which can be rotated without losing data.
 

@@ -672,7 +672,7 @@
 	"nav_api_keys": "API anahtarları",
 	"nav_cors": "CORS",
 	"api_keys_title": "API anahtarları",
-	"api_keys_description": "Anahtarlar, diğer uygulamalara REST API üzerinden yayınlanmış içeriğe salt okunur erişim verir.",
+	"api_keys_description": "Anahtarlar, diğer uygulamalara REST API üzerinden yayınlanmış içeriğe salt okunur erişim verir. Bir anahtara, tek bir kullanıcı adına taslak yazma izni de verilebilir.",
 	"api_keys_create_title": "Anahtar oluştur",
 	"api_keys_name": "Ad",
 	"api_keys_name_hint": "Anahtarın nerede kullanıldığını yazın, örneğin bir web sitesinin adı.",
@@ -1105,5 +1105,11 @@
 	"calendar_undated_more": "{count} tane daha gönderi, kart ve sayfa listelerinde.",
 	"posts_views": "Okunma: {count}",
 	"dashboard_most_viewed_title": "En çok okunanlar",
-	"dashboard_most_viewed_description": "Herkese açık sitede son {days} gündeki okunmalar. Çerez kullanılmadan sayılır; giriş yapmış kullanıcıların ve botların ziyaretleri sayılmaz."
+	"dashboard_most_viewed_description": "Herkese açık sitede son {days} gündeki okunmalar. Çerez kullanılmadan sayılır; giriş yapmış kullanıcıların ve botların ziyaretleri sayılmaz.",
+	"api_keys_write_user": "Şu kullanıcı adına taslak yazar",
+	"api_keys_write_none": "Hiç kimse: anahtar yalnızca okur",
+	"api_keys_write_hint": "Bir kullanıcı seçilirse anahtar, o kullanıcı adına ve yazar yetkileriyle gönderi oluşturup taslak kaydedebilir. Yayınlayamaz, silemez ve başkalarının içeriğine erişemez. Böyle bir anahtarı yalnızca güvendiğiniz araçlara verin.",
+	"api_keys_writes_as": "{name} adına taslak yazar",
+	"api_keys_read_only": "Salt okunur",
+	"api_keys_error_user": "Seçilen kullanıcı artık yok veya devre dışı."
 }

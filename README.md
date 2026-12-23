@@ -33,7 +33,7 @@ Servitor CMS is an open-source, self-hostable CMS for blog posts and articles in
 ### Delivery
 
 - Public reading pages under `/blog`, rendered on the server without JavaScript, with canonical and `hreflang` links, Open Graph and JSON-LD data, RSS feeds and sitemaps. Turn them off to run headless.
-- A read-only REST API with API keys that can be limited to languages and categories, full-text search, per-key rate limits, conditional requests and an OpenAPI 3.1 description.
+- A REST API with API keys that can be limited to languages and categories and, when you allow it, write drafts as one user without ever publishing; with full-text search, per-key rate limits, conditional requests and an OpenAPI 3.1 description.
 - Webhooks signed with HMAC-SHA256, delivered from a persistent queue with retries and protected against requests into your internal network.
 
 ### Security and operations

@@ -672,7 +672,7 @@
 	"nav_api_keys": "API keys",
 	"nav_cors": "CORS",
 	"api_keys_title": "API keys",
-	"api_keys_description": "Keys give other applications read-only access to published content through the REST API.",
+	"api_keys_description": "Keys give other applications read-only access to published content through the REST API. A key can also be allowed to write drafts as one user.",
 	"api_keys_create_title": "Create a key",
 	"api_keys_name": "Name",
 	"api_keys_name_hint": "Describe where the key is used, for example the name of a website.",
@@ -1105,5 +1105,11 @@
 	"calendar_undated_more": "{count} more are in the lists of posts, cards and pages.",
 	"posts_views": "Views: {count}",
 	"dashboard_most_viewed_title": "Most read",
-	"dashboard_most_viewed_description": "Views on the public site in the last {days} days. Counted without cookies; visits by signed-in users and by bots are left out."
+	"dashboard_most_viewed_description": "Views on the public site in the last {days} days. Counted without cookies; visits by signed-in users and by bots are left out.",
+	"api_keys_write_user": "Writes drafts as",
+	"api_keys_write_none": "Nobody: the key only reads",
+	"api_keys_write_hint": "With a user, the key can create posts and save drafts as that user, with the rights of an author. It cannot publish, delete or reach the content of others. Give such a key only to tools you trust.",
+	"api_keys_writes_as": "Writes drafts as {name}",
+	"api_keys_read_only": "Read-only",
+	"api_keys_error_user": "The selected user no longer exists or is deactivated."
 }

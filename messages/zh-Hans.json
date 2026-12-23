@@ -672,7 +672,7 @@
 	"nav_api_keys": "API 密钥",
 	"nav_cors": "CORS",
 	"api_keys_title": "API 密钥",
-	"api_keys_description": "密钥让其他应用通过 REST API 以只读方式访问已发布的内容。",
+	"api_keys_description": "密钥让其他应用通过 REST API 以只读方式访问已发布的内容。也可以允许某个密钥以一位用户的身份写入草稿。",
 	"api_keys_create_title": "创建密钥",
 	"api_keys_name": "名称",
 	"api_keys_name_hint": "说明密钥的用途，例如某个网站的名称。",
@@ -1105,5 +1105,11 @@
 	"calendar_undated_more": "另有 {count} 项在文章、卡片和页面列表中。",
 	"posts_views": "浏览量：{count}",
 	"dashboard_most_viewed_title": "阅读最多",
-	"dashboard_most_viewed_description": "公开站点最近 {days} 天的浏览量。统计不使用 Cookie；已登录用户和机器人的访问不计入。"
+	"dashboard_most_viewed_description": "公开站点最近 {days} 天的浏览量。统计不使用 Cookie；已登录用户和机器人的访问不计入。",
+	"api_keys_write_user": "以此用户身份写入草稿",
+	"api_keys_write_none": "无：此密钥只能读取",
+	"api_keys_write_hint": "选择用户后，此密钥可以以该用户的身份、以作者权限创建文章并保存草稿。它不能发布、删除，也无法访问他人的内容。请只把这样的密钥交给你信任的工具。",
+	"api_keys_writes_as": "以 {name} 的身份写入草稿",
+	"api_keys_read_only": "只读",
+	"api_keys_error_user": "所选用户已不存在或已被停用。"
 }

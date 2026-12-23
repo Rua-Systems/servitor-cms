@@ -8,7 +8,7 @@ Servitor CMS is a place to write, review and publish articles, with a focus on m
 
 - **The panel** at `/panel`, where your team writes posts, manages images and, depending on the role, users, languages, integrations and settings.
 - **The public reading site** at `/blog`, a fast, server-rendered blog that ships without JavaScript. You can turn it off and run Servitor headless.
-- **Integrations**: a read-only REST API under `/api/v1` for other applications, such as a static site generator or a mobile app, and webhooks that notify them when published content changes.
+- **Integrations**: a REST API under `/api/v1` for other applications, such as a static site generator or a mobile app, which reads published content and can write drafts when you allow it, and webhooks that notify them when published content changes.
 
 Everything runs in one Node.js process with an embedded SQLite database. Uploaded images and the database live in one data directory, `/data` in the container, which makes backups and moves simple.
 

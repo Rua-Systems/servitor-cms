@@ -16,6 +16,7 @@ All notable changes to Servitor CMS are listed here. Versions follow [Semantic V
 - **Series** group posts that are read in order. Admins and the founder create series under **Structure → Series**; the owner of a post chooses the series and a part number in the post settings. The public page of a post lists the parts a reader can see and links to the previous and the next part. The API has `GET /api/v1/series`, the field `series` on every post and the filter `series` on the list of posts.
 - **Calendar** in the sidebar shows one month at a time: what is scheduled, what waits for review with a date and what was published, for posts, cards and pages. Days and times follow the time zone of the browser. Drafts and content without a date are listed below the month.
 - **Views**: Servitor counts how often a post or page is read on the public site, without cookies and without storing anything about the reader. The post lists show the number, the dashboard lists the most read posts of the last 30 days, and `sort=views` on `GET /api/v1/posts` returns the most read first.
+- **Writing drafts through the API**: an API key can be given a user to write as, under **Integrations → API keys**. Such a key creates posts and saves working drafts as that user through `/api/v1/drafts`, from HTML, Markdown or the document as JSON. It has the rights of an author, reaches only the posts of that user and publishes nothing; a person publishes in the panel. Existing keys stay read-only.
 - **Related posts**: the public page of a post lists up to three posts of the same language that share tags or the category, and `GET /api/v1/posts/{id}/related?lang=` serves them to other sites.
 
 ### Changed
@@ -30,6 +31,7 @@ All notable changes to Servitor CMS are listed here. Versions follow [Semantic V
 - Links and bookmarks to **Media** keep working; the page is still at `/panel/media`.
 - A second migration adds the table that remembers earlier slugs. Slugs that were changed before this version are not known and still answer with `404`.
 - A third migration adds two columns to the posts table for pages and rebuilds the table of webhook deliveries so that it accepts page events. Deliveries and their attempts are kept. Webhooks that exist already are not subscribed to the page events; tick them in the webhook when a site shows pages.
+- A sixth migration adds a column to the API keys that names the user a key writes as. It is empty for existing keys, which keep reading only.
 - A fifth migration adds the table of views per translation and day. Counting starts with this version. Behind a reverse proxy it needs `ADDRESS_HEADER`, as the rate limits do.
 - A fourth migration adds the tables for series and two columns to the posts table. Every post in the API gains the field `series`, which is `null` until a post joins a series.
 - API responses gain the field `previous_slugs` in every translation of a post or card. Clients that reject unknown fields need an update.

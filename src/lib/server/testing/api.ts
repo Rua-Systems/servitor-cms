@@ -47,7 +47,7 @@ export function apiWriteRequest(
 ) {
 	const url = new URL(`http://localhost:4173/api/v1${path}`);
 	const requestHeaders = new Headers({ 'content-type': 'application/json', ...headers });
-	let text = '';
+	let text = JSON.stringify(body);
 
 	if (key !== null) {
 		requestHeaders.set('authorization', `Bearer ${key}`);
@@ -55,8 +55,6 @@ export function apiWriteRequest(
 
 	if (typeof body === 'string') {
 		text = body;
-	} else {
-		text = JSON.stringify(body);
 	}
 
 	return {

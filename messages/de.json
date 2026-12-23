@@ -672,7 +672,7 @@
 	"nav_api_keys": "API-Schlüssel",
 	"nav_cors": "CORS",
 	"api_keys_title": "API-Schlüssel",
-	"api_keys_description": "Schlüssel geben anderen Anwendungen über die REST-API lesenden Zugriff auf veröffentlichte Inhalte.",
+	"api_keys_description": "Schlüssel geben anderen Anwendungen über die REST-API nur lesenden Zugriff auf veröffentlichte Inhalte. Ein Schlüssel kann außerdem Entwürfe im Namen eines Benutzers schreiben dürfen.",
 	"api_keys_create_title": "Schlüssel erstellen",
 	"api_keys_name": "Name",
 	"api_keys_name_hint": "Beschreiben Sie, wo der Schlüssel verwendet wird, zum Beispiel den Namen einer Website.",
@@ -1105,5 +1105,11 @@
 	"calendar_undated_more": "{count} weitere stehen in den Listen der Beiträge, Karten und Seiten.",
 	"posts_views": "Aufrufe: {count}",
 	"dashboard_most_viewed_title": "Meistgelesen",
-	"dashboard_most_viewed_description": "Aufrufe auf der öffentlichen Website in den letzten {days} Tagen. Ohne Cookies gezählt; Besuche angemeldeter Benutzer und von Bots werden nicht mitgezählt."
+	"dashboard_most_viewed_description": "Aufrufe auf der öffentlichen Website in den letzten {days} Tagen. Ohne Cookies gezählt; Besuche angemeldeter Benutzer und von Bots werden nicht mitgezählt.",
+	"api_keys_write_user": "Schreibt Entwürfe als",
+	"api_keys_write_none": "Niemand: Der Schlüssel liest nur",
+	"api_keys_write_hint": "Mit einem Benutzer kann der Schlüssel als dieser Benutzer Beiträge anlegen und Entwürfe speichern, mit den Rechten eines Autors. Er kann nichts veröffentlichen, nichts löschen und nicht auf Inhalte anderer zugreifen. Geben Sie einen solchen Schlüssel nur Werkzeugen, denen Sie vertrauen.",
+	"api_keys_writes_as": "Schreibt Entwürfe als {name}",
+	"api_keys_read_only": "Nur lesend",
+	"api_keys_error_user": "Der ausgewählte Benutzer existiert nicht mehr oder ist deaktiviert."
 }

@@ -1,5 +1,5 @@
 import { count, eq } from 'drizzle-orm';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { API_WRITE_BODY_MAX_LENGTH, API_WRITE_RATE_LIMIT_PER_MINUTE } from '../../constants/api';
 import type { AuthUser } from '../auth/auth';
 import { createCategory } from '../categories/categories';
@@ -180,6 +180,10 @@ beforeEach(async () => {
 		wren: insertTestApiKey(db, founder.id, { writeUserId: wren.id }).key,
 		founder: insertTestApiKey(db, founder.id, { writeUserId: founder.id }).key
 	};
+});
+
+afterEach(() => {
+	harness.dispose();
 });
 
 describe('who may write', () => {

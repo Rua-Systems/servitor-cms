@@ -672,7 +672,7 @@
 	"nav_api_keys": "Clés d'API",
 	"nav_cors": "CORS",
 	"api_keys_title": "Clés d'API",
-	"api_keys_description": "Les clés donnent à d'autres applications un accès en lecture seule au contenu publié via l'API REST.",
+	"api_keys_description": "Les clés donnent à d'autres applications un accès en lecture seule au contenu publié via l'API REST. Une clé peut aussi être autorisée à écrire des brouillons au nom d'un utilisateur.",
 	"api_keys_create_title": "Créer une clé",
 	"api_keys_name": "Nom",
 	"api_keys_name_hint": "Indiquez où la clé est utilisée, par exemple le nom d'un site web.",
@@ -1105,5 +1105,11 @@
 	"calendar_undated_more": "{count} de plus se trouvent dans les listes d’articles, de cartes et de pages.",
 	"posts_views": "Vues : {count}",
 	"dashboard_most_viewed_title": "Les plus lus",
-	"dashboard_most_viewed_description": "Vues sur le site public au cours des {days} derniers jours. Comptées sans cookies ; les visites des utilisateurs connectés et des robots sont exclues."
+	"dashboard_most_viewed_description": "Vues sur le site public au cours des {days} derniers jours. Comptées sans cookies ; les visites des utilisateurs connectés et des robots sont exclues.",
+	"api_keys_write_user": "Écrit des brouillons au nom de",
+	"api_keys_write_none": "Personne : la clé ne fait que lire",
+	"api_keys_write_hint": "Avec un utilisateur, la clé peut créer des articles et enregistrer des brouillons au nom de cet utilisateur, avec les droits d'un auteur. Elle ne peut ni publier, ni supprimer, ni accéder au contenu des autres. Ne donnez une telle clé qu'à des outils de confiance.",
+	"api_keys_writes_as": "Écrit des brouillons au nom de {name}",
+	"api_keys_read_only": "Lecture seule",
+	"api_keys_error_user": "L'utilisateur sélectionné n'existe plus ou est désactivé."
 }
