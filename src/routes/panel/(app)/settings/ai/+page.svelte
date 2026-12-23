@@ -89,6 +89,7 @@
 				<PasswordInput
 					id="ai-key"
 					name="apiKey"
+					toggleLabel={m.ai_show_key()}
 					autocomplete="off"
 					spellcheck={false}
 					maxlength={data.limits.apiKey}

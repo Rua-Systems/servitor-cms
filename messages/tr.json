@@ -1144,5 +1144,6 @@
 	"posts_ai_error_rejected": "Anthropic isteği reddetti. Bir kurucunun yapay zekâ ayarlarını kontrol etmesi gerekiyor.",
 	"posts_ai_error_detail": "Anthropic'in yanıtı: {detail}",
 	"posts_ai_error_refused": "Model bu metni çevirmeyi reddetti.",
-	"posts_ai_error_unusable": "Modelin yanıtı taslak olarak kaydedilemedi. Yeniden deneyin."
+	"posts_ai_error_unusable": "Modelin yanıtı taslak olarak kaydedilemedi. Yeniden deneyin.",
+	"ai_show_key": "Anahtarı göster"
 }

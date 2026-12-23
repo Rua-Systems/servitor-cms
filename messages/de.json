@@ -1144,5 +1144,6 @@
 	"posts_ai_error_rejected": "Anthropic hat die Anfrage abgelehnt. Ein Gründer muss die KI-Einstellungen prüfen.",
 	"posts_ai_error_detail": "Antwort von Anthropic: {detail}",
 	"posts_ai_error_refused": "Das Modell hat die Übersetzung dieses Textes abgelehnt.",
-	"posts_ai_error_unusable": "Die Antwort des Modells konnte nicht als Entwurf gespeichert werden. Versuchen Sie es erneut."
+	"posts_ai_error_unusable": "Die Antwort des Modells konnte nicht als Entwurf gespeichert werden. Versuchen Sie es erneut.",
+	"ai_show_key": "Schlüssel anzeigen"
 }

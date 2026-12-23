@@ -1144,5 +1144,6 @@
 	"posts_ai_error_rejected": "Anthropic rejected the request. A founder has to check the AI settings.",
 	"posts_ai_error_detail": "Anthropic answered: {detail}",
 	"posts_ai_error_refused": "The model declined to translate this text.",
-	"posts_ai_error_unusable": "The answer of the model could not be saved as a draft. Try again."
+	"posts_ai_error_unusable": "The answer of the model could not be saved as a draft. Try again.",
+	"ai_show_key": "Show the key"
 }

@@ -1144,5 +1144,6 @@
 	"posts_ai_error_rejected": "Anthropic がリクエストを拒否しました。創設者が AI 設定を確認する必要があります。",
 	"posts_ai_error_detail": "Anthropic の応答: {detail}",
 	"posts_ai_error_refused": "モデルがこのテキストの翻訳を拒否しました。",
-	"posts_ai_error_unusable": "モデルの応答を下書きとして保存できませんでした。もう一度お試しください。"
+	"posts_ai_error_unusable": "モデルの応答を下書きとして保存できませんでした。もう一度お試しください。",
+	"ai_show_key": "キーを表示"
 }

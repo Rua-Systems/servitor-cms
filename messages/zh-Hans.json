@@ -1144,5 +1144,6 @@
 	"posts_ai_error_rejected": "Anthropic 拒绝了该请求。需要创始人检查 AI 设置。",
 	"posts_ai_error_detail": "Anthropic 的答复：{detail}",
 	"posts_ai_error_refused": "模型拒绝翻译此文本。",
-	"posts_ai_error_unusable": "模型的答复无法保存为草稿。请重试。"
+	"posts_ai_error_unusable": "模型的答复无法保存为草稿。请重试。",
+	"ai_show_key": "显示密钥"
 }
