@@ -42,6 +42,8 @@ export function mediaUsageFilterLabel(usage: MediaUsageFilter): string {
 			return m.media_usage_posts();
 		case 'cards':
 			return m.media_usage_cards();
+		case 'pages':
+			return m.media_usage_pages();
 		case 'unused':
 			return m.media_usage_unused();
 		default:

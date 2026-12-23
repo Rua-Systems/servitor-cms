@@ -200,6 +200,7 @@ export function listPosts(
 			ownerName: user.name,
 			coverMediaId: posts.coverMediaId,
 			cardTypeName: cardTypes.name,
+			menuOrder: posts.menuOrder,
 			hiddenByModerator: posts.hiddenByModerator,
 			updatedAt: posts.updatedAt
 		})

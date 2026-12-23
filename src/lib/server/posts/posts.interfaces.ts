@@ -54,6 +54,7 @@ export interface PostListItem {
 	own: boolean;
 	coverMediaId: string | null;
 	cardTypeName: string | null;
+	menuOrder: number | null;
 	hiddenByModerator: boolean;
 	translations: TranslationSummary[];
 	updatedAt: Date;

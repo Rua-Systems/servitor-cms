@@ -34,6 +34,7 @@
 		POST_TITLE_MAX_LENGTH,
 		TAG_INPUT_MAX_LENGTH
 	} from '#lib/constants/content.ts';
+	import { PAGE_MENU_ORDER_MAX } from '#lib/constants/pages.ts';
 	import { hasDocumentContent } from '#lib/content/document-content.ts';
 	import { languageLabel, postErrorMessage, postTitle } from '#lib/i18n/post-messages.ts';
 	import { m } from '#lib/paraglide/messages.js';
@@ -159,7 +160,14 @@
 		workflowMessage(workflowNoticeOf(page.url.searchParams.get('workflow')))
 	);
 	const issues = $derived(
-		publishIssues({ title, hasContent, excerpt, metaDescription, card: cardReadiness })
+		publishIssues({
+			title,
+			hasContent,
+			excerpt,
+			metaDescription,
+			card: cardReadiness,
+			page: data.post.isPage
+		})
 	);
 	const canSchedule = $derived(workflow.publishedAt === null);
 	const canUnpublish = $derived(
@@ -621,6 +629,13 @@
 			>
 				{m.cards_back()}
 			</a>
+		{:else if data.post.isPage}
+			<a
+				href={resolve('panel/pages')}
+				class="text-sm text-muted-foreground underline-offset-4 hover:underline"
+			>
+				{m.pages_back()}
+			</a>
 		{:else}
 			<a
 				href={resolve('panel/posts')}
@@ -970,20 +985,22 @@
 									onblur={flush}
 								/>
 							</div>
-							<div class="grid gap-2">
-								<Label for="post-tags">{m.posts_field_tags()}</Label>
-								<Input
-									id="post-tags"
-									bind:value={tags}
-									maxlength={TAG_INPUT_MAX_LENGTH}
-									placeholder={m.posts_field_tags_placeholder()}
-									oninput={changed}
-									onblur={flush}
-								/>
-								<p class="text-xs text-muted-foreground">
-									{m.posts_field_tags_hint()}
-								</p>
-							</div>
+							{#if !data.post.isPage}
+								<div class="grid gap-2">
+									<Label for="post-tags">{m.posts_field_tags()}</Label>
+									<Input
+										id="post-tags"
+										bind:value={tags}
+										maxlength={TAG_INPUT_MAX_LENGTH}
+										placeholder={m.posts_field_tags_placeholder()}
+										oninput={changed}
+										onblur={flush}
+									/>
+									<p class="text-xs text-muted-foreground">
+										{m.posts_field_tags_hint()}
+									</p>
+								</div>
+							{/if}
 						</Tabs.Content>
 						<Tabs.Content value="seo" class="grid gap-4 pt-2">
 							<div class="grid gap-2">
@@ -1026,15 +1043,39 @@
 								class="grid gap-4"
 								use:enhance={keepSettingsState}
 							>
-								<div class="grid gap-2">
-									<Label for="post-category">{m.posts_field_category()}</Label>
-									<NativeSelect
-										id="post-category"
-										name="categoryId"
-										options={categoryOptions}
-										value={data.post.categoryId ?? ''}
-									/>
-								</div>
+								{#if data.post.isPage}
+									<div class="grid gap-2">
+										<Label for="page-menu-order">
+											{m.pages_field_menu_order()}
+										</Label>
+										<Input
+											id="page-menu-order"
+											name="menuOrder"
+											type="number"
+											min={0}
+											max={PAGE_MENU_ORDER_MAX}
+											step={1}
+											inputmode="numeric"
+											value={data.post.menuOrder ?? ''}
+											disabled={data.post.settingsLocked}
+										/>
+										<p class="text-xs text-muted-foreground">
+											{m.pages_field_menu_order_hint()}
+										</p>
+									</div>
+								{:else}
+									<div class="grid gap-2">
+										<Label for="post-category">
+											{m.posts_field_category()}
+										</Label>
+										<NativeSelect
+											id="post-category"
+											name="categoryId"
+											options={categoryOptions}
+											value={data.post.categoryId ?? ''}
+										/>
+									</div>
+								{/if}
 								<MediaField
 									id="post-cover"
 									label={m.posts_field_cover()}

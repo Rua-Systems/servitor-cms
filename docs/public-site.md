@@ -8,7 +8,7 @@ Servitor CMS includes reading pages for your published posts under `/blog`. They
 | ---------------------------------- | --------------------------------------------------------------------- |
 | `/`                                | Redirects to the default content language.                            |
 | `/blog/<language>`                 | The published posts of a language, newest first, ten per page.        |
-| `/blog/<language>/<slug>`          | One post.                                                             |
+| `/blog/<language>/<slug>`          | One post or one [page](pages.md).                                     |
 | `/blog/<language>/category/<slug>` | The posts of a category.                                              |
 | `/blog/<language>/tag/<slug>`      | The posts with a tag.                                                 |
 | `/blog/<language>/rss.xml`         | The RSS feed of a language with the 20 newest posts.                  |
@@ -16,7 +16,7 @@ Servitor CMS includes reading pages for your published posts under `/blog`. They
 | `/sitemap.xml`                     | The sitemap index with one sitemap per enabled language.              |
 | `/robots.txt`                      | Keeps crawlers out of the panel and points them to the sitemap index. |
 
-Longer lists are paginated with **Newer posts** and **Older posts**. The footer of every page links to the other enabled languages.
+Longer lists are paginated with **Newer posts** and **Older posts**. The header links to the [pages in the menu](pages.md#the-menu), and the footer of every page links to the other enabled languages.
 
 ## Posts
 

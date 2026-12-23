@@ -4,6 +4,8 @@ import { resolve } from '$app/paths';
 import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
 import { requireActor } from '#lib/server/auth/actor.ts';
 import { formCardValues, readRawCardValues } from '#lib/server/cards/card-values.ts';
+import { readPageSettings } from '#lib/server/pages/page-form.ts';
+import { updatePageSettings } from '#lib/server/pages/pages.ts';
 import { findCardDetails, updateCardSettings } from '#lib/server/cards/cards.ts';
 import { MAX_CARD_GALLERY_IMAGES } from '#lib/constants/cards.ts';
 import { listCategories } from '#lib/server/categories/categories.ts';
@@ -30,7 +32,7 @@ import {
 	summarizeTranslations,
 	updatePostSettings
 } from '#lib/server/posts/posts.ts';
-import type { DraftSaveMode } from '#lib/server/posts/posts.interfaces.ts';
+import type { DraftSaveMode, PostSettingsResult } from '#lib/server/posts/posts.interfaces.ts';
 import {
 	loadTranslationEditor,
 	saveTranslationDraft
@@ -140,6 +142,8 @@ export const load: PageServerLoad = (event) => {
 		post: {
 			id: post.id,
 			categoryId: post.categoryId,
+			isPage: post.isPage,
+			menuOrder: post.menuOrder,
 			cover: mediaPreview(post.coverMediaId),
 			hiddenByModerator: post.hiddenByModerator,
 			hiddenReason: post.hiddenReason,
@@ -218,14 +222,23 @@ export const actions: Actions = {
 		return { unpublished: true };
 	},
 	settings: async (event) => {
-		const { user, postId } = editablePost(event);
-		const input = readPostSettings(await readFormFields(event.request));
+		const { user, post, postId } = editablePost(event);
+		const fields = await readFormFields(event.request);
+		let result: PostSettingsResult | 'invalid_input' = 'invalid_input';
 
-		if (input === null) {
-			return fail(400, { error: 'invalid_input' as const });
+		if (post.isPage) {
+			const input = readPageSettings(fields);
+
+			if (input !== null) {
+				result = updatePageSettings(getRuntime(), user, postId, input);
+			}
+		} else {
+			const input = readPostSettings(fields);
+
+			if (input !== null) {
+				result = updatePostSettings(getRuntime(), user, postId, input);
+			}
 		}
-
-		const result = updatePostSettings(getRuntime(), user, postId, input);
 
 		if (result === 'not_found') {
 			error(404, 'Not found');
@@ -297,6 +310,10 @@ export const actions: Actions = {
 
 		if (post.cardTypeId !== null) {
 			redirect(303, resolve('panel/cards'));
+		}
+
+		if (post.isPage) {
+			redirect(303, resolve('panel/pages'));
 		}
 
 		redirect(303, resolve('panel/posts'));

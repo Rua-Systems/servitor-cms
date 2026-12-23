@@ -51,6 +51,10 @@ export const load: PageServerLoad = (event) => {
 		folders = listMediaFolders(db, user, showAll, 'card');
 	}
 
+	if (filters.postId === null && filters.usage === 'pages') {
+		folders = listMediaFolders(db, user, showAll, 'page');
+	}
+
 	return {
 		library: listMedia(
 			db,

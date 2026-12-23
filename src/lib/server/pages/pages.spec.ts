@@ -360,14 +360,22 @@ describe('pages in the API', () => {
 		expect(first).not.toHaveProperty('author');
 		expect(first).not.toHaveProperty('category');
 
-		const asPost = (id: string) => (runtime: typeof harness.runtime, event: never) =>
-			postEndpoint(runtime, event, id);
-		const asPage = (id: string) => (runtime: typeof harness.runtime, event: never) =>
-			pageEndpoint(runtime, event, id);
-		const postBySlug = (slug: string) => (runtime: typeof harness.runtime, event: never) =>
-			postBySlugEndpoint(runtime, event, 'en', slug);
-		const pageBySlug = (slug: string) => (runtime: typeof harness.runtime, event: never) =>
-			pageBySlugEndpoint(runtime, event, 'en', slug);
+		const asPost =
+			(id: string) =>
+			(runtime: typeof harness.runtime, event: ReturnType<typeof apiRequest>) =>
+				postEndpoint(runtime, event, id);
+		const asPage =
+			(id: string) =>
+			(runtime: typeof harness.runtime, event: ReturnType<typeof apiRequest>) =>
+				pageEndpoint(runtime, event, id);
+		const postBySlug =
+			(slug: string) =>
+			(runtime: typeof harness.runtime, event: ReturnType<typeof apiRequest>) =>
+				postBySlugEndpoint(runtime, event, 'en', slug);
+		const pageBySlug =
+			(slug: string) =>
+			(runtime: typeof harness.runtime, event: ReturnType<typeof apiRequest>) =>
+				pageBySlugEndpoint(runtime, event, 'en', slug);
 
 		expect((await call(asPost(pageId), `/posts/${pageId}`)).status).toBe(404);
 		expect((await call(asPage(pageId), `/pages/${pageId}`)).status).toBe(200);

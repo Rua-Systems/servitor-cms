@@ -10,6 +10,7 @@ import KeyRound from '@lucide/svelte/icons/key-round';
 import LayoutGrid from '@lucide/svelte/icons/layout-grid';
 import Languages from '@lucide/svelte/icons/languages';
 import LayoutDashboard from '@lucide/svelte/icons/layout-dashboard';
+import PanelsTopLeft from '@lucide/svelte/icons/panels-top-left';
 import ScrollText from '@lucide/svelte/icons/scroll-text';
 import Settings from '@lucide/svelte/icons/settings';
 import UserRoundCog from '@lucide/svelte/icons/user-round-cog';
@@ -64,6 +65,17 @@ export function panelNavigation(access: PanelNavigationAccess): NavigationGroup[
 		}
 	];
 	const structure: NavigationItem[] = [];
+
+	if (access.pages) {
+		content.splice(2, 0, {
+			href: resolve('panel/pages'),
+			label: m.nav_pages(),
+			icon: PanelsTopLeft,
+			activePrefix: resolve('panel/pages'),
+			exact: false
+		});
+	}
+
 	const administration: NavigationItem[] = [];
 	const integrations: NavigationItem[] = [];
 

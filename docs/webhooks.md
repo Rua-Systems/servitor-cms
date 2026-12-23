@@ -27,6 +27,8 @@ An installation can have up to 50 webhooks. The list shows for each webhook whet
 
 Cards send the same events with the `card.` prefix: `card.published`, `card.updated`, `card.unpublished`, `card.hidden`, `card.unhidden` and `card.deleted`. A webhook receives only the events it subscribes to, so a site that renders posts is not notified about cards.
 
+[Pages](pages.md) send them with the `page.` prefix: `page.published`, `page.updated`, `page.unpublished`, `page.hidden`, `page.unhidden` and `page.deleted`. The body of a page event has `page_id` instead of `post_id`.
+
 Changes to drafts and submissions do not send events, because readers cannot see them.
 
 ## The request

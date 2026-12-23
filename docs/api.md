@@ -39,6 +39,9 @@ curl -H "Authorization: Bearer svt_your_key" "https://cms.example.com/api/v1/lan
 | `GET /api/v1/cards`                       | Cards with their published translations, paginated. |
 | `GET /api/v1/cards/{id}`                  | One card with all its published translations.       |
 | `GET /api/v1/cards/by-slug/{lang}/{slug}` | The same, looked up by the slug of one translation. |
+| `GET /api/v1/pages`                       | Pages with their published translations, paginated. |
+| `GET /api/v1/pages/{id}`                  | One page with all its published translations.       |
+| `GET /api/v1/pages/by-slug/{lang}/{slug}` | The same, looked up by the slug of one translation. |
 | `GET /api/v1/card-types`                  | Card types with their fields.                       |
 | `GET /api/v1/languages`                   | Enabled content languages.                          |
 | `GET /api/v1/categories`                  | Categories with their names and slugs per language. |

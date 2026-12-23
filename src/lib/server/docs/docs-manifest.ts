@@ -19,6 +19,7 @@ export const DOCS_SECTIONS: readonly { id: DocsSectionId; files: readonly string
 			'posts.md',
 			'publishing.md',
 			'cards.md',
+			'pages.md',
 			'media.md',
 			'languages-and-categories.md',
 			'settings.md',

@@ -3,6 +3,7 @@ import type { PanelNavigationAccess } from '#lib/modules/interfaces/navigation.i
 import { hasActiveLink, isActiveLink, panelFooterLinks, panelNavigation } from './panel-navigation';
 
 const AUTHOR: PanelNavigationAccess = {
+	pages: false,
 	reviews: false,
 	users: false,
 	audit: false,
@@ -18,6 +19,7 @@ const AUTHOR: PanelNavigationAccess = {
 
 const ADMIN: PanelNavigationAccess = {
 	...AUTHOR,
+	pages: true,
 	reviews: true,
 	users: true,
 	audit: true,
@@ -30,6 +32,7 @@ const ADMIN: PanelNavigationAccess = {
 };
 
 const FOUNDER: PanelNavigationAccess = {
+	pages: true,
 	reviews: true,
 	users: true,
 	audit: true,
@@ -74,6 +77,7 @@ describe('panelNavigation', () => {
 			'/panel/cors',
 			'/panel/languages',
 			'/panel/media',
+			'/panel/pages',
 			'/panel/posts',
 			'/panel/reviews',
 			'/panel/users',
@@ -95,6 +99,7 @@ describe('panelNavigation', () => {
 			'/panel/cors',
 			'/panel/languages',
 			'/panel/media',
+			'/panel/pages',
 			'/panel/posts',
 			'/panel/reviews',
 			'/panel/settings',
@@ -120,7 +125,11 @@ describe('the groups', () => {
 
 		expect(groups).toEqual([
 			['dashboard', false, ['/panel']],
-			['content', false, ['/panel/posts', '/panel/cards', '/panel/media', '/panel/reviews']],
+			[
+				'content',
+				false,
+				['/panel/posts', '/panel/cards', '/panel/pages', '/panel/media', '/panel/reviews']
+			],
 			['structure', true, ['/panel/languages', '/panel/categories', '/panel/card-types']],
 			['integrations', true, ['/panel/api-keys', '/panel/webhooks', '/panel/cors']],
 			[

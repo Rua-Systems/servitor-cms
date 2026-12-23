@@ -26,8 +26,20 @@ export function webhookEventDescription(event: WebhookEvent): string {
 			return m.webhooks_event_card_hidden();
 		case 'card.unhidden':
 			return m.webhooks_event_card_unhidden();
-		default:
+		case 'card.deleted':
 			return m.webhooks_event_card_deleted();
+		case 'page.published':
+			return m.webhooks_event_page_published();
+		case 'page.updated':
+			return m.webhooks_event_page_updated();
+		case 'page.unpublished':
+			return m.webhooks_event_page_unpublished();
+		case 'page.hidden':
+			return m.webhooks_event_page_hidden();
+		case 'page.unhidden':
+			return m.webhooks_event_page_unhidden();
+		default:
+			return m.webhooks_event_page_deleted();
 	}
 }
 

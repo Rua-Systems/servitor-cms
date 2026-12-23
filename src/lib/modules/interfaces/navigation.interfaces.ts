@@ -20,6 +20,7 @@ export interface NavigationGroup {
 }
 
 export interface PanelNavigationAccess {
+	pages: boolean;
 	reviews: boolean;
 	users: boolean;
 	audit: boolean;

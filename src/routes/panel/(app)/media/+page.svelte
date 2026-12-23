@@ -43,6 +43,10 @@
 			return m.media_folders_cards();
 		}
 
+		if (data.filters.usage === 'pages') {
+			return m.media_folders_pages();
+		}
+
 		return m.media_folders_posts();
 	});
 
@@ -73,6 +77,10 @@
 	function folderDetail(folder: { kind: string; cardTypeName: string | null }): string {
 		if (folder.kind === 'card') {
 			return folder.cardTypeName ?? '';
+		}
+
+		if (folder.kind === 'page') {
+			return m.dashboard_kind_page();
 		}
 
 		return m.dashboard_kind_post();
@@ -212,6 +220,8 @@
 				>
 					{#if data.folder.kind === 'card'}
 						{m.media_folder_open_card()}
+					{:else if data.folder.kind === 'page'}
+						{m.media_folder_open_page()}
 					{:else}
 						{m.media_folder_open_post()}
 					{/if}
