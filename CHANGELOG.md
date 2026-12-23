@@ -16,6 +16,10 @@ All notable changes to Servitor CMS are listed here. Versions follow [Semantic V
 - Tables in new revisions leave out `colspan="1"` and `rowspan="1"`, which changes nothing about how they look.
 - The end-to-end tests can run on another port with `SERVITOR_E2E_PORT`.
 
+### Fixed
+
+- Reloading a public page or a page of the documentation no longer shows it without styles. The answer that told the browser its copy was still current carried the strict policy meant for files instead of the policy of the page, and browsers applied it to their copy.
+
 ## 0.4.0 - 2026-10-16
 
 ### Added

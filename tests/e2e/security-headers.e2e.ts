@@ -28,6 +28,19 @@ test('pages get the security headers and a nonce-based CSP', async ({ request })
 	expect(headers['permissions-policy']).toContain('camera=()');
 });
 
+test('a page that is revalidated keeps its content security policy', async ({ request }) => {
+	const page = await request.get('/docs');
+	const entityTag = page.headers().etag;
+	const revalidated = await request.get('/docs', { headers: { 'if-none-match': entityTag } });
+
+	expect(page.status()).toBe(200);
+	expect(revalidated.status()).toBe(304);
+	expect(revalidated.headers()['content-security-policy']).toBe(
+		page.headers()['content-security-policy']
+	);
+	expect(revalidated.headers()['content-security-policy']).toContain("default-src 'self'");
+});
+
 test('endpoints get the security headers', async ({ request }) => {
 	const response = await request.get('/healthz');
 	const headers = response.headers();

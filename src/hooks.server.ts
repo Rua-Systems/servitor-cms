@@ -26,6 +26,7 @@ import { createAuthRequest } from '#lib/server/auth/auth-request.ts';
 import { loadActiveSession } from '#lib/server/auth/sessions.ts';
 import { requiresTwoFactorEnrollment } from '#lib/server/auth/two-factor-policy.ts';
 import { reportServerError } from '#lib/server/errors/server-error.ts';
+import { notModifiedResponse } from '#lib/server/http/not-modified.ts';
 import { applyPanelCachePolicy, applySecurityHeaders } from '#lib/server/http/security-headers.ts';
 import {
 	registerRequestLocaleStrategy,
@@ -89,7 +90,8 @@ const handleRequestContext: Handle = ({ event, resolve }) => {
 };
 
 const handleSecurityHeaders: Handle = async ({ event, resolve }) => {
-	const response = await resolve(event);
+	const resolved = await resolve(event);
+	const response = notModifiedResponse(event.request, resolved) ?? resolved;
 
 	applySecurityHeaders(response.headers, !dev, event.url.pathname);
 	applyPanelCachePolicy(response.headers, event.url.pathname);
