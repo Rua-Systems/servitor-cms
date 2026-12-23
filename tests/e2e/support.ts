@@ -45,7 +45,8 @@ export function uniqueEmail(prefix: string): string {
 export async function newClient(
 	browser: Browser,
 	founder = false,
-	javaScriptEnabled = true
+	javaScriptEnabled = true,
+	timezoneId: string | undefined = undefined
 ): Promise<Page> {
 	clientCount += 1;
 
@@ -55,7 +56,8 @@ export async function newClient(
 	const context = await browser.newContext({
 		extraHTTPHeaders: { 'x-forwarded-for': address },
 		storageState: founderState(founder),
-		javaScriptEnabled
+		javaScriptEnabled,
+		timezoneId
 	});
 
 	return context.newPage();

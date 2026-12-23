@@ -20,6 +20,8 @@ To change a live translation, edit the draft and choose **Publish** again. Reade
 
 ### Scheduling the first publication
 
+The [calendar](calendar.md) shows everything that is scheduled, day by day.
+
 Before a translation is published for the first time, **Publish at (optional)** accepts a date and time in your browser's time zone. **Schedule** stores it, and the translation is published automatically within a minute after that moment. Leave the field empty to publish right away. Scheduling is only available for the first publication; later changes go live when you publish them.
 
 To cancel a scheduled publication, choose **Unpublish**. The translation stays offline and can be scheduled or published again.

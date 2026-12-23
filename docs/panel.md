@@ -25,12 +25,12 @@ The panel opens on the **Dashboard**. It greets you with **New post**, **New car
 
 The sidebar groups everything you may use. What you see depends on your role:
 
-| Group          | Pages                                                                                |
-| -------------- | ------------------------------------------------------------------------------------ |
-| Content        | **Posts**, **Cards** and **Files** for everyone; **Pages** and **Reviews** for staff |
-| Structure      | **Languages**, **Categories**, **Series** and **Card types** for staff               |
-| Integrations   | **API keys**, **Webhooks** and **CORS** for staff                                    |
-| Administration | **Users** and **Audit log** for staff; **Settings** and **Backups** for the founder  |
+| Group          | Pages                                                                                              |
+| -------------- | -------------------------------------------------------------------------------------------------- |
+| Content        | **Posts**, **Cards**, **Files** and **Calendar** for everyone; **Pages** and **Reviews** for staff |
+| Structure      | **Languages**, **Categories**, **Series** and **Card types** for staff                             |
+| Integrations   | **API keys**, **Webhooks** and **CORS** for staff                                                  |
+| Administration | **Users** and **Audit log** for staff; **Settings** and **Backups** for the founder                |
 
 **Structure**, **Integrations** and **Administration** are closed until you select their name or open one of their pages. **My account** and **Documentation** are at the bottom of the sidebar.
 
