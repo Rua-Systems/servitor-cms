@@ -53,6 +53,7 @@ export interface PermissionResources {
 	'settings.manage': null;
 	'backup.manage': null;
 	'media.upload': null;
+	'media.list_all': null;
 	'media.use': OwnedSubject;
 	'media.edit': OwnedSubject;
 	'media.delete': OwnedSubject;

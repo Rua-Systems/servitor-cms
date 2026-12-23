@@ -16,7 +16,7 @@ export const GET: RequestHandler = ({ locals, url }) => {
 	const { db } = getRuntime();
 	const defaultLanguage = defaultLanguageCode(db);
 	const languageCode = readLanguageCode(url.searchParams.get('language') ?? undefined) ?? '';
-	const library = listOwnMedia(db, user.id, readPageNumber(url.searchParams.get('page')));
+	const library = listOwnMedia(db, user, readPageNumber(url.searchParams.get('page')));
 	const body: MediaPickerPage = {
 		items: library.items.map((item) => ({
 			id: item.id,

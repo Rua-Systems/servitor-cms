@@ -2,6 +2,7 @@
 	import Eye from '@lucide/svelte/icons/eye';
 	import EyeOff from '@lucide/svelte/icons/eye-off';
 	import History from '@lucide/svelte/icons/history';
+	import Images from '@lucide/svelte/icons/images';
 	import Save from '@lucide/svelte/icons/save';
 	import Send from '@lucide/svelte/icons/send';
 	import { onMount, tick, untrack } from 'svelte';
@@ -628,30 +629,32 @@
 				{m.posts_back()}
 			</a>
 		{/if}
-		<div class="flex flex-wrap items-center justify-between gap-3">
-			<h1 class="text-2xl font-semibold">{postTitle(title)}</h1>
-			<div class="flex flex-wrap items-center gap-3">
-				<span class="text-sm text-muted-foreground" role="status" aria-live="polite">
-					{@render saveStatus()}
-				</span>
-				<Button
-					variant="outline"
-					href={resolve(`panel/posts/${postId}/${languageCode}/revisions`)}
-				>
-					<History />
-					{m.revisions_title()}
-				</Button>
+		<h1 class="text-2xl font-semibold">{postTitle(title)}</h1>
+		<div class="flex flex-wrap items-center gap-3" data-testid="editor-actions">
+			<Button
+				variant="outline"
+				href={resolve(`panel/posts/${postId}/${languageCode}/revisions`)}
+			>
+				<History />
+				{m.revisions_title()}
+			</Button>
 
-				<Button variant="outline" href={resolve(`panel/preview/${postId}/${languageCode}`)}>
-					<Eye />
-					{m.posts_preview()}
-				</Button>
+			<Button variant="outline" href="{resolve('panel/media')}?post={postId}">
+				<Images />
+				{m.nav_media()}
+			</Button>
+			<Button variant="outline" href={resolve(`panel/preview/${postId}/${languageCode}`)}>
+				<Eye />
+				{m.posts_preview()}
+			</Button>
 
-				<Button onclick={() => persist('save')} disabled={conflict}>
-					<Save />
-					{m.posts_save()}
-				</Button>
-			</div>
+			<Button onclick={() => persist('save')} disabled={conflict}>
+				<Save />
+				{m.posts_save()}
+			</Button>
+			<span class="text-sm text-muted-foreground" role="status" aria-live="polite">
+				{@render saveStatus()}
+			</span>
 		</div>
 		<nav aria-label={m.posts_translations()} class="flex flex-wrap items-center gap-2">
 			{#each translations as translation (translation.id)}

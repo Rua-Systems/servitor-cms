@@ -37,7 +37,7 @@ Type to write paragraphs. Type `/` at the start of a line, or use the **Insert**
 | Quote                            |                                                                                                       |
 | Code block                       | Choose the **Code language** or leave **Auto-detect**; readers get syntax highlighting.               |
 | Table                            | Add or delete rows and columns, merge and split cells, and toggle the header row from the table menu. |
-| Image                            | Picks an image from your media library and asks for its alt text.                                     |
+| Image                            | Picks one of your images and asks for its alt text.                                                   |
 | Video                            | Embeds a YouTube or Vimeo link in a sandboxed frame. Other sites cannot be embedded.                  |
 | Math block and inline math       | LaTeX expressions such as `E = mc^2`, rendered with KaTeX.                                            |
 
@@ -79,7 +79,7 @@ The reading time is calculated automatically from the content.
 **Post settings** are shared by every translation of the post:
 
 - **Category**: at most one category per post.
-- **Cover image**: an image from your media library, shown at the top of the post and in lists.
+- **Cover image**: one of your images, shown at the top of the post and in lists.
 
 While a translation is live and your changes need approval, the category and the cover are locked, because they would change the live post without review. **Save settings** stores them.
 
@@ -89,4 +89,4 @@ While a translation is live and your changes need approval, the category and the
 
 ## Deleting a post
 
-**Delete post** removes the post, all of its translations and their history permanently. Images stay in the media library. Only the owner can delete a post, and connected systems are notified through the `post.deleted` webhook.
+**Delete post** removes the post, all of its translations and their history permanently. Images stay in your files. Only the owner can delete a post, and connected systems are notified through the `post.deleted` webhook.

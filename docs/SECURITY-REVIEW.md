@@ -132,7 +132,7 @@ Data and field-level rules (V8.1.2):
 - Ownership is always checked against the database. Staff can view, review and moderate posts of the roles they manage, but never change their content.
 - Nobody acts on their own account through staff actions (no self-deactivation or self-promotion). The founder role cannot be assigned, removed or deactivated; database triggers enforce this as well.
 - Role, direct publishing, ownership, moderation state, reviewer and timestamps are set only by the actions meant for them, never from content forms.
-- Media can only be inserted, edited and deleted by its owner, and only unused media can be deleted.
+- Media can only be inserted, described, edited and deleted by its owner, and only unused media can be deleted. Staff can list and open the media of everyone without changing it; an edit creates a new media item of the editor and never changes a served address. The list of posts that use an image names only posts the reader may open.
 - The API and the public pages expose only published translations of visible posts in enabled languages, public profile fields and categories and tags; API keys can be restricted further by language and category.
 
 ## Input validation and business limits
