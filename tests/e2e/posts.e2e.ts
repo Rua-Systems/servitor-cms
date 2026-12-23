@@ -45,6 +45,37 @@ test('the dashboard starts a post and the list finds it by title and status', as
 	await expect(list).toHaveCount(2);
 });
 
+test('the save button stays in place while the save status changes', async ({ browser }) => {
+	const page = await authorPage(browser, 'steady-author');
+
+	await newPost(page);
+	await page.getByPlaceholder('Post title').fill('Steady');
+
+	const actions = page.getByTestId('editor-actions');
+	const save = page.getByRole('button', { name: 'Save', exact: true });
+	const status = actions.getByRole('status');
+
+	async function placeInRow(): Promise<number[]> {
+		const row = await actions.boundingBox();
+		const button = await save.boundingBox();
+
+		return [(button?.x ?? 0) - (row?.x ?? 0), (button?.y ?? 0) - (row?.y ?? 0)];
+	}
+
+	for (const width of [1280, 900, 640, 400]) {
+		await page.setViewportSize({ width, height: 800 });
+		await saveExplicitly(page);
+		await expect(status).toHaveText(/^Saved/);
+
+		const saved = await placeInRow();
+
+		await editorContent(page).click();
+		await page.keyboard.type('x');
+		await expect(status).toHaveText('Unsaved changes');
+		expect(await placeInRow()).toEqual(saved);
+	}
+});
+
 test('authors write, autosave, save, restore and delete a post', async ({ browser }) => {
 	const page = await authorPage(browser, 'posts-author');
 
