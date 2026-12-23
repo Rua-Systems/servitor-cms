@@ -2,7 +2,7 @@
 
 All notable changes to Servitor CMS are listed here. Versions follow [Semantic Versioning](https://semver.org/); before 1.0.0, a minor version may change configuration, the API or the data in incompatible ways, and its notes say so.
 
-## Unreleased
+## 0.5.0 - 2026-12-23
 
 ### Added
 
@@ -29,17 +29,22 @@ All notable changes to Servitor CMS are listed here. Versions follow [Semantic V
 
 ### Upgrading
 
-- Take a backup first. A migration runs on start that adds a column to the media table, which links an edited image to its original. Existing images, their addresses and their sizes stay as they are.
+- Set `SERVITOR_VERSION=0.5` in your `.env` and take a backup first. Seven migrations run on start. Existing posts, cards, images and their addresses stay as they are. The migrations add:
+  1. a column to the media table that links an edited image to its original;
+  2. the table that remembers earlier slugs. Slugs that were changed before this version are not known and still answer with `404`;
+  3. two columns to the posts table for pages, and they rebuild the table of webhook deliveries so that it accepts page events. Deliveries and their attempts are kept;
+  4. the tables for series and two columns to the posts table;
+  5. the table of views per translation and day. Counting starts with this version;
+  6. a column to the API keys that names the user a key writes as. It is empty for existing keys, which keep reading only;
+  7. the table of the AI settings. It is empty, and no text leaves the server, until the founder turns AI translation on.
+- A backup written by 0.5.0 cannot be restored on 0.4.x. To go back, restore the backup you took before the update on 0.4.1.
 - Links and bookmarks to **Media** keep working; the page is still at `/panel/media`.
-- A second migration adds the table that remembers earlier slugs. Slugs that were changed before this version are not known and still answer with `404`.
-- A third migration adds two columns to the posts table for pages and rebuilds the table of webhook deliveries so that it accepts page events. Deliveries and their attempts are kept. Webhooks that exist already are not subscribed to the page events; tick them in the webhook when a site shows pages.
-- A seventh migration adds the table of the AI settings. It is empty, and no text leaves the server, until the founder turns AI translation on.
-- A sixth migration adds a column to the API keys that names the user a key writes as. It is empty for existing keys, which keep reading only.
-- A fifth migration adds the table of views per translation and day. Counting starts with this version. Behind a reverse proxy it needs `ADDRESS_HEADER`, as the rate limits do.
-- A fourth migration adds the tables for series and two columns to the posts table. Every post in the API gains the field `series`, which is `null` until a post joins a series.
-- API responses gain the field `previous_slugs` in every translation of a post or card. Clients that reject unknown fields need an update.
+- Webhooks that exist already are not subscribed to the page events; tick them in the webhook when a site shows pages.
+- Behind a reverse proxy, counting views needs `ADDRESS_HEADER`, as the rate limits do.
+- In the API, every post gains the field `series`, which is `null` until a post joins a series, and every translation of a post or card gains `previous_slugs`. Clients that reject unknown fields need an update.
+- The API stays read-only for every existing key. `POST` and `PUT` are accepted only on `/api/v1/drafts` and `/api/v1/mcp`.
 
-## 0.4.1 - 2026-12-22
+## 0.4.1 - 2026-12-23
 
 ### Security
 
