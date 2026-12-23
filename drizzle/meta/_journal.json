@@ -64,6 +64,13 @@
       "when": 1797965974842,
       "tag": "0008_media_derived_from",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1797966478793,
+      "tag": "0009_post_slug_redirects",
+      "breakpoints": true
     }
   ]
 }

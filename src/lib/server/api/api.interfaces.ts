@@ -57,6 +57,7 @@ export interface ApiTranslation {
 	id: string;
 	language: string;
 	slug: string;
+	previous_slugs: string[];
 	url: string | null;
 	title: string;
 	excerpt: string;
@@ -163,6 +164,7 @@ export interface ApiCardTranslation {
 	id: string;
 	language: string;
 	slug: string;
+	previous_slugs: string[];
 	title: string;
 	excerpt: string;
 	meta_title: string | null;

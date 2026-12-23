@@ -22,6 +22,7 @@ import { reviewSubmission, unpublishTranslation } from '../workflow/workflow';
 import { loadPostPreview } from './preview';
 import {
 	findPublicCategory,
+	findMovedPostSlug,
 	findPublicLanguage,
 	findPublicPost,
 	findPublicTag,
@@ -282,6 +283,43 @@ describe('public posts', () => {
 		expect(listPublicPosts(harness.runtime.db, 'en', 2)?.items).toHaveLength(2);
 		expect(listPublicPosts(harness.runtime.db, 'en', 3)).toBeNull();
 		expect(listPublicPosts(harness.runtime.db, 'fr', 1)).toMatchObject({ items: [], total: 0 });
+	});
+});
+
+describe('moved posts', () => {
+	function rename(postId: string, slug: string): void {
+		expect(
+			publishTestDraft(harness.runtime, request(), trusted, postId, { slug })
+		).toMatchObject({ status: 'done' });
+	}
+
+	it('finds the current slug of a post from an earlier one', () => {
+		const postId = published('Old harbor');
+
+		rename(postId, 'new-harbor');
+
+		expect(findPublicPost(harness.runtime.db, 'en', 'old-harbor')).toBeNull();
+		expect(findMovedPostSlug(harness.runtime.db, 'en', 'old-harbor')).toBe('new-harbor');
+		expect(findMovedPostSlug(harness.runtime.db, 'en', 'new-harbor')).toBeNull();
+		expect(findMovedPostSlug(harness.runtime.db, 'en', 'never-used')).toBeNull();
+
+		rename(postId, 'newest-harbor');
+
+		expect(findMovedPostSlug(harness.runtime.db, 'en', 'old-harbor')).toBe('newest-harbor');
+		expect(findMovedPostSlug(harness.runtime.db, 'en', 'new-harbor')).toBe('newest-harbor');
+	});
+
+	it('does not lead to a post that is no longer public', () => {
+		const unpublished = published('Quiet lake');
+		const hidden = published('Loud lake');
+
+		rename(unpublished, 'calm-lake');
+		rename(hidden, 'noisy-lake');
+		unpublishTranslation(harness.runtime, request(), trusted, unpublished, 'en');
+		hidePost(harness.runtime, request(), founder, hidden, 'Spam');
+
+		expect(findMovedPostSlug(harness.runtime.db, 'en', 'quiet-lake')).toBeNull();
+		expect(findMovedPostSlug(harness.runtime.db, 'en', 'loud-lake')).toBeNull();
 	});
 });
 

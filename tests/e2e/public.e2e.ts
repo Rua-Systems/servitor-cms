@@ -80,6 +80,26 @@ test('published posts appear on the public site with SEO metadata and feeds', as
 	expect(await (await visitor.request.get('/robots.txt')).text()).toContain(
 		`Sitemap: ${E2E_ORIGIN}/sitemap.xml`
 	);
+
+	const movedSlug = `${slug}-moved`;
+
+	await founder.getByLabel('Slug').fill(movedSlug);
+	await founder.getByRole('button', { name: 'Publish', exact: true }).click();
+	await expect
+		.poll(async () =>
+			(await visitor.request.get(`/blog/en/${slug}`, { maxRedirects: 0 })).status()
+		)
+		.toBe(301);
+
+	const old = await visitor.request.get(`/blog/en/${slug}`, { maxRedirects: 0 });
+
+	expect(new URL(old.headers().location, `${E2E_ORIGIN}/blog/en/${slug}`).pathname).toBe(
+		`/blog/en/${movedSlug}`
+	);
+	await visitor.goto(`/blog/en/${slug}`);
+	await expect(visitor).toHaveURL(new RegExp(`/blog/en/${movedSlug}$`));
+	await expect(visitor.getByRole('heading', { level: 1, name: title })).toBeVisible();
+	expect((await visitor.request.get(`/blog/en/${slug}-never`)).status()).toBe(404);
 });
 
 test('drafts stay private and hidden posts disappear from the public site', async ({ browser }) => {

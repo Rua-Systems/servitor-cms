@@ -29,6 +29,7 @@ import type {
 	PublicSitemapEntry,
 	PublicTermRecord
 } from './public-posts.interfaces';
+import { redirectedFrom } from '../posts/slug-redirects';
 import { publiclyVisible } from './visibility';
 
 export function listPublicLanguages(db: DatabaseExecutor): PublicLanguage[] {
@@ -145,6 +146,26 @@ export function findPublicPost(
 		slug,
 		publishedAt: row.publishedAt
 	});
+}
+
+export function findMovedPostSlug(
+	db: DatabaseExecutor,
+	languageCode: string,
+	slug: string
+): string | null {
+	const row = db
+		.select({ slug: postTranslations.slug })
+		.from(postTranslations)
+		.where(
+			and(
+				publiclyVisible(db),
+				eq(postTranslations.languageCode, languageCode),
+				redirectedFrom(db, languageCode, slug)
+			)
+		)
+		.get();
+
+	return row?.slug ?? null;
 }
 
 export function buildPostView(db: DatabaseExecutor, source: PostViewSource): PublicPostView | null {

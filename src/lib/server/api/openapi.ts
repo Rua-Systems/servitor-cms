@@ -93,6 +93,12 @@ const translationProperties = {
 	id: { type: 'string', format: 'uuid' },
 	language: { type: 'string' },
 	slug: { type: 'string' },
+	previous_slugs: {
+		type: 'array',
+		items: { type: 'string' },
+		description:
+			'Slugs this translation was published under before, oldest first. Redirect them to the current slug.'
+	},
 	title: { type: 'string' },
 	excerpt: { type: 'string' },
 	meta_title: nullableString,
@@ -115,6 +121,7 @@ const translationRequired = [
 	'id',
 	'language',
 	'slug',
+	'previous_slugs',
 	'title',
 	'excerpt',
 	'meta_title',

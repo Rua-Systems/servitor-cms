@@ -447,6 +447,46 @@ describe('posts', () => {
 		).toBe(404);
 	});
 
+	it('still finds a post by a slug it was published under before', async () => {
+		publish(
+			writer,
+			spacePost,
+			'Tiefer Weltraum',
+			'Bilder vom Teleskop',
+			{ slug: 'ferner-weltraum' },
+			'de'
+		);
+
+		const moved = await call(
+			bySlug('de', 'tiefer-weltraum'),
+			'/posts/by-slug/de/tiefer-weltraum'
+		);
+
+		expect(moved.response.status).toBe(200);
+		expect(moved.body).toMatchObject({
+			data: {
+				id: spacePost,
+				translations: [
+					{ language: 'en', previous_slugs: [] },
+					{ language: 'de', slug: 'ferner-weltraum', previous_slugs: ['tiefer-weltraum'] }
+				]
+			}
+		});
+		expect(
+			(await call(bySlug('en', 'tiefer-weltraum'), '/posts/by-slug/en/tiefer-weltraum'))
+				.response.status
+		).toBe(404);
+		expect(
+			(
+				await call(
+					bySlug('de', 'tiefer-weltraum'),
+					'/posts/by-slug/de/tiefer-weltraum',
+					keys.english
+				)
+			).response.status
+		).toBe(404);
+	});
+
 	it('answers 404 for hidden, unknown and out-of-scope posts', async () => {
 		expect((await call(byId(hiddenPost), `/posts/${hiddenPost}`)).response.status).toBe(404);
 		expect((await call(byId('not-a-uuid'), '/posts/not-a-uuid')).response.status).toBe(404);

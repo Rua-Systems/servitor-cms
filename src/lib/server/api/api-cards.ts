@@ -13,6 +13,7 @@ import {
 	chooseTranslations,
 	groupByPost,
 	modifiedAt,
+	findBySlug,
 	selectCandidates,
 	sortPosts
 } from './api-posts';
@@ -120,13 +121,9 @@ export function findApiCardBySlug(
 	slug: string,
 	contentFormat: ApiContentFormat
 ): ApiResult<ApiItem<ApiCard>> | null {
-	const [match] = selectCandidates(
-		context,
-		[eq(postTranslations.languageCode, languageCode), eq(postTranslations.slug, slug)],
-		'card'
-	);
+	const match = findBySlug(context, languageCode, slug, 'card');
 
-	if (match === undefined) {
+	if (match === null) {
 		return null;
 	}
 
@@ -271,6 +268,7 @@ function cardTranslation(
 		id: translation.id,
 		language: translation.language,
 		slug: translation.slug,
+		previous_slugs: translation.previous_slugs,
 		title: translation.title,
 		excerpt: translation.excerpt,
 		meta_title: translation.meta_title,

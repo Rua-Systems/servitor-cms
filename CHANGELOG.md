@@ -11,6 +11,7 @@ All notable changes to Servitor CMS are listed here. Versions follow [Semantic V
 - **Files** shows where every image is used. The list can be narrowed to images in posts, in cards or not used at all, and to the images of one post or card; the editor of a post or card links to its files. Each image has a page with its details, its address and the posts and cards that use it.
 - Images can be edited: turned, mirrored, cropped freely or to a fixed shape, adjusted in brightness, contrast and saturation, and made black and white. An edit is saved as a new image; the original and the posts that use it stay as they are.
 - Admins and the founder can look at the files of everyone. Only the owner of a file can describe, edit or delete it.
+- A post that gets another slug keeps its old addresses: `/blog/<language>/<old-slug>` redirects to the new address with `301`. The API lists earlier slugs of every translation in `previous_slugs`, and the `by-slug` endpoints still find a post or card by an earlier slug.
 
 ### Changed
 
@@ -20,8 +21,10 @@ All notable changes to Servitor CMS are listed here. Versions follow [Semantic V
 
 ### Upgrading
 
-- Take a backup first. One migration runs on start: it adds a column to the media table that links an edited image to its original. Existing images, their addresses and their sizes stay as they are.
+- Take a backup first. A migration runs on start that adds a column to the media table, which links an edited image to its original. Existing images, their addresses and their sizes stay as they are.
 - Links and bookmarks to **Media** keep working; the page is still at `/panel/media`.
+- A second migration adds the table that remembers earlier slugs. Slugs that were changed before this version are not known and still answer with `404`.
+- API responses gain the field `previous_slugs` in every translation of a post or card. Clients that reject unknown fields need an update.
 
 ## 0.4.1 - 2026-12-22
 

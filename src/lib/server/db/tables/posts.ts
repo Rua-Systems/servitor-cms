@@ -94,6 +94,24 @@ export const postTranslations = sqliteTable(
 	]
 );
 
+export const postSlugRedirects = sqliteTable(
+	'post_slug_redirects',
+	{
+		languageCode: text('language_code')
+			.notNull()
+			.references(() => contentLanguages.code),
+		slug: text('slug').notNull(),
+		translationId: text('translation_id')
+			.notNull()
+			.references(() => postTranslations.id, { onDelete: 'cascade' }),
+		createdAt: createdAt()
+	},
+	(table) => [
+		primaryKey({ columns: [table.languageCode, table.slug] }),
+		index('post_slug_redirects_translation').on(table.translationId, table.createdAt)
+	]
+);
+
 export const postRevisions = sqliteTable(
 	'post_revisions',
 	{
