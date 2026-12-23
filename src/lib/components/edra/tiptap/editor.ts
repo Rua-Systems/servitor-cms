@@ -18,6 +18,19 @@ export class Editor extends CoreEditor {
 		});
 	}
 
+	public mount(element: Parameters<CoreEditor['mount']>[0]): void {
+		Object.defineProperty(this.extensionManager, 'nodeViews', {
+			configurable: true,
+			value: {}
+		});
+
+		try {
+			super.mount(element);
+		} finally {
+			Reflect.deleteProperty(this.extensionManager, 'nodeViews');
+		}
+	}
+
 	get state(): EditorState {
 		return this.reactiveState ?? this.view.state;
 	}
