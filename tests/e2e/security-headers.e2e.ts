@@ -28,7 +28,8 @@ test('pages get the security headers and a nonce-based CSP', async ({ request })
 	expect(headers['permissions-policy']).toContain('camera=()');
 });
 
-test('a page that is revalidated keeps its content security policy', async ({ request }) => {
+test('a page that is revalidated keeps its content security policy', async ({ browser }) => {
+	const { request } = await newClient(browser, true);
 	const page = await request.get('/docs');
 	const entityTag = page.headers().etag;
 	const revalidated = await request.get('/docs', { headers: { 'if-none-match': entityTag } });
