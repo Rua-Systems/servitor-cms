@@ -67,6 +67,7 @@ describe('panelNavigation', () => {
 			'/docs',
 			'/panel',
 			'/panel/account/profile',
+			'/panel/calendar',
 			'/panel/cards',
 			'/panel/media',
 			'/panel/posts'
@@ -80,6 +81,7 @@ describe('panelNavigation', () => {
 			'/panel/account/profile',
 			'/panel/api-keys',
 			'/panel/audit',
+			'/panel/calendar',
 			'/panel/card-types',
 			'/panel/cards',
 			'/panel/categories',
@@ -103,6 +105,7 @@ describe('panelNavigation', () => {
 			'/panel/api-keys',
 			'/panel/audit',
 			'/panel/backups',
+			'/panel/calendar',
 			'/panel/card-types',
 			'/panel/cards',
 			'/panel/categories',
@@ -139,7 +142,14 @@ describe('the groups', () => {
 			[
 				'content',
 				false,
-				['/panel/posts', '/panel/cards', '/panel/pages', '/panel/media', '/panel/reviews']
+				[
+					'/panel/posts',
+					'/panel/cards',
+					'/panel/pages',
+					'/panel/media',
+					'/panel/calendar',
+					'/panel/reviews'
+				]
 			],
 			[
 				'structure',

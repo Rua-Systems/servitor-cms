@@ -1,6 +1,7 @@
 import ArchiveRestore from '@lucide/svelte/icons/archive-restore';
 import BookOpen from '@lucide/svelte/icons/book-open';
 import ClipboardCheck from '@lucide/svelte/icons/clipboard-check';
+import CalendarDays from '@lucide/svelte/icons/calendar-days';
 import FileText from '@lucide/svelte/icons/file-text';
 import FolderTree from '@lucide/svelte/icons/folder-tree';
 import LayoutTemplate from '@lucide/svelte/icons/layout-template';
@@ -62,6 +63,13 @@ export function panelNavigation(access: PanelNavigationAccess): NavigationGroup[
 			label: m.nav_media(),
 			icon: Images,
 			activePrefix: resolve('panel/media'),
+			exact: false
+		},
+		{
+			href: resolve('panel/calendar'),
+			label: m.nav_calendar(),
+			icon: CalendarDays,
+			activePrefix: resolve('panel/calendar'),
 			exact: false
 		}
 	];

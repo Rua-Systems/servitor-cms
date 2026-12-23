@@ -417,7 +417,7 @@ function statusFilter(status: TranslationStatus | null): SQL | undefined {
 	return sql`exists (select 1 from ${postTranslations} where ${postTranslations.postId} = ${posts.id} and ${postTranslations.status} = ${status})`;
 }
 
-function listFilter(actor: AuthUser, includeOthers: boolean): SQL | undefined {
+export function listFilter(actor: AuthUser, includeOthers: boolean): SQL | undefined {
 	requirePermission(actor, 'post.list', null);
 
 	if (!includeOthers) {

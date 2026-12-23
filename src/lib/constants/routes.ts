@@ -17,6 +17,7 @@ export const PANEL_ROUTES = {
 	cards: '/panel/cards',
 	pages: '/panel/pages',
 	series: '/panel/series',
+	calendar: '/panel/calendar',
 	media: '/panel/media',
 	users: '/panel/users',
 	audit: '/panel/audit',
