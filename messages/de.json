@@ -1041,5 +1041,13 @@
 	"webhooks_event_page_unpublished": "Eine Seitenübersetzung wurde zurückgezogen.",
 	"webhooks_event_page_hidden": "Eine Moderatorin oder ein Moderator hat eine Seite ausgeblendet.",
 	"webhooks_event_page_unhidden": "Eine Moderatorin oder ein Moderator hat eine Seite wieder sichtbar gemacht.",
-	"webhooks_event_page_deleted": "Eine Seite wurde gelöscht."
+	"webhooks_event_page_deleted": "Eine Seite wurde gelöscht.",
+	"pages_field_title_placeholder": "Titel der Seite",
+	"pages_delete": "Seite löschen",
+	"pages_delete_description": "Die Seite in allen Sprachen endgültig löschen.",
+	"pages_delete_confirm_title": "Diese Seite löschen?",
+	"pages_delete_confirm_description": "Die Seite, alle ihre Übersetzungen und ihr Revisionsverlauf werden gelöscht. Dateien bleiben in der Bibliothek. Das lässt sich nicht rückgängig machen.",
+	"pages_settings_description": "Gilt für alle Übersetzungen dieser Seite.",
+	"pages_settings_saved": "Die Einstellungen der Seite wurden gespeichert.",
+	"pages_settings_locked": "Der Platz im Menü und das Titelbild sind gesperrt, solange eine Übersetzung veröffentlicht ist."
 }

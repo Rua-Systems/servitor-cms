@@ -96,6 +96,24 @@ describe('post SEO', () => {
 		expect(seo.alternates.map((alternate) => alternate.hreflang)).toEqual(['de']);
 	});
 
+	it('describes a page as a web page and leaves out an empty description', () => {
+		const seo = seoFor(
+			post({ isPage: true, excerpt: '', metaDescription: null, category: null, tags: [] })
+		);
+		const data = JSON.parse(seo.jsonLd ?? '{}');
+
+		expect(seo).toMatchObject({ type: 'website', description: '', publishedTime: null });
+		expect(data).toMatchObject({
+			'@type': 'WebPage',
+			name: 'Hallo Welt',
+			inLanguage: 'de',
+			isPartOf: { '@type': 'WebSite', name: 'Field Notes' }
+		});
+		expect(data).not.toHaveProperty('description');
+		expect(data).not.toHaveProperty('author');
+		expect(data).not.toHaveProperty('datePublished');
+	});
+
 	it('describes the article as JSON-LD', () => {
 		const data = JSON.parse(seoFor(post()).jsonLd ?? '{}');
 

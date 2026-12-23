@@ -1041,5 +1041,13 @@
 	"webhooks_event_page_unpublished": "A page translation was unpublished.",
 	"webhooks_event_page_hidden": "A moderator hid a page.",
 	"webhooks_event_page_unhidden": "A moderator made a page visible again.",
-	"webhooks_event_page_deleted": "A page was deleted."
+	"webhooks_event_page_deleted": "A page was deleted.",
+	"pages_field_title_placeholder": "Page title",
+	"pages_delete": "Delete page",
+	"pages_delete_description": "Permanently delete the page in every language.",
+	"pages_delete_confirm_title": "Delete this page?",
+	"pages_delete_confirm_description": "The page, all of its translations and its revision history are deleted. Files stay in the library. This cannot be undone.",
+	"pages_settings_description": "Shared by every translation of this page.",
+	"pages_settings_saved": "The page settings were saved.",
+	"pages_settings_locked": "The place in the menu and the cover are locked while a translation is live."
 }

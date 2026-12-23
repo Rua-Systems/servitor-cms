@@ -1041,5 +1041,13 @@
 	"webhooks_event_page_unpublished": "某个页面翻译已下线。",
 	"webhooks_event_page_hidden": "版主隐藏了一个页面。",
 	"webhooks_event_page_unhidden": "版主让一个页面重新可见。",
-	"webhooks_event_page_deleted": "一个页面已被删除。"
+	"webhooks_event_page_deleted": "一个页面已被删除。",
+	"pages_field_title_placeholder": "页面标题",
+	"pages_delete": "删除页面",
+	"pages_delete_description": "永久删除该页面的所有语言版本。",
+	"pages_delete_confirm_title": "要删除此页面吗？",
+	"pages_delete_confirm_description": "该页面、它的所有翻译和修订历史都将被删除。文件会保留在库中。此操作无法撤销。",
+	"pages_settings_description": "由此页面的所有翻译共享。",
+	"pages_settings_saved": "页面设置已保存。",
+	"pages_settings_locked": "有翻译上线时，菜单位置和封面处于锁定状态。"
 }

@@ -240,6 +240,14 @@ export function panelFooterLinks(): NavigationItem[] {
 	];
 }
 
+export function navigationPathOf(data: Record<string, unknown>): string | null {
+	if (typeof data.navigationPath === 'string') {
+		return data.navigationPath;
+	}
+
+	return null;
+}
+
 export function hasActiveLink(pathname: string, items: NavigationItem[]): boolean {
 	return items.some((item) => isActiveLink(pathname, item.activePrefix, item.exact));
 }

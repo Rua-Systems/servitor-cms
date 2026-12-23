@@ -49,6 +49,7 @@ export interface TranslationSummary {
 
 export interface PostListItem {
 	id: string;
+	kind: PostKind;
 	ownerId: string;
 	ownerName: string;
 	own: boolean;

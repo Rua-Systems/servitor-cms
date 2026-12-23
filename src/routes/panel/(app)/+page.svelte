@@ -12,8 +12,12 @@
 
 	let { data }: PageProps = $props();
 
-	function kindLabel(cardTypeName: string | null): string {
-		return cardTypeName ?? m.dashboard_kind_post();
+	function kindLabel(item: { kind: string; cardTypeName: string | null }): string {
+		if (item.kind === 'page') {
+			return m.dashboard_kind_page();
+		}
+
+		return item.cardTypeName ?? m.dashboard_kind_post();
 	}
 </script>
 
@@ -72,11 +76,7 @@
 		{:else}
 			<ul class="grid gap-3" data-testid="recent-list">
 				{#each data.recent as item (item.id)}
-					<PostListEntry
-						{item}
-						languages={data.languages}
-						detail={kindLabel(item.cardTypeName)}
-					/>
+					<PostListEntry {item} languages={data.languages} detail={kindLabel(item)} />
 				{/each}
 			</ul>
 		{/if}

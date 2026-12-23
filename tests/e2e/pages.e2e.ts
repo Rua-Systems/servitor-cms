@@ -17,8 +17,13 @@ test('staff write a page that joins the menu and stays out of the lists of posts
 	await expect(founder).toHaveURL(/\/panel\/posts\/[0-9a-f-]{36}\/en$/);
 	await expect(founder.getByRole('link', { name: 'Back to pages' })).toBeVisible();
 	await expect(founder.getByLabel('Tags')).toHaveCount(0);
+	await expect(founder.getByRole('link', { name: 'Pages', exact: true })).toHaveAttribute(
+		'aria-current',
+		'page'
+	);
+	await expect(founder.getByRole('button', { name: 'Delete page' })).toBeVisible();
 
-	await founder.getByPlaceholder('Post title').fill(title);
+	await founder.getByPlaceholder('Page title').fill(title);
 	await editorContent(founder).click();
 	await founder.keyboard.type('Who we are and what we do');
 	await expect(founder.getByText('Fill in these fields to publish:')).toHaveCount(0);
@@ -27,7 +32,7 @@ test('staff write a page that joins the menu and stays out of the lists of posts
 	await expect(founder.getByLabel('Category')).toHaveCount(0);
 	await founder.getByLabel('Place in the menu').fill('3');
 	await founder.getByRole('button', { name: 'Save settings' }).click();
-	await expect(founder.getByText('The post settings were saved.')).toBeVisible();
+	await expect(founder.getByText('The page settings were saved.')).toBeVisible();
 
 	await founder.getByRole('button', { name: 'Publish', exact: true }).click();
 	await expect(founder).toHaveURL(/\?workflow=published$/);

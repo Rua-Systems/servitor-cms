@@ -138,7 +138,18 @@ export const load: PageServerLoad = (event) => {
 		};
 	}
 
+	let navigationPath = resolve('panel/posts');
+
+	if (post.cardTypeId !== null) {
+		navigationPath = resolve('panel/cards');
+	}
+
+	if (post.isPage) {
+		navigationPath = resolve('panel/pages');
+	}
+
 	return {
+		navigationPath,
 		post: {
 			id: post.id,
 			categoryId: post.categoryId,

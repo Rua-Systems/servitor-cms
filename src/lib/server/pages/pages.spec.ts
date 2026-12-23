@@ -14,7 +14,7 @@ import { createCategory } from '../categories/categories';
 import { posts, user, webhookDeliveries, webhooks } from '../db/schema';
 import { ensureDefaultContentLanguage } from '../languages/languages';
 import { createLogger } from '../logging/logger';
-import { listPosts, updatePostSettings } from '../posts/posts';
+import { deletePost, listPosts, updatePostSettings } from '../posts/posts';
 import { loadTranslationEditor } from '../posts/translation-drafts';
 import {
 	findMovedPostSlug,
@@ -324,6 +324,35 @@ describe('pages on the public site', () => {
 		expect(findPublicPost(harness.runtime.db, 'en', 'withdrawn')).toBeNull();
 	});
 
+	it('gives a page and a post with the same title different addresses', () => {
+		publishedPost('About');
+		publishedPage('About');
+
+		const { db } = harness.runtime;
+		const pageSlug = requireTranslation(
+			harness.runtime,
+			listPosts(db, founder, true, 1, 'page').items[0].id
+		).slug;
+
+		expect(pageSlug).not.toBe('about');
+		expect(findPublicPost(db, 'en', 'about')).toMatchObject({ isPage: false });
+		expect(findPublicPost(db, 'en', pageSlug ?? '')).toMatchObject({ isPage: true });
+	});
+
+	it('drops the tags of a page when it is published', () => {
+		const pageId = newPage();
+
+		expect(
+			publishTestDraft(harness.runtime, request(), founder, pageId, {
+				title: 'Tagged',
+				content: paragraphs('Body'),
+				tags: 'one, two'
+			})
+		).toMatchObject({ status: 'done' });
+		expect(findPublicPost(harness.runtime.db, 'en', 'tagged')).toMatchObject({ tags: [] });
+		expect(findPublicTag(harness.runtime.db, 'en', 'one')).toBeNull();
+	});
+
 	it('leads from an earlier slug of a page to the current one', () => {
 		const pageId = publishedPage('Old terms');
 
@@ -387,6 +416,21 @@ describe('pages in the API', () => {
 		).toBe(404);
 		expect((await call(pagesEndpoint, '/pages?menu=maybe')).status).toBe(400);
 
+		expect(
+			publishTestDraft(harness.runtime, request(), founder, pageId, { slug: 'who-we-are' })
+		).toMatchObject({ status: 'done' });
+		expect((await call(postBySlug('about-us'), '/posts/by-slug/en/about-us')).status).toBe(404);
+
+		const moved = await call(pageBySlug('about-us'), '/pages/by-slug/en/about-us');
+
+		expect(moved.status).toBe(200);
+		expect(moved.body).toMatchObject({
+			data: {
+				id: pageId,
+				translations: [{ slug: 'who-we-are', previous_slugs: ['about-us'] }]
+			}
+		});
+
 		const tags = await call(tagsEndpoint, '/tags?lang=en');
 
 		expect(tags.body).toMatchObject({ meta: { total: 1 } });
@@ -433,5 +477,15 @@ describe('page events', () => {
 			slugs: { en: 'about-us' }
 		});
 		expect(JSON.parse(deliveries[0].payload)).not.toHaveProperty('post_id');
+
+		expect(deletePost(harness.runtime, request(), founder, pageId)).toBe('deleted');
+		expect(
+			harness.runtime.db
+				.select()
+				.from(webhookDeliveries)
+				.all()
+				.map((delivery) => delivery.event)
+				.sort()
+		).toEqual(['page.deleted', 'page.published']);
 	});
 });

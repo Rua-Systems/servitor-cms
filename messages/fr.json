@@ -1041,5 +1041,13 @@
 	"webhooks_event_page_unpublished": "Une traduction de page a été dépubliée.",
 	"webhooks_event_page_hidden": "Un modérateur a masqué une page.",
 	"webhooks_event_page_unhidden": "Un modérateur a rendu une page de nouveau visible.",
-	"webhooks_event_page_deleted": "Une page a été supprimée."
+	"webhooks_event_page_deleted": "Une page a été supprimée.",
+	"pages_field_title_placeholder": "Titre de la page",
+	"pages_delete": "Supprimer la page",
+	"pages_delete_description": "Supprimer définitivement la page dans toutes les langues.",
+	"pages_delete_confirm_title": "Supprimer cette page ?",
+	"pages_delete_confirm_description": "La page, toutes ses traductions et son historique des révisions sont supprimés. Les fichiers restent dans la bibliothèque. Cette action est irréversible.",
+	"pages_settings_description": "Partagé par toutes les traductions de cette page.",
+	"pages_settings_saved": "Les paramètres de la page ont été enregistrés.",
+	"pages_settings_locked": "La position dans le menu et la couverture sont verrouillées tant qu'une traduction est en ligne."
 }

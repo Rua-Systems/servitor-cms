@@ -1041,5 +1041,13 @@
 	"webhooks_event_page_unpublished": "Bir sayfa çevirisi yayından kaldırıldı.",
 	"webhooks_event_page_hidden": "Bir moderatör bir sayfayı gizledi.",
 	"webhooks_event_page_unhidden": "Bir moderatör bir sayfayı yeniden görünür yaptı.",
-	"webhooks_event_page_deleted": "Bir sayfa silindi."
+	"webhooks_event_page_deleted": "Bir sayfa silindi.",
+	"pages_field_title_placeholder": "Sayfa başlığı",
+	"pages_delete": "Sayfayı sil",
+	"pages_delete_description": "Sayfayı tüm dillerde kalıcı olarak silin.",
+	"pages_delete_confirm_title": "Bu sayfa silinsin mi?",
+	"pages_delete_confirm_description": "Sayfa, tüm çevirileri ve revizyon geçmişi silinir. Dosyalar kütüphanede kalır. Bu işlem geri alınamaz.",
+	"pages_settings_description": "Bu sayfanın tüm çevirileri tarafından paylaşılır.",
+	"pages_settings_saved": "Sayfa ayarları kaydedildi.",
+	"pages_settings_locked": "Bir çeviri yayındayken menüdeki sıra ve kapak kilitlidir."
 }

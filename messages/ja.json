@@ -1041,5 +1041,13 @@
 	"webhooks_event_page_unpublished": "ページの翻訳が非公開になりました。",
 	"webhooks_event_page_hidden": "モデレーターがページを非表示にしました。",
 	"webhooks_event_page_unhidden": "モデレーターがページを再表示しました。",
-	"webhooks_event_page_deleted": "ページが削除されました。"
+	"webhooks_event_page_deleted": "ページが削除されました。",
+	"pages_field_title_placeholder": "ページのタイトル",
+	"pages_delete": "ページを削除",
+	"pages_delete_description": "ページをすべての言語で完全に削除します。",
+	"pages_delete_confirm_title": "このページを削除しますか？",
+	"pages_delete_confirm_description": "ページ、そのすべての翻訳、リビジョン履歴が削除されます。ファイルはライブラリに残ります。この操作は元に戻せません。",
+	"pages_settings_description": "このページのすべての翻訳で共有されます。",
+	"pages_settings_saved": "ページの設定を保存しました。",
+	"pages_settings_locked": "翻訳が公開されている間は、メニューでの順番とカバー画像を変更できません。"
 }

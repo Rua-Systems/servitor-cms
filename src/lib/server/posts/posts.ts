@@ -228,6 +228,7 @@ export function listPosts(
 
 	const items: PostListItem[] = rows.map((row) => ({
 		...row,
+		kind,
 		own: row.ownerId === actor.id,
 		translations: summaries.get(row.id) ?? []
 	}));

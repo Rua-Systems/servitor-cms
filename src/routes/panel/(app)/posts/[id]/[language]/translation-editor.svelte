@@ -153,6 +153,31 @@
 
 		return { fields: cardFields, shared: data.card.values, translated: cardValues };
 	});
+	const labels = $derived.by(() => {
+		if (data.post.isPage) {
+			return {
+				titlePlaceholder: m.pages_field_title_placeholder(),
+				settingsDescription: m.pages_settings_description(),
+				settingsSaved: m.pages_settings_saved(),
+				settingsLocked: m.pages_settings_locked(),
+				deleteTitle: m.pages_delete(),
+				deleteDescription: m.pages_delete_description(),
+				deleteConfirmTitle: m.pages_delete_confirm_title(),
+				deleteConfirmDescription: m.pages_delete_confirm_description()
+			};
+		}
+
+		return {
+			titlePlaceholder: m.posts_field_title_placeholder(),
+			settingsDescription: m.posts_settings_description(),
+			settingsSaved: m.posts_settings_saved(),
+			settingsLocked: m.posts_settings_locked(),
+			deleteTitle: m.posts_delete_title(),
+			deleteDescription: m.posts_delete_description(),
+			deleteConfirmTitle: m.posts_delete_confirm_title(),
+			deleteConfirmDescription: m.posts_delete_confirm_description()
+		};
+	});
 	const restored = $derived(page.url.searchParams.has('restored'));
 	const editorPath = resolve(`panel/posts/${postId}/${languageCode}`);
 	const workflow = $derived(data.workflow);
@@ -776,7 +801,7 @@
 					id="post-title"
 					bind:value={title}
 					maxlength={POST_TITLE_MAX_LENGTH}
-					placeholder={m.posts_field_title_placeholder()}
+					placeholder={labels.titlePlaceholder}
 					class="h-auto rounded-2xl py-3 text-2xl font-semibold"
 					oninput={changed}
 					onblur={flush}
@@ -1036,7 +1061,7 @@
 							/>
 						</Tabs.Content>
 						<Tabs.Content value="settings" class="grid gap-4 pt-2">
-							<p class="text-muted-foreground">{m.posts_settings_description()}</p>
+							<p class="text-muted-foreground">{labels.settingsDescription}</p>
 							<form
 								method="POST"
 								action="?/settings"
@@ -1087,12 +1112,12 @@
 								/>
 								{#if data.post.settingsLocked}
 									<p class="text-xs text-muted-foreground">
-										{m.posts_settings_locked()}
+										{labels.settingsLocked}
 									</p>
 								{/if}
 								{#if settingsSaved}
 									<p class="text-sm text-muted-foreground" role="status">
-										{m.posts_settings_saved()}
+										{labels.settingsSaved}
 									</p>
 								{/if}
 								{#if formError !== null}
@@ -1114,12 +1139,12 @@
 			</Card.Root>
 			<Card.Root>
 				<Card.Header>
-					<Card.Title><h2 class="font-semibold">{m.posts_delete_title()}</h2></Card.Title>
-					<Card.Description>{m.posts_delete_description()}</Card.Description>
+					<Card.Title><h2 class="font-semibold">{labels.deleteTitle}</h2></Card.Title>
+					<Card.Description>{labels.deleteDescription}</Card.Description>
 				</Card.Header>
 				<Card.Content>
 					<Button variant="destructive" onclick={() => (deleteOpen = true)}>
-						{m.posts_delete()}
+						{labels.deleteTitle}
 					</Button>
 				</Card.Content>
 			</Card.Root>
@@ -1129,8 +1154,8 @@
 <Dialog.Root bind:open={deleteOpen}>
 	<Dialog.Content>
 		<Dialog.Header>
-			<Dialog.Title>{m.posts_delete_confirm_title()}</Dialog.Title>
-			<Dialog.Description>{m.posts_delete_confirm_description()}</Dialog.Description>
+			<Dialog.Title>{labels.deleteConfirmTitle}</Dialog.Title>
+			<Dialog.Description>{labels.deleteConfirmDescription}</Dialog.Description>
 		</Dialog.Header>
 		<form method="POST" action="?/delete">
 			<Dialog.Footer>

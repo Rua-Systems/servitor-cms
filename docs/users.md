@@ -24,6 +24,7 @@ Accounts exist only through the founder seed and invitations; there is no public
 | Create a password reset link for an admin                 | Yes     | No    | No                          |
 | View the user list                                        | Yes     | Yes   | No                          |
 | Create, edit and delete own posts                         | Yes     | Yes   | Yes                         |
+| Create [pages](pages.md)                                  | Yes     | Yes   | No                          |
 | Edit or delete another user's post content                | No      | No    | No                          |
 | Publish own posts without review                          | Yes     | Yes   | Only with direct publishing |
 | Approve or reject authors' submissions                    | Yes     | Yes   | No                          |
