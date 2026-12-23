@@ -14,7 +14,10 @@ import type {
 	TranslationRequest
 } from './translator.interfaces';
 
-type FetchFunction = typeof fetch;
+interface AnthropicTranslatorOptions {
+	fetch?: typeof fetch;
+	timeoutMs?: number;
+}
 
 const translationSchema = z.object({
 	title: z.string(),
@@ -127,39 +130,47 @@ function readAnswer(message: {
 
 async function translate(
 	request: TranslationRequest,
-	customFetch: FetchFunction | undefined
+	options: AnthropicTranslatorOptions
 ): Promise<TranslationOutcome> {
+	const timeoutMs = options.timeoutMs ?? AI_REQUEST_TIMEOUT_MS;
 	const client = new Anthropic({
 		apiKey: request.apiKey,
 		baseURL: AI_PROVIDER_BASE_URL,
-		timeout: AI_REQUEST_TIMEOUT_MS,
+		timeout: timeoutMs,
 		maxRetries: 0,
-		fetch: customFetch
+		fetch: options.fetch
 	});
 	const progress: StreamProgress = { stopReason: null };
+	const deadline = new AbortController();
+	const timer = setTimeout(() => {
+		deadline.abort();
+	}, timeoutMs);
 
 	try {
-		const stream = client.messages.stream({
-			model: request.model,
-			max_tokens: AI_MAX_OUTPUT_TOKENS,
-			system: SYSTEM_PROMPT,
-			output_config: { effort: 'low', format: zodOutputFormat(translationSchema) },
-			messages: [
-				{
-					role: 'user',
-					content: [
-						`Translate from ${request.source.name} (${request.source.code}) into ${request.target.name} (${request.target.code}).`,
-						JSON.stringify({
-							title: request.fields.title,
-							excerpt: request.fields.excerpt,
-							meta_title: request.fields.metaTitle,
-							meta_description: request.fields.metaDescription,
-							content_html: request.fields.html
-						})
-					].join('\n\n')
-				}
-			]
-		});
+		const stream = client.messages.stream(
+			{
+				model: request.model,
+				max_tokens: AI_MAX_OUTPUT_TOKENS,
+				system: SYSTEM_PROMPT,
+				output_config: { effort: 'low', format: zodOutputFormat(translationSchema) },
+				messages: [
+					{
+						role: 'user',
+						content: [
+							`Translate from ${request.source.name} (${request.source.code}) into ${request.target.name} (${request.target.code}).`,
+							JSON.stringify({
+								title: request.fields.title,
+								excerpt: request.fields.excerpt,
+								meta_title: request.fields.metaTitle,
+								meta_description: request.fields.metaDescription,
+								content_html: request.fields.html
+							})
+						].join('\n\n')
+					}
+				]
+			},
+			{ signal: deadline.signal }
+		);
 
 		stream.on('streamEvent', (event) => {
 			if (event.type === 'message_delta') {
@@ -169,10 +180,18 @@ async function translate(
 
 		return readAnswer(await stream.finalMessage());
 	} catch (error) {
+		if (deadline.signal.aborted) {
+			return failed('timeout');
+		}
+
 		return failureOf(error, progress);
+	} finally {
+		clearTimeout(timer);
 	}
 }
 
-export function createAnthropicTranslator(customFetch?: FetchFunction): DraftTranslator {
-	return { translate: (request) => translate(request, customFetch) };
+export function createAnthropicTranslator(
+	options: AnthropicTranslatorOptions = {}
+): DraftTranslator {
+	return { translate: (request) => translate(request, options) };
 }

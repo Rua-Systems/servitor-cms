@@ -3,7 +3,8 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { AI_SOURCE_MAX_LENGTH, AI_TRANSLATION_RATE_LIMIT } from '../../constants/ai';
 import { POST_TITLE_MAX_LENGTH } from '../../constants/content';
 import type { AuthUser } from '../auth/auth';
-import { aiSettings, auditLog, contentLanguages, postTranslations } from '../db/schema';
+import { documentFromHtml } from '../content/convert-content';
+import { aiSettings, auditLog, contentLanguages, media, postTranslations } from '../db/schema';
 import { ensureDefaultContentLanguage } from '../languages/languages';
 import { createLogger } from '../logging/logger';
 import { addTranslation, findTranslation } from '../posts/posts';
@@ -19,6 +20,10 @@ import type { TranslatableFields, TranslationOutcome } from './translator.interf
 const PASSWORD = 'Kx7-quiet-harbor-19';
 
 const KEY = 'test-key-that-is-not-a-real-credential-0001';
+
+const ADA_IMAGE = '3f2504e0-4f89-41d3-9a0c-0305e82c3301';
+
+const WREN_IMAGE = '3f2504e0-4f89-41d3-9a0c-0305e82c3302';
 
 const GERMAN: TranslatableFields = {
 	title: 'Hafenlichter',
@@ -257,6 +262,63 @@ describe('translating a draft with AI', () => {
 		expect(content).not.toContain('onclick');
 		expect(content).not.toContain('script');
 		expect(content).not.toContain('elsewhere.example');
+	});
+
+	it('keeps the images of the draft and its sharing image', async () => {
+		harness.runtime.db
+			.insert(media)
+			.values([
+				{
+					id: ADA_IMAGE,
+					ownerId: ada.id,
+					sourceFormat: 'png',
+					width: 3200,
+					height: 1600,
+					byteSize: 1000
+				},
+				{
+					id: WREN_IMAGE,
+					ownerId: wren.id,
+					sourceFormat: 'png',
+					width: 3200,
+					height: 1600,
+					byteSize: 1000
+				}
+			])
+			.run();
+		expect(
+			saveTestDraft(harness.runtime, ada, postId, {
+				ogMediaId: ADA_IMAGE,
+				content: JSON.stringify(
+					documentFromHtml(
+						`<p>Lanterns along the quay</p><img src="/media/${ADA_IMAGE}/1600.webp" alt="A boat">`
+					)
+				)
+			})
+		).toMatchObject({ status: 'saved' });
+
+		const sourceHtml = () => harness.translations.requests.at(-1)?.fields.html ?? '';
+
+		harness.translations.next = translated({
+			html: `<p>Laternen</p><img src="/media/${WREN_IMAGE}/1600.webp" alt="Ein Boot">`
+		});
+		expect(await translate()).toEqual({ status: 'unusable' });
+		expect(findTranslation(harness.runtime.db, postId, 'de')).toBeNull();
+		expect(sourceHtml()).toContain(`/media/${ADA_IMAGE}/`);
+		expect(sourceHtml()).toContain('alt="A boat"');
+
+		harness.translations.next = translated({
+			html: sourceHtml()
+				.replace('Lanterns along the quay', 'Laternen')
+				.replace('A boat', 'Ein Boot')
+		});
+		expect(await translate()).toEqual({ status: 'translated', languageCode: 'de' });
+
+		const draft = germanDraft();
+
+		expect(draft.ogMediaId).toBe(ADA_IMAGE);
+		expect(draft.content).toContain(ADA_IMAGE);
+		expect(draft.content).toContain('Ein Boot');
 	});
 
 	it('leaves a translation alone that someone added while the provider was working', async () => {

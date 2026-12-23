@@ -6,11 +6,11 @@ export const AI_MODEL_PATTERN = /^claude-[a-z0-9][a-z0-9.-]{0,60}$/;
 
 export const AI_API_KEY_MAX_LENGTH = 400;
 
-export const AI_REQUEST_TIMEOUT_MS = 240_000;
+export const AI_REQUEST_TIMEOUT_MS = 300_000;
 
 export const AI_MAX_OUTPUT_TOKENS = 64_000;
 
-export const AI_SOURCE_MAX_LENGTH = 60_000;
+export const AI_SOURCE_MAX_LENGTH = 40_000;
 
 export const AI_FAILURE_DETAIL_MAX_LENGTH = 300;
 

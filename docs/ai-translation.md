@@ -23,7 +23,7 @@ Anthropic requires some models, `claude-opus-5-6` among them, to run with its st
 
 1. Open the post or page in the language you want to translate from, and save it.
 2. Next to the list of translations, choose the new language and press **Translate with AI**.
-3. Wait. A long text can take a few minutes. The editor then opens the new translation.
+3. Wait. A long text can take a few minutes, up to five. The editor then opens the new translation.
 
 The translation is made from the saved working draft of the language that is open. It covers the title, the excerpt, the meta title, the meta description and the content, including the alternative texts of images. Formatting, links, images, code and formulas are kept. The slug is made from the translated title. Tags are not translated; add them in the new language.
 
@@ -33,9 +33,9 @@ Read the draft before you publish it. A model can mistranslate names, terms and 
 
 ## Limits
 
-- The content of one draft may be up to 60,000 characters of HTML. A longer text is refused before anything is sent.
+- The content of one draft may be up to 40,000 characters of HTML, which is roughly 6,000 words. A longer text is refused before anything is sent.
 - One person can start 20 translations an hour.
-- A request is stopped after four minutes and is not retried. If a reverse proxy in front of Servitor ends requests sooner, raise its read timeout to at least 250 seconds.
+- A request is stopped after five minutes, counted from the click to the last word of the answer, and is not retried. How long a translation takes depends on the length of the text and on the model; if long texts run into the limit, choose a faster model. If a reverse proxy in front of Servitor ends requests sooner, raise its read timeout to at least 310 seconds.
 - When Anthropic refuses the key, limits the requests or cannot answer, the editor says so and no translation is added. The founder also sees the message of Anthropic; other users are told to ask the founder.
 
 ## What leaves the server

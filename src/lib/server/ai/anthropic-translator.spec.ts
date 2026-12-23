@@ -78,17 +78,19 @@ function refusal(status: number, type: string, message: string): Response {
 }
 
 function translatorAnswering(answer: () => Response) {
-	return createAnthropicTranslator(async (input, init) => {
-		const request = new Request(input, init);
+	return createAnthropicTranslator({
+		fetch: async (input, init) => {
+			const request = new Request(input, init);
 
-		sent.push({
-			url: request.url,
-			method: request.method,
-			headers: request.headers,
-			body: (await request.json()) as Record<string, unknown>
-		});
+			sent.push({
+				url: request.url,
+				method: request.method,
+				headers: request.headers,
+				body: (await request.json()) as Record<string, unknown>
+			});
 
-		return answer();
+			return answer();
+		}
 	});
 }
 
@@ -226,10 +228,51 @@ describe('the Anthropic translator', () => {
 		expect(JSON.stringify(rejected)).not.toContain(KEY);
 	});
 
+	it('stops waiting for an answer that never ends', async () => {
+		const encoder = new TextEncoder();
+		const translator = createAnthropicTranslator({
+			timeoutMs: 150,
+			fetch: () =>
+				Promise.resolve(
+					new Response(
+						new ReadableStream({
+							start(controller) {
+								controller.enqueue(
+									encoder.encode(
+										event('message_start', {
+											message: {
+												id: 'msg_test',
+												type: 'message',
+												role: 'assistant',
+												model: 'claude-opus-5-6',
+												content: [],
+												stop_reason: null,
+												stop_sequence: null,
+												usage: { input_tokens: 10, output_tokens: 1 }
+											}
+										})
+									)
+								);
+							}
+						}),
+						{ status: 200, headers: { 'content-type': 'text/event-stream' } }
+					)
+				)
+		});
+		const started = Date.now();
+
+		expect(await translator.translate(REQUEST)).toEqual({
+			status: 'failed',
+			reason: 'timeout',
+			detail: null
+		});
+		expect(Date.now() - started).toBeLessThan(3000);
+	});
+
 	it('reports a provider that cannot be reached', async () => {
-		const outcome = await createAnthropicTranslator(() =>
-			Promise.reject(new TypeError('fetch failed'))
-		).translate(REQUEST);
+		const outcome = await createAnthropicTranslator({
+			fetch: () => Promise.reject(new TypeError('fetch failed'))
+		}).translate(REQUEST);
 
 		expect(outcome).toEqual({ status: 'failed', reason: 'unreachable', detail: null });
 	});
